@@ -4,35 +4,35 @@
  "timings": [
   {
    "section": "Q1a audit",
-   "seconds": 0.25
+   "seconds": 0.27
   },
   {
    "section": "Q1b partitions",
-   "seconds": 32.1
+   "seconds": 25.5
   },
   {
    "section": "Q1b temporal metric",
-   "seconds": 2.01
+   "seconds": 1.74
   },
   {
    "section": "Q1c pipeline",
-   "seconds": 0.54
+   "seconds": 0.43
   },
   {
    "section": "Q1d leakage demo (real features)",
-   "seconds": 2.96
+   "seconds": 2.41
   },
   {
    "section": "Q1d p/n selection-leakage sweep",
-   "seconds": 24.27
+   "seconds": 24.26
   },
   {
    "section": "Q1e protocol + failure modes",
-   "seconds": 0.16
+   "seconds": 0.14
   },
   {
    "section": "total",
-   "seconds": 62.57
+   "seconds": 55.02
   }
  ]
 }

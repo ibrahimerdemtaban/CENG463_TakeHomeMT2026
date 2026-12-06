@@ -1,6 +1,6 @@
 {
   "label": "local",
-  "generated_at_utc": "2026-12-06T20:45:34+00:00",
+  "generated_at_utc": "2026-12-06T21:41:24+00:00",
   "python_version": "3.13.6",
   "pandas_version": "2.2.3",
   "normalization": {
@@ -561,12 +561,12 @@
         "scope",
         "source_table"
       ],
-      "hash": "ff51b895baf6e277f9365462052ea9b7032bcbcaf139de6a3442895aa119fae4",
+      "hash": "131bd056677189cc281081531392658c1a928a52860d004ca1e2aeb519d90885",
       "column_hashes": {
         "failure_mode": "95db38fccda98d0e1c22aa1d4d9d3d4009794c88e774fcc8ca56c2741b95e8ca",
         "status": "b14c510bbf855803b6153538a2079d387915118ce3613960f0656f372cd5b845",
         "evidence_metric": "c44a7744780536d39eaedb503cf48e428bd6b9ed1b1257b2135e71fc0176c7e9",
-        "value": "9d48416f2179f6b5c5956e47fc3e012f3c5335df21eb879396396bda1385ba7c",
+        "value": "3b3c0aa4b573e391025c0e77db627aba89ebe5eb2c54c176e7ce823b566100d8",
         "comparison_value": "dd70bc2e59bf9d8e1541b1f8edb3363ec8b5e1f32b8d3e7c41ab41eb7473c131",
         "comparison_label": "c0225b42558d89baa07ca1369f5d053b968bff7e91b782603eb1225810d39672",
         "unit": "40d6e345a487bd9f6dc94fdd6419304bd38052cbdeddb60a5a22688e455891d1",
@@ -626,7 +626,7 @@
         "cv",
         "val_n"
       ],
-      "hash": "5824cf205a8aaab238c86456d3739abf5ebcc4d11e081147e65e067fa1d45f92",
+      "hash": "bfa48c0e9778f6cdbc71a42ad29e3bec3a043e58dc92ec89daa0b2c3290e607a",
       "column_hashes": {
         "key": "e20b55c9f7fe5355b6ae5de883d58e38f9f28781b663bf2c019e49d9191a9c05",
         "model": "c3b0e9ec704971f1ab165faef3250252d368dede1de2528b67b556892059727e",
@@ -641,7 +641,7 @@
         "val_pr_auc": "a7dd602e82052d20f9e801a191fb455f3a64349bd15cb93d31633b4e3a81e203",
         "cv_roc_auc_folds": "d9e30db211953e2d4a3a35013fdfca7f5fe9019f5ac7c60482084360d81a201a",
         "notes": "7b68fdf73c22022a7fd1835134d496ccc9d60eb13781fe5b6d25e3b79ba17aa1",
-        "delta_cv_roc_auc_mean_vs_valid": "176e965319013c099b0bfd9082bc9947ce0010b865ef0c4170c180e29b68f29b",
+        "delta_cv_roc_auc_mean_vs_valid": "96791a9192891ca69f0966577be4c939fb9e42e239198ecdc7e5962de6f542ef",
         "delta_cv_pr_auc_mean_vs_valid": "46aeb2864a03c7ece83a100a9fc25654d1677d0bd1cb05e8f25b4db8e605ced7",
         "delta_val_roc_auc_vs_valid": "835b99bb79d48e23f08560a07364f6a400efa4a024edcf34e889c330920f0d51",
         "delta_val_pr_auc_vs_valid": "b51c49e952ea430ccdb342c1b416191aa212e008f49ff497b05cc9251b534326",
@@ -925,7 +925,7 @@
         "val_minus_cv_pr_auc",
         "pipeline"
       ],
-      "hash": "dc254dbc9ddaf170fc3e61aae00e62b3b5ee3a914f1d537917b73caf0abef7f3",
+      "hash": "f7c1aa16e0c79ccc6819c49aef1a9b81e5d741310fb6c5fd1c6e757985c1f42d",
       "column_hashes": {
         "split": "069589d840681bc7db0753bbb7963b6f61dbb9e1d2f76bf6f8f32f312719c487",
         "n_train": "b2f5cd681343d040793dd1883ea227677c958004d96c59830f797f95fd204733",
@@ -938,7 +938,7 @@
         "cv_pr_auc_std": "bd1f61f1500af1987dd7f3b2d7d2d201a535c57e1c13a82deb0487e65113e28a",
         "val_roc_auc": "ab886909a60ac979120eeeb7900e130f646814c3a1bbb6549c4703ef438a1f69",
         "val_pr_auc": "4bf75df211c26f1853129ee274f78d10bc5fdf27ea65956ffd226f3009af5fb8",
-        "val_minus_cv_roc_auc": "5df65adb1fd89615337c861c18c788018f34455d1594185f7ce4e3af15966aca",
+        "val_minus_cv_roc_auc": "86d4a4eb7d9445e618c22c9b28364c62f8b0507559de5f5705189a154deeb477",
         "val_minus_cv_pr_auc": "0d0f540451cbcb412d4247d6c84082c675517ca05a4a848503a170155be0a828",
         "pipeline": "752612efccfbeb51d1e469e4f6679ca9655ba18aa158898b466a976a771691ba"
       }
@@ -966,6 +966,530 @@
         "preprocessor": "7246667fe71e528b65ecf42afd9c275fc84b25418726cae13bad81d1c2e03e9e",
         "reason": "57e948036b360121406b6c1101506f923a26b8720b50d3e43688ea3679375b68",
         "sklearn_version": "36be7be195fa988822999f3630361e8f040040bdf3bf84fecadd5ff7c4727510"
+      }
+    },
+    "q2_classwise_errors.csv": {
+      "n_rows": 13,
+      "n_cols": 13,
+      "columns": [
+        "model",
+        "config",
+        "threshold_rule",
+        "accuracy",
+        "n_yes",
+        "fn",
+        "missed_yes_pct",
+        "n_no",
+        "fp",
+        "false_alarm_no_pct",
+        "recall_yes",
+        "recall_no",
+        "macro_f1"
+      ],
+      "hash": "af3286e268a7220a7a877859845d874bf9d0855345f9b6c935ec8692fcad81ba",
+      "column_hashes": {
+        "model": "dac9b91088c9f2d34ffeb0a1a2d0b26fdc36f5594d3fa80789ff7fd1831a2ac5",
+        "config": "ee1be40bb48f08f381ec35bd39dfda8011c5174af148fb6346b1cb8a3abb83eb",
+        "threshold_rule": "4db1dc2c91eb426ae57dcf911e92494f3044b51b197e1d3fe8f944f1ef20e901",
+        "accuracy": "442f5c610dee8a51f090c5f8f6ae979c951582853d35b2ddaf37745374f4a0a8",
+        "n_yes": "780ce8dc40525c1c5e5fa311dfb39ca97ac1cd50da7e978e1eea9d49800f4099",
+        "fn": "6a2a362054525d8c03244d3107ecd679ed89e3f46f6cf33674b6b08198e6d115",
+        "missed_yes_pct": "8d88e2505cfb117204de5e96eef85eb45fd48b8844aa1be6e8f1dce10f9d5cba",
+        "n_no": "220b86a37af4986af300181ac5594fb0425e4c5a0d5a9c7b1e05b38adbd68585",
+        "fp": "1f7c8e3d1a0d86347bf58a13574dce8e4fed11547c25590a1587a3417c67c561",
+        "false_alarm_no_pct": "0413d1d93da86a5d37547e6d84a5551ba82d7be793e6a86918b5822d5dd8934b",
+        "recall_yes": "0f73d2e49d544e682a8b139f8f877fc139e87be1f5c528d0a38f86e8569c8a8b",
+        "recall_no": "f96e303623e0259324de8129b3ebb317078a91e2ee2b3b02f5c88c9b20f34a5f",
+        "macro_f1": "e9f08733e7b431d84e2f97e703be0d86f6c5e01446b0ff1b3108b6cca2cc926d"
+      }
+    },
+    "q2_cv_best.csv": {
+      "n_rows": 4,
+      "n_cols": 14,
+      "columns": [
+        "model",
+        "config",
+        "params_json",
+        "cv_pr_auc_mean",
+        "cv_pr_auc_std",
+        "cv_roc_auc_mean",
+        "cv_roc_auc_std",
+        "convergence_warnings",
+        "fold1_pr_auc",
+        "fold2_pr_auc",
+        "fold3_pr_auc",
+        "fold4_pr_auc",
+        "fold5_pr_auc",
+        "finalized_candidate"
+      ],
+      "hash": "2f942ec42d6d4f1cc42b82289dd37e26c2bf6d983f27629b0290cf9022f452d3",
+      "column_hashes": {
+        "model": "a83d78765f5292fe11033c6aa54b2fef017a155bf7be9c94c5990f5152a60272",
+        "config": "e3ce527328bab1699057e9b166c23f8321fc9a836b3eeabb7183ddfd1b77727e",
+        "params_json": "218c9ebd09fa64ef91e0559bc7004c2722669b16fbf45f27119cbbeb070ef9cb",
+        "cv_pr_auc_mean": "1a1ee0f65b451d5e67d11901592b4c3437781eead47eb77a24534821a93f284c",
+        "cv_pr_auc_std": "933e645371267d01fb1627722b1474952288db5c54a7f1874e2a4f2ce1bc2e38",
+        "cv_roc_auc_mean": "82a8581a83b967be84cc09ff5b9134ae321d91e9181b764c8a42823e5942c40d",
+        "cv_roc_auc_std": "f308ee92d1099c96a776d8caad952e68843f565d1ef85f0ea91cef53a4ddbc4e",
+        "convergence_warnings": "5d49f32f9b3e417aa68a3d0bafb851143a9bf239f90149670aa7e5a6d6f31e9d",
+        "fold1_pr_auc": "a90abb665ce3ce25e333b35e91ba4d1ee71b46999ec070035fce3fc3c6136bb7",
+        "fold2_pr_auc": "d876e8b7da12982b4c4ea12a0e0c62d73483c9be28ff67d56dc85b01720f6b26",
+        "fold3_pr_auc": "01ee70e688530f9c7e475e8950e78cb7bc2d190675a53743ab5baf7d246f2724",
+        "fold4_pr_auc": "28c52288d2f9e86685599d0d9f4bfc6e44fdb0274daea5aef983ad4076ad721c",
+        "fold5_pr_auc": "885e49d5c27ab98ef504c8446d2e6b6652e71a4fdc577aab890cb872b81622a8",
+        "finalized_candidate": "68ed58938cdf56dc604773ad5b633b1143b3a97c93930ba98a2144683ea42ef7"
+      }
+    },
+    "q2_cv_tuning.csv": {
+      "n_rows": 42,
+      "n_cols": 15,
+      "columns": [
+        "model",
+        "config",
+        "params_json",
+        "cv_pr_auc_mean",
+        "cv_pr_auc_std",
+        "cv_roc_auc_mean",
+        "cv_roc_auc_std",
+        "convergence_warnings",
+        "fold1_pr_auc",
+        "fold2_pr_auc",
+        "fold3_pr_auc",
+        "fold4_pr_auc",
+        "fold5_pr_auc",
+        "rank_in_model",
+        "selected"
+      ],
+      "hash": "f7dac0c7fc742664ade7bc41f2ecf449883cc740637abe40b112cb7398793313",
+      "column_hashes": {
+        "model": "015aab372ec4b9fcb1d44e5e44939ddf6e2bf6cf1f617693b2985f1c6b0b6a9f",
+        "config": "188eb26ec5b449b2e657d02f75823a3d35d036a18f5847e094cfbeabe77afa4a",
+        "params_json": "dfb3b197037e4f05cc81b06b35b6efe0fef5688c48b6b38496a45aa575cefb61",
+        "cv_pr_auc_mean": "52dc893c2d4abd8cf905b843854fb7c0c2920db4bf1540841d26fd8ae59eaaa1",
+        "cv_pr_auc_std": "04500b89762ad5dd698b2ca8dd627b99fd743739505c78876c20d4b9007afb9c",
+        "cv_roc_auc_mean": "703b358b2523eb5f8abab085434bbb1a5fad9f12a2ebed1dc56ee2cf14178b8c",
+        "cv_roc_auc_std": "f099dc40c6a17f73a1615fed89924263a935049950875968acc4641fd8d1b1e7",
+        "convergence_warnings": "8aed8e81c21549ead222c14d86c8b78ce6b1d8de4769faf127cf598711dccbe5",
+        "fold1_pr_auc": "641d56a0754e97a5db517ff81c13ce449867af3b153de7217f3fc80a43631b28",
+        "fold2_pr_auc": "e81ae3496d7720a2882d753bcff270ce81078ebfc771611bb9e27bc5a19ebe3a",
+        "fold3_pr_auc": "505ec7a5fbf38575719ac077345b9532401fa8ad9b114dc1b80daebe787ae78d",
+        "fold4_pr_auc": "64b1d8fcdac1aa99f7d63c3a67701983df3b70f4fbcae7a1d6faf0a6007b51c5",
+        "fold5_pr_auc": "b0b66ee33e731bf4f7da83c56a107f2c83e24fe01e95899856832ab9b867c997",
+        "rank_in_model": "8657f330beca99490e79bab2bcb6f43fc0b4874322f3b5272fab535b3f405c6e",
+        "selected": "e53f65b704118ea941185a52f372485da67e67bfa2a31935031bfcc2990c0707"
+      }
+    },
+    "q2_error_categories.csv": {
+      "n_rows": 6,
+      "n_cols": 17,
+      "columns": [
+        "code",
+        "category",
+        "definition",
+        "n_val",
+        "pct_of_val",
+        "train_yes_rate",
+        "val_yes_rate",
+        "val_mean_p_yes",
+        "n_yes_val",
+        "n_fn",
+        "pct_of_all_fn",
+        "fn_rate_within_yes",
+        "n_fp",
+        "pct_of_all_fp",
+        "fp_rate_within_no",
+        "n_in_sample_fn",
+        "n_in_sample_fp"
+      ],
+      "hash": "b8ed6b928f8f9db2e5655cb7566cf312f15e98f566e84fad6c9a4cbd76d4823d",
+      "column_hashes": {
+        "code": "687651127cd6ff109e552c6546bc5ece5d22724ced31ca867adeacde56a1c4f3",
+        "category": "3fa03afce23e3ccaba34a99da51046a4084fbd57065a6449438b7ea8798af10d",
+        "definition": "3caf2ebcbdc42d61d452d9063c8d881dc5216b0e21b3ce5a54ae34a49556e473",
+        "n_val": "67dbb4e71102e5138b76040e1c4d843e1920efd92ea7b7a8af54a5689a961332",
+        "pct_of_val": "735f91f28edf229ad1bf2be6c908014589e2a4ecd5f1149e2f55fe31567b3bf7",
+        "train_yes_rate": "1b1681179720f0a9275511c5ff8e09801e85d4bc4d05dcd0a38b4977d7790627",
+        "val_yes_rate": "0b08280e9dae0028b3f16f1591320ecbc93fd480429087c21b5e0d23e08e1719",
+        "val_mean_p_yes": "3b031611acbd95af6e1682ee261d407f5932418fe49806189f03c4f2b3f0366c",
+        "n_yes_val": "d16681b1dcb53e5f5396cadfb34ac0a713be2137536cf04b1da1a6edf78cb436",
+        "n_fn": "ae127aba7cadf7dcf7a720cd3ffdfab0d99a95eed15ce07d703c6f17e91b97d7",
+        "pct_of_all_fn": "f6874d53ab51bbbde235394f427eb4e8bba61af979f057ba319e3b443f637c70",
+        "fn_rate_within_yes": "e3f6ef7c882ce5e940396dea0a027dd21491dae1bf2d2b072ef8fffcd2371e68",
+        "n_fp": "ef88b49f43b7cad16408494ddb8d35051aae97a0efc7102c369db9c261b2813c",
+        "pct_of_all_fp": "0f08f6140ed56403f2927d6b847cfc6a80782d589cb1dff42b17070236edd86d",
+        "fp_rate_within_no": "c1914b724fd7a03970ba9318c4502178fa75fa8862b3f32b5b81a9035ba2fa3d",
+        "n_in_sample_fn": "60f01d19e070a64104168b8e1a801fe71db35642886bfaac19ef8b0c495a7b73",
+        "n_in_sample_fp": "9ad55b90cf909bb69a0d5d679dab65e2977ebb3a682521c81d67f99216e153c7"
+      }
+    },
+    "q2_error_examples.csv": {
+      "n_rows": 20,
+      "n_cols": 22,
+      "columns": [
+        "row_id",
+        "error",
+        "y",
+        "p_yes",
+        "threshold",
+        "cat",
+        "category",
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "balance",
+        "housing",
+        "loan",
+        "contact",
+        "day",
+        "month",
+        "campaign",
+        "pdays",
+        "previous",
+        "poutcome"
+      ],
+      "hash": "6630d9208ca5a6421fdb9a2d551ee2f76fb256e0e41b3feabb5e0c0080cb8cc5",
+      "column_hashes": {
+        "row_id": "270062dd25ecbc8575aed5e1b3ae9bb3f337ee7e8e04151a7bf30274c9414794",
+        "error": "be441007fa3610023ed2850a687df01135820ba63b6572c9817a96161f3c62e7",
+        "y": "0ca7685cd8c3d7bf5e3662251bf6b7da3a07a4a2295cc09de5f07a8d20995437",
+        "p_yes": "ea5379e47b3e5bfba1606bc1a31189ddd63ad97a944e4a2c778b765d71803de4",
+        "threshold": "5fbd7af16721116f79aaddf1646b1e1cbaf044b0090b969bac5f226d4308fc6a",
+        "cat": "6d7584d335a7eebe485e754b28ada34457f6a4d641223cf70f6e4f860dfcd735",
+        "category": "3b0adadd5af5a5134407abcceda44b7e43edde36334d847eafe141f042948b07",
+        "age": "a3e0009fda6292db078efe65bfcec0bb051e39abdedf58ed2d956bf3dc79fae3",
+        "job": "686eb522f141bbd2829aa2001efb1c32e805b84f54182c3b25446a0a573630de",
+        "marital": "ecfacee58d636921e92a2af38cfc02c09c41671ecb70122527175b340a7b4904",
+        "education": "fa4eb55388ab33bffcec2e6d4f4db01f476c1ca9ff31515083193012c5a73a0f",
+        "default": "7dc4e81038e0c41163d0f840d982d8d843965dbf0505b46cb8c362932b3933cb",
+        "balance": "59b5b1ea8d87b3ed93ede1c5ccc29ddef6bdc55af43cb746087585e740b1b3f2",
+        "housing": "d3b719b20811aa7fc5fb98c7f6074db39f277ec4d014fbe8e6d8640126014196",
+        "loan": "f03d8f3b2900cd5c79837e4f928bc5b11f91cf10b16792160b8f1f632d51591c",
+        "contact": "866e5590a26ed35eb0c2f2f223a37c8e965a0bd5f941e67e1498ec66c2e046ca",
+        "day": "671896ef16f7d30360d27efec2c89b34f18d40062e7f7ccfec63133c7a4d3ecf",
+        "month": "17d021d4ba6e9b08928a3be31da6b8eea4b90fcbe08c64c5de21228ae29f1ea4",
+        "campaign": "3b42ea9bae1805aead9cf562d50fa3ce977a0cf5e291f126d11e22b5140049a8",
+        "pdays": "79381c0a7cd07fd0c2edbf4b843527602de5a8929c530b3cf2ef26118a9fbb36",
+        "previous": "fdbae402ae66b56a7b7edda515f2696dccfa4a71bc03d762bd9101e72fe4d036",
+        "poutcome": "a33232192e274539814961d1dc2265a07e6356731ea274a217b3ee025679c484"
+      }
+    },
+    "q2_error_flags.csv": {
+      "n_rows": 11,
+      "n_cols": 10,
+      "columns": [
+        "flag",
+        "train_yes_rate_if_flag",
+        "train_yes_rate_if_not",
+        "pct_in_TP",
+        "pct_in_FN",
+        "pct_in_FP",
+        "pct_in_TN",
+        "pct_in_val",
+        "delta_pct_FN_vs_TP",
+        "delta_pct_FP_vs_TN"
+      ],
+      "hash": "1dc38cbf4363f5ae41d06afe48ee715d4da756fee7789af0b3f278d919704120",
+      "column_hashes": {
+        "flag": "09f731e710185e6f05763ad78e8b814a46b715acfed0326456a6f9e33cef2f16",
+        "train_yes_rate_if_flag": "753c23a3f077212448e40a6b95d2a092f5e020abf539b3dd031c0b1ebf6be040",
+        "train_yes_rate_if_not": "937706ad718e537d9c7b51196c17881a82fa2fe576a1c251a298dcc3f1f38cb4",
+        "pct_in_TP": "22142167a0eff2bdac316ba2e4f63e7667fbcaab72b770ad48dbf09b4a7b6494",
+        "pct_in_FN": "53c179b1e4a040aee92dccdba8afa3f31f6090491fac9b9b8ea172cc9bcce79d",
+        "pct_in_FP": "b05764aabda36f04a1c6d28e295741f61d0f5b7d32d3ab403b2f51141dc17f3d",
+        "pct_in_TN": "8e3acc11656d1430b5b229b2152672f9052fd960c81b18fd73800211a0d4e5bc",
+        "pct_in_val": "16dc311f5c38d14f8e7323d7f2c886d9ff062047358d4d3fe275c753259a9ac9",
+        "delta_pct_FN_vs_TP": "5c47aeabfe2ff6c377317c5ee62110e98cad9cb89d2deef15b1da88bb0abd272",
+        "delta_pct_FP_vs_TN": "a2e8fcc003be6d4968e084985c008a0657b04dac4c87a173aa286fa6bb78890f"
+      }
+    },
+    "q2_error_improvements.csv": {
+      "n_rows": 5,
+      "n_cols": 3,
+      "columns": [
+        "pattern",
+        "evidence",
+        "proposal"
+      ],
+      "hash": "8d2e0bcb3bcc9083e34b4e5ed548cebb4bf8ed2e7a5d2a91128f94897e60492a",
+      "column_hashes": {
+        "pattern": "1e47ceb52028aae3f3c37c2367463fbbf25f8f6e64dafcb693d5737ec772d7fe",
+        "evidence": "2a7031d9e211999c695d33e220b067651e87ff8308511551a0a458c93d4bb349",
+        "proposal": "3f477c753140d4500390aabc24fef10070ab2d7cfaaf208dc2c1d8fc71d8b464"
+      }
+    },
+    "q2_error_month_contact.csv": {
+      "n_rows": 33,
+      "n_cols": 8,
+      "columns": [
+        "month",
+        "contact",
+        "n",
+        "n_yes",
+        "n_fn",
+        "n_fp",
+        "mean_p_yes",
+        "val_yes_rate"
+      ],
+      "hash": "cc09a17d4f6f19c05e0c9dddb7228e7d0fe0be987695f83f8c74892d8584e3d1",
+      "column_hashes": {
+        "month": "46057f3f22fd849b5e58d5c7aa4b68956b56311db0ad00b7dd555833052ca029",
+        "contact": "f3e175b5837f45c305e5d00bd10d2a2f203fe7ceef50d28abd512c606df77773",
+        "n": "f168950e3b94f54cd5e4ec304a1d9ac7a383215d90b3a077392f5e11af80c2ed",
+        "n_yes": "badca27c2cd1b190759d32c8273d972e6fe8dcac20b5bc25f02fb710a46bb4d5",
+        "n_fn": "b4a74cd4c55ce8791a414585206a8b43b6b2c4696226e1ba086969f9fbd85384",
+        "n_fp": "bcdea81541ac1c3ce82eacc7119ae85e629c794ff99045c07facc7f6cc5fa7bb",
+        "mean_p_yes": "41351cd10fab5aa171a6ea3ea372949d1f6660e57c88f036cccd1be316344e70",
+        "val_yes_rate": "56853681d013a277946c171c76cbb7b7d0d36bae0f9effcf2f8a6cf315c82702"
+      }
+    },
+    "q2_error_rules.csv": {
+      "n_rows": 9,
+      "n_cols": 3,
+      "columns": [
+        "rule",
+        "value",
+        "source"
+      ],
+      "hash": "0945196d4f592aeae3da5e449098d16ae9b0c08a2b852decacb66dc22bc9ead1",
+      "column_hashes": {
+        "rule": "a081095a76cf42fe08417cc0a8f336788f75384f64be74c2fa2c99614050e2d7",
+        "value": "aa7527271c539275165864a391a09c8c74b03f7cd6f7decc698111cc55caf4c6",
+        "source": "cd2a80da0ebbd964fe655d3d41eee810696dc083061e53612db9a548bf3161a5"
+      }
+    },
+    "q2_imbalance.csv": {
+      "n_rows": 6,
+      "n_cols": 33,
+      "columns": [
+        "intervention",
+        "C",
+        "threshold_rule",
+        "threshold",
+        "train_rows_fitted",
+        "train_pos_rate_fitted",
+        "cv_pr_auc_mean",
+        "cv_pr_auc_std",
+        "cv_roc_auc_mean",
+        "val_mean_p_yes",
+        "val_accuracy",
+        "val_macro_f1",
+        "val_balanced_accuracy",
+        "val_roc_auc",
+        "val_pr_auc",
+        "val_precision_no",
+        "val_recall_no",
+        "val_f1_no",
+        "val_precision_yes",
+        "val_recall_yes",
+        "val_f1_yes",
+        "val_tn",
+        "val_fp",
+        "val_fn",
+        "val_tp",
+        "val_pred_pos_rate",
+        "delta_val_accuracy_vs_none",
+        "delta_val_macro_f1_vs_none",
+        "delta_val_pr_auc_vs_none",
+        "delta_val_roc_auc_vs_none",
+        "delta_val_recall_yes_vs_none",
+        "delta_val_recall_no_vs_none",
+        "delta_val_precision_yes_vs_none"
+      ],
+      "hash": "c8bb1f88320d9fc3b67753cb04429f139e62b444aa03c27dc982fdb5dec21633",
+      "column_hashes": {
+        "intervention": "d0fd1b27f1f8664efd95c93ada008edac995909708daccd66add6396eafe8a22",
+        "C": "c9b3a056ba91134072fd6538c349fdc8f1480a2e32928bbf4e72bd4951833f04",
+        "threshold_rule": "6d87da1d82d26c4548c97c7a067081962e56d9e534009b89a6a3f7ffec5ea48c",
+        "threshold": "09869e33128c7c6c7b59203d6552a24ba798c762a0b9b07c6ec0b7d4dfad74fb",
+        "train_rows_fitted": "cc56eeacb07622baaf0544b480fedd817dd3d2fe4fb01f340d016de795ca82ff",
+        "train_pos_rate_fitted": "7015fcd77830157a3f23a65823e891216c5aea2ba154f19884e12a817f6768fc",
+        "cv_pr_auc_mean": "d707e9562125bebfa6f2f11ec7a6867670d6c1b1a4904cbfeef65c105d488df8",
+        "cv_pr_auc_std": "a2c3e01e823a2b887a546610f141bc7ecbdd965b2c03209c7c15991ececfbde2",
+        "cv_roc_auc_mean": "e1e9d2b5c56b9f9ef14dc83339404e2f432332411ae733ccc1e06003641a3cbd",
+        "val_mean_p_yes": "598b2b249e2bf2815c008085861c1f601e6110d8669c1a56c82ec2091aeab79c",
+        "val_accuracy": "80ff45061615adc7802337de95496a8556608923befee144369b84fda5e2acf5",
+        "val_macro_f1": "38ea609393eb468b493cdecea652c92186e4f5170adceb622715d32585bc280d",
+        "val_balanced_accuracy": "674a1b29d85c118c941a546c2c28962df763fecd4c1584ae23aab5d53ecd5a87",
+        "val_roc_auc": "dadac755af8fda6f76317bd3563b830a12fcfb60127db0a8215967db0c340c09",
+        "val_pr_auc": "32faac6dad406987bc50d1db0c266b13c9ea6a92a3b2bde8a64a00775f459b04",
+        "val_precision_no": "cfb0b78998215b0deb6a627725e8eb596a811e308cf76f512c40450ff6241742",
+        "val_recall_no": "4657fdcbb027b74917dc41e43e8ca8d1386a0b3eac86fb0259d3732c9ee0f1ea",
+        "val_f1_no": "5daa1e019a053fb69b451a5aa71a77969fdba08caf6ca2cfbe4b4f9037c839d1",
+        "val_precision_yes": "5584562fcabb1476bddeb34e50b2bbef447c61f40a9d9b3dd7c166ac912d7b9d",
+        "val_recall_yes": "3581908e092c0fb2cb7b70a2efc6b183fed8e56ab8eed74706b4de5f30351d62",
+        "val_f1_yes": "a0f0f2ba17144e8dbb4c91ed1d24d2eb304e50587703221ca1bd48d6e65b64c7",
+        "val_tn": "08e0dc9c4ffc808c77f7de7f33ca14915323abe781751c2786ef9e6daec15652",
+        "val_fp": "7af983a395e41fa76eacc021a74be5feaef33d357a706632bb55670231b26808",
+        "val_fn": "ecee68b4ac696b9059abb95ee02659b19cf42d931b4783231192fea2166e5d7e",
+        "val_tp": "c99bb79dffb71163f2f77c918d2cd51a6a4c2f5a573e5c4d6b16434c6cf56bd8",
+        "val_pred_pos_rate": "bb3b9891f28f07bf5e86a49585331a7625ffc87eb7a2aba473439f1d1e3e96d1",
+        "delta_val_accuracy_vs_none": "cef298c1f500a1c95fa0942b548fb7ec1827a7ae51c7ba9423d54664b881ea90",
+        "delta_val_macro_f1_vs_none": "8a9c2b2ac6fd2a03c4171bb9626d0fd6d126aef44acfffc601534df420d49dd2",
+        "delta_val_pr_auc_vs_none": "a071cffab35245226a517c8d775109d8745cc51f62d2ac7c26b979ecdcea7d0c",
+        "delta_val_roc_auc_vs_none": "86298a58f0d2ec348ab86383443ce6a33c660ee45318a28cb353d1bf9f5c8065",
+        "delta_val_recall_yes_vs_none": "473768c694d15f53f47bfeb19d0278bb163afc76c9db5ab4ac2a730c50a832e1",
+        "delta_val_recall_no_vs_none": "82ab6af4bbcbef27e39346121ea62f167507fa0db10b16586449daaa4521c01a",
+        "delta_val_precision_yes_vs_none": "8450a668d333955f915799cabf3a63f82f9bf1123a51c9d8d4b4786649d18015"
+      }
+    },
+    "q2_lr_coefficients.csv": {
+      "n_rows": 51,
+      "n_cols": 5,
+      "columns": [
+        "feature",
+        "block",
+        "coef",
+        "odds_ratio",
+        "intercept"
+      ],
+      "hash": "2e0c3e2346a26a51bd5392950bde10b5038fa50e781defb8cee41289507279d5",
+      "column_hashes": {
+        "feature": "ca16abc0adadf69c7cef92f17c38556b2efa2889fd9be57afdec477f3cffa6b0",
+        "block": "509ee1942c9a0e004211fdaa576b3048b1253b3d9eb0647030ac44ebec3c3521",
+        "coef": "3a533a7d0419528f3b6bcda8ef51ce29e1e9bd12b1285c9495c4e3410327f9c2",
+        "odds_ratio": "974e632147f88780c2c3c73aa7861b2a25a8f1cc9cb9e2f38d9cc24e028f5eb3",
+        "intercept": "558826058e5bd8d7d0ba2e3b9ed5683a361ed0b12fc4385a44c5e922fab9f8fe"
+      }
+    },
+    "q2_metric_rationale.csv": {
+      "n_rows": 5,
+      "n_cols": 7,
+      "columns": [
+        "metric",
+        "no_skill_value",
+        "finalized_at_0.5",
+        "finalized_at_tuned",
+        "threshold_dependent",
+        "what_it_says_here",
+        "role"
+      ],
+      "hash": "2f03d2b379f00ce55ea6514ff93088c39bb082bd6785c08d38eb0b5c465f052f",
+      "column_hashes": {
+        "metric": "7cdee736431e5c7ca3f1ac9886c39c3d32f54f0db49112731b4f4dfb8618ad92",
+        "no_skill_value": "e28f931a4f67d9c671fa729701c1ab4cf683b8186b04e70015d0f44581e4fc3d",
+        "finalized_at_0.5": "b6cd72b278117f3dbc7e512bd494f9cb89b4afdaef002b05716fc8f0dddce16d",
+        "finalized_at_tuned": "042113bc1b1ad23dc8a5f75c986a64ad65041ef8354aab52fa000261bb011cc0",
+        "threshold_dependent": "09daf167f72cd2b0aa15aeb138fdd403304828ed5e60cd96c1538bdcb958c528",
+        "what_it_says_here": "5ce7cec75a11adef520218944d7a3528665c6eb70ed0b7e783bef0c60266e405",
+        "role": "fd9e81355d6f84a4bdb39120ace6ad7109d591b83a6c7d3c87f511cc46449c62"
+      }
+    },
+    "q2_models.csv": {
+      "n_rows": 5,
+      "n_cols": 6,
+      "columns": [
+        "model",
+        "variant",
+        "implementation",
+        "n_model_inputs",
+        "n_configs",
+        "representation"
+      ],
+      "hash": "de9ef09851c833c63a74d04e4826264cbe56872acffb53715e08bdbb5f4edb27",
+      "column_hashes": {
+        "model": "0c6552a227ec53d35d749c90759de9d554d8a5029b563062bcdd59372f85c5bb",
+        "variant": "6e8af89f04717ee8537e8c364cf1925ca0851cb8d2c69dfa288a25165a46336b",
+        "implementation": "f4f71c571797e0461b656f3b9d8646efc7d0b88ffccdde6cfe1af033e0579cce",
+        "n_model_inputs": "90da671af5b6fe3720d1adffe35c1af546e926e429881c4d3bad172201987d46",
+        "n_configs": "ce318101b3906ed12e56fb8928a9aa923275a795bd0136db2570e3cbd63d0967",
+        "representation": "1771aab59b0071853c8770bf73cf946e264397491b65c2733a93cdb51957cbcf"
+      }
+    },
+    "q2_thresholds.csv": {
+      "n_rows": 4,
+      "n_cols": 8,
+      "columns": [
+        "model",
+        "config",
+        "threshold_tuned",
+        "oof_f1_at_threshold",
+        "oof_precision",
+        "oof_recall",
+        "oof_pr_auc",
+        "note"
+      ],
+      "hash": "5c9cde29c2b5b16c886977a286787c299f3427d58e55cd1cc5d261fc97c04781",
+      "column_hashes": {
+        "model": "a83d78765f5292fe11033c6aa54b2fef017a155bf7be9c94c5990f5152a60272",
+        "config": "e3ce527328bab1699057e9b166c23f8321fc9a836b3eeabb7183ddfd1b77727e",
+        "threshold_tuned": "d97ec24e8a7a4712c0bdc17b7b5f4636bd7bd269bfa865ca4d87a52ad3f0d85d",
+        "oof_f1_at_threshold": "9f3926dd10752192b5baf24bb0ec2f3e559ba9a8007b78837798d8b7ed027a2f",
+        "oof_precision": "8ecce2a237c7772c7d7dd8d318d008f95fccfee3c7cddc01f97d4046aab65cbd",
+        "oof_recall": "39883f58b03a9e5dbee4edf90087b1c55b97769e910491a4719c0cad69642fa3",
+        "oof_pr_auc": "1ffb77cbea9f293419adb0724b723f7ab4628bbe5236b8104cf2eb42a4015bbe",
+        "note": "bfd0cf36db4f95633af8c577c01e7af13671760baf1d81f7fe2ab550e36f58bb"
+      }
+    },
+    "q2_val_metrics.csv": {
+      "n_rows": 7,
+      "n_cols": 20,
+      "columns": [
+        "model",
+        "config",
+        "threshold_rule",
+        "threshold",
+        "accuracy",
+        "macro_f1",
+        "balanced_accuracy",
+        "roc_auc",
+        "pr_auc",
+        "precision_no",
+        "recall_no",
+        "f1_no",
+        "precision_yes",
+        "recall_yes",
+        "f1_yes",
+        "tn",
+        "fp",
+        "fn",
+        "tp",
+        "pred_pos_rate"
+      ],
+      "hash": "0587ac68b20bf0c809f1e9a19b586d81a72bf0995d8d6616dff20c4e8797b036",
+      "column_hashes": {
+        "model": "a146d6e4990435b98710e05f969e22d14642ce59a6e36a6a11340320573f3df9",
+        "config": "bd242c608da604274bb7a515d7454276c9ea3fb9bc4572b8a6f095410a456c94",
+        "threshold_rule": "3fc5c029afa8fbaf291ef18d97f52d5aea02eac47398368be851901d8728246c",
+        "threshold": "e60753e7fdacb901c69ff9c0b0748dccfbf42ecb6f90fbbce9976be2be3771fa",
+        "accuracy": "d1d4392a49e6248bf4e22e089ce9c95aca69eaadb63945c2c211f10a5c177e2f",
+        "macro_f1": "822f0d81a6094ce04fc8635275dcca4a482da0395d2c2e946d7e48d90dd0a78a",
+        "balanced_accuracy": "b69ce88aff6716ee604fed881d6d5bd08502e98b207c9effd01579f99051fbcc",
+        "roc_auc": "a62252a6a015a198a5f3a6a5cefc0ba5f356c8b66c56681016d7f7bfaf73dfc8",
+        "pr_auc": "33248d6a50f2c74d435157b16643175068850937c87f2b7554f8d6ebadd1dfa0",
+        "precision_no": "2ae78180330a221444b4cfde0b85b2b37a959b3471e8ceeef577359372999137",
+        "recall_no": "34e79552fb5b500b7f388eb93790b0eb3dc144acc8d9a9cb997ebef53cb0fb5f",
+        "f1_no": "0f82013d38112ebb7965cf09f0a74f921b7400a0d66dce974e72cfc293dfb408",
+        "precision_yes": "01af3c8fa5d7c29bbbf76af2f9383df218e40e50badfeceb9e54890d855cb3be",
+        "recall_yes": "98eb5dede07ccc7a8c0c3bf0e7ba1a3b1c633ca80ae355bd85b6c1aaafcf6f7d",
+        "f1_yes": "24c0722adca300c8a2c8a68662e001afc9b00723272fc7af2cf2a302fc1934c9",
+        "tn": "9932865d6e7fa0b2ab48eef3088b37623ece6887ee301ffe0091356e45cfa704",
+        "fp": "07ff23fff6a8388fb551dea0126ca1d2f638a7133072cb1a26e3b295ea4b5147",
+        "fn": "f0206cd0342572e695ec33532db4fca29aa82358abe5b3755464133cf544451a",
+        "tp": "3d91b0dd202d71568f5af76e0f8d37eb14fe147eb2f511b23439db37b214e978",
+        "pred_pos_rate": "63c754b75480450ca402dd235e2ae71d61bf87e772d4b3dec34acecd2745bdc7"
+      }
+    },
+    "q2_val_predictions.csv": {
+      "n_rows": 6782,
+      "n_cols": 6,
+      "columns": [
+        "row_id",
+        "y",
+        "p_Dummy",
+        "p_LogReg",
+        "p_NaiveBayes",
+        "p_kNN"
+      ],
+      "hash": "4b2a6ff3e36c2b57e0951de4e4e7c0b7a72ed249c35e7b4870e2681635b7d626",
+      "column_hashes": {
+        "row_id": "d8a2d54f01aed5fd792406196036741f1c4c29e0737918e3e1d30b96c3ee9e11",
+        "y": "6fca1c203c74e5035b5c30b979b8fc46306ecfb682c8f5201ea69844467f170b",
+        "p_Dummy": "637af28ae63d941e585d3cf5aaad4b9849cdd7d2a1fbc5c6662cca416fc97327",
+        "p_LogReg": "88529ddcb6c3900bf2dfa49bab96434e553bce068cdc02f32e4c8a6229eacf4f",
+        "p_NaiveBayes": "bb04d82c894b754ceda7c2b12d1fee436a3f253a62c679a0f1273c04a004d4ce",
+        "p_kNN": "5e1626553d7a5b548ae47d0bd21904ccbeae9cdaf1a2bafc84417d9a5b665a6a"
       }
     },
     "split_sizes.csv": {
@@ -1040,7 +1564,7 @@
     },
     "q1_failure_modes_evidence.tex": {
       "n_lines": 32,
-      "hash": "d5b011ad9c086253f478a9a827ace81652330cbd9c9c619ed1981a8afd54154f"
+      "hash": "364de5c13122f00439cc92d01d3b0b8f38888c16e929f2b309c1c5380f387940"
     },
     "q1_feature_encoding.tex": {
       "n_lines": 22,
@@ -1048,7 +1572,7 @@
     },
     "q1_leakage_demo.tex": {
       "n_lines": 17,
-      "hash": "ddc0312175f1ed27c7fc7f7e14ba331682cf26ad98e458c43667486ff6a772e2"
+      "hash": "8a757405a2fd66bbee341bd6491b33ef999e38fbd3ca3459ce2d92e9d40d9a70"
     },
     "q1_leakage_pn_sweep.tex": {
       "n_lines": 18,
@@ -1080,11 +1604,71 @@
     },
     "q1_split_temporal_metric.tex": {
       "n_lines": 16,
-      "hash": "618b8673f2021fd12c3a0bf7303ab2d55455d4525f79272b45000b0d4bd9e138"
+      "hash": "f9b5c2ce43edaebca31cf2dc1d9db827782a5cb88b0a094e0224975edf8de9e3"
     },
     "q1_transform_relevance.tex": {
       "n_lines": 22,
       "hash": "26a83c313d18e59574770057d310ae3a595d721a9a7534e061865a5680472791"
+    },
+    "q2_classwise_errors.tex": {
+      "n_lines": 27,
+      "hash": "e8725700646fdc2cdef086455725f579a04030bed511de79278ef77a529a4519"
+    },
+    "q2_cv_best.tex": {
+      "n_lines": 18,
+      "hash": "9a719a42a62fdb95b4e43d871e99dbf0fd384a0e977f30c447bbfe14932f5dfa"
+    },
+    "q2_cv_tuning.tex": {
+      "n_lines": 56,
+      "hash": "c1f7503b9c0738593e7ae0de1d385e4a9a3b79bfb6a22d0446b9a354b8eabc92"
+    },
+    "q2_error_categories.tex": {
+      "n_lines": 20,
+      "hash": "8d09ecc51a107b1aa65ba10d7823322835b878f039bd4c5428ea50e41621e1b1"
+    },
+    "q2_error_category_legend.tex": {
+      "n_lines": 20,
+      "hash": "62bf00e540c9d88be09ce202d5b4e6fb593541b8f2753d6b21adc148f8392393"
+    },
+    "q2_error_examples.tex": {
+      "n_lines": 34,
+      "hash": "553dca4d45bc7debbfbf44f8ab7a699d9e827db181fe6ff4e95b9832b8b96296"
+    },
+    "q2_error_flags.tex": {
+      "n_lines": 25,
+      "hash": "2f8e5a01046d3bb0ae6c1ae953ac0196feca7bf44138db6e178cc4ce11f64054"
+    },
+    "q2_error_improvements.tex": {
+      "n_lines": 19,
+      "hash": "41deebe20febb20a050384c9892e4c222ed05dd0dabe9d0f666b843bd4bcedcb"
+    },
+    "q2_imbalance.tex": {
+      "n_lines": 20,
+      "hash": "55f7e406009b570aa691000b7c9b0afa6fee21e444d40cea5bbdafa16ac92dc1"
+    },
+    "q2_lr_coefficients.tex": {
+      "n_lines": 34,
+      "hash": "9725f28f1bd2ad23432db9bc9158f8b76983eafe25aebb9c15aed4cd838e2d14"
+    },
+    "q2_metric_rationale.tex": {
+      "n_lines": 19,
+      "hash": "bbe5c68b3c8e2ffe8a93728f54c227679600d211e953e982e60194d5bcb5c0d8"
+    },
+    "q2_models.tex": {
+      "n_lines": 19,
+      "hash": "a6e24287cfff3cd7cdabe6ebdd7b897362d337e400de75782ffc713bc2d730f6"
+    },
+    "q2_thresholds.tex": {
+      "n_lines": 18,
+      "hash": "68e127308c8ac72ce9a714912f4728c400c60014891897038158a2930d2fa7d3"
+    },
+    "q2_val_metrics.tex": {
+      "n_lines": 21,
+      "hash": "ca7b4146547300d4639c6140391e543777fb0ce2ce8e6a9d1061bfb974b6fdf1"
+    },
+    "q2_val_per_class.tex": {
+      "n_lines": 21,
+      "hash": "565a8ee3d383d24310403bf234485dbc9ecd61ba0ab46cda110fee4f6d6f2246"
     }
   },
   "figures": {
@@ -1137,6 +1721,41 @@
       "bytes": 27495,
       "width": 855,
       "height": 474
+    },
+    "q2_confusion_matrices.png": {
+      "bytes": 156684,
+      "width": 2196,
+      "height": 1064
+    },
+    "q2_error_analysis.png": {
+      "bytes": 73377,
+      "width": 2083,
+      "height": 669
+    },
+    "q2_imbalance.png": {
+      "bytes": 86730,
+      "width": 2085,
+      "height": 667
+    },
+    "q2_threshold_oof.png": {
+      "bytes": 148664,
+      "width": 2235,
+      "height": 593
+    },
+    "q2_tuning_cv.png": {
+      "bytes": 154097,
+      "width": 2834,
+      "height": 636
+    },
+    "q2_val_pr_curves.png": {
+      "bytes": 66583,
+      "width": 803,
+      "height": 701
+    },
+    "q2_val_roc_curves.png": {
+      "bytes": 76199,
+      "width": 803,
+      "height": 701
     }
   },
   "data_files": {

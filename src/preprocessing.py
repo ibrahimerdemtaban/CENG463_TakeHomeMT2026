@@ -104,3 +104,91 @@ def build_bank_preprocessor(scale: bool = True,
         remainder="drop",
         verbose_feature_names_out=True,
     )
+
+
+# ---------------------------------------------------------------- Naive Bayes (Q2)
+class NBDiscretizer(BaseEstimator, TransformerMixin):
+    """Train-fitted discrete representation for ``CategoricalNB`` (added for Q2).
+
+    Output: one non-negative integer code per input column (no one-hot).
+    - Numeric columns: train-fitted ``KBinsDiscretizer(strategy="quantile", encode="ordinal")``.
+      Columns listed in ``special_values`` (point masses such as pdays == -1, previous == 0)
+      get their own code 0; the quantile bins are fitted on the remaining values only and
+      shifted to 1..k. Without this, the quantile edges collapse at the 82% point mass and
+      the never-contacted information would be lost. Tied edges are merged by KBins.
+      NaN (none in bank-full) is mapped to the bin of the training median.
+    - Categorical columns: NaN -> "missing"; codes = sorted training categories. A category
+      unseen in fit is mapped to the "missing" code (or to the most frequent training
+      category if "missing" was not seen), so codes never exceed the fitted range.
+    Everything is learned in ``fit`` -> leakage-safe inside a Pipeline / CV fold.
+    """
+
+    def __init__(self, numeric_cols=None, categorical_cols=None, n_bins: int = 10,
+                 special_values=None):
+        self.numeric_cols = numeric_cols
+        self.categorical_cols = categorical_cols
+        self.n_bins = n_bins
+        self.special_values = special_values
+
+    def fit(self, X, y=None):
+        import warnings
+
+        from sklearn.preprocessing import KBinsDiscretizer
+
+        if not isinstance(X, pd.DataFrame):
+            raise TypeError("NBDiscretizer expects a pandas DataFrame")
+        self.num_ = list(BANK_NUMERIC if self.numeric_cols is None else self.numeric_cols)
+        self.cat_ = list(BANK_CATEGORICAL if self.categorical_cols is None else self.categorical_cols)
+        special = dict(self.special_values or {})
+        self.binners_, self.special_, self.medians_, self.n_categories_ = {}, {}, {}, []
+        for c in self.num_:
+            v = X[c].to_numpy(dtype=float)
+            sv = special.get(c)
+            is_sp = (v == sv) if sv is not None else np.zeros(len(v), dtype=bool)
+            rest = v[~is_sp & ~np.isnan(v)]
+            kb = KBinsDiscretizer(n_bins=self.n_bins, encode="ordinal", strategy="quantile", subsample=None)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)  # "bins whose width are too small" (ties)
+                kb.fit(rest.reshape(-1, 1))
+            self.binners_[c], self.special_[c] = kb, sv
+            self.medians_[c] = float(np.median(rest))
+            self.n_categories_.append(int(kb.n_bins_[0]) + (1 if sv is not None else 0))
+        self.codes_, self.unknown_code_ = {}, {}
+        for c in self.cat_:
+            s = X[c].astype(object).where(X[c].notna(), MISSING_TOKEN).astype(str)
+            cats = sorted(s.unique())
+            self.codes_[c] = {k: i for i, k in enumerate(cats)}
+            self.unknown_code_[c] = self.codes_[c].get(MISSING_TOKEN, self.codes_[c][s.value_counts().idxmax()])
+            self.n_categories_.append(len(cats))
+        self.n_categories_ = np.asarray(self.n_categories_)
+        self.feature_names_in_ = np.asarray(X.columns, dtype=object)
+        self.n_features_in_ = len(self.feature_names_in_)
+        return self
+
+    def transform(self, X):
+        if not isinstance(X, pd.DataFrame):
+            raise TypeError("NBDiscretizer expects a pandas DataFrame")
+        out = np.zeros((len(X), len(self.num_) + len(self.cat_)), dtype=np.int64)
+        for j, c in enumerate(self.num_):
+            v = X[c].to_numpy(dtype=float, copy=True)
+            v[np.isnan(v)] = self.medians_[c]
+            sv = self.special_[c]
+            codes = self.binners_[c].transform(v.reshape(-1, 1)).ravel().astype(np.int64)
+            if sv is not None:
+                codes = np.where(v == sv, 0, codes + 1)
+            out[:, j] = codes
+        for k, c in enumerate(self.cat_):
+            s = X[c].astype(object).where(X[c].notna(), MISSING_TOKEN).astype(str)
+            m, unk = self.codes_[c], self.unknown_code_[c]
+            out[:, len(self.num_) + k] = s.map(lambda t: m.get(t, unk)).to_numpy(dtype=np.int64)
+        return out
+
+    def get_feature_names_out(self, input_features=None):
+        return np.asarray([f"{c}_bin" for c in self.num_] + [f"{c}_code" for c in self.cat_], dtype=object)
+
+
+def build_bank_nb_categorical_preprocessor(n_bins: int = 10) -> NBDiscretizer:
+    """Discrete representation for CategoricalNB: quantile-binned numerics (pdays == -1 and
+    previous == 0 as own bins) + integer-coded categoricals (NaN -> "missing")."""
+    return NBDiscretizer(numeric_cols=BANK_NUMERIC, categorical_cols=BANK_CATEGORICAL,
+                         n_bins=n_bins, special_values={"pdays": PDAYS_SENTINEL, "previous": 0})

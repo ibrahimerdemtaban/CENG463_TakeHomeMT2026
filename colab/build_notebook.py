@@ -25,12 +25,12 @@ REPO_BRANCH = "main"
 # alfabetik sırayla çalışır (_common / _utils ile biten yardımcılar hariç).
 QN_SCRIPTS = {
     "q1": ["src/q1_bank.py"],
-    "q2": [],
+    "q2": ["src/q2_bank.py"],
     "q3": [],
     "q4": [],
     "q5": [],
 }
-ENABLED = {"q1"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
+ENABLED = {"q1", "q2"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
 
 QUESTIONS = [
     ("q1", "Q1 — Data preparation & leakage"),

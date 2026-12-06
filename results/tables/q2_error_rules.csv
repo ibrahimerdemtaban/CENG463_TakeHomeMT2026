@@ -1,0 +1,10 @@
+rule,value,source
+base yes rate,0.1170,train
+high-rate months (train yes rate > 2 x base),"dec, mar, oct, sep","train: dec 0.468, mar 0.504, oct 0.432, sep 0.477"
+campaign cut (train Q3),> 3,train percentile 75
+balance cut (train p90),>= 3573,train percentile 90
+age cut,>= 60,fixed convention (not data-derived)
+low-yes-rate trait candidate: housing loan,train yes rate 0.0762,train; kept
+low-yes-rate trait candidate: personal loan,train yes rate 0.0677,train; kept
+low-yes-rate trait candidate: month = may,train yes rate 0.0681,train; kept
+low-yes-rate trait candidate: campaign > 3 (train Q3),train yes rate 0.0746,train; kept

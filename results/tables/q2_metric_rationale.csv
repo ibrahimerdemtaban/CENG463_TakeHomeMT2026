@@ -1,0 +1,6 @@
+metric,no_skill_value,finalized_at_0.5,finalized_at_tuned,threshold_dependent,what_it_says_here,role
+accuracy,0.8831,0.8931,0.8732,yes,"share of correct labels; dominated by the 88.3% 'no' majority: the dummy reaches 0.8831 while finding no subscriber, and LogReg at 0.5 (0.8931) beats it by only 0.0100 while missing 651 of 793 yes","reported, not used for selection"
+macro_f1,0.469,0.6119,0.6843,yes,"unweighted mean of F1(no) and F1(yes); exposes the minority class, but depends on the threshold","secondary, threshold-specific summary"
+roc_auc,0.5,0.7708,0.7708,no,"ranking quality over all thresholds; the FPR denominator is the large no class (5989 rows), so many easy negatives make it look better than the precision a campaign would see",secondary ranking metric
+pr_auc,0.1169,0.4122,0.4122,no,average precision of the yes class over all recall levels; no-skill = prevalence (0.1169); measures how well the scarce subscribers are ranked above non-subscribers,MAIN metric and the CV selection criterion
+recall_yes,0.0,0.1791,0.4262,yes,"share of subscribers found (LogReg: 0.1791 at 0.5, 0.4262 at the tuned threshold); must be read together with precision_yes",operating-point metric for the business decision

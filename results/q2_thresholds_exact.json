@@ -1,0 +1,17 @@
+{
+ "note": "exact OOF F1-max thresholds (full float precision)",
+ "thresholds": {
+  "LogReg": {
+   "config": "C=0.1, class_weight=None",
+   "threshold": 0.20515028932784352
+  },
+  "NaiveBayes": {
+   "config": "representation=categorical, n_bins=40, alpha=0.1",
+   "threshold": 0.278271533960267
+  },
+  "kNN": {
+   "config": "n_neighbors=51, weights=distance",
+   "threshold": 0.1923350817629855
+  }
+ }
+}

@@ -1,0 +1,8 @@
+model,config,threshold_rule,threshold,accuracy,macro_f1,balanced_accuracy,roc_auc,pr_auc,precision_no,recall_no,f1_no,precision_yes,recall_yes,f1_yes,tn,fp,fn,tp,pred_pos_rate
+Dummy,strategy=most_frequent,0.5,0.5,0.8831,0.469,0.5,0.5,0.1169,0.8831,1.0,0.9379,0.0,0.0,0.0,5989,0,793,0,0.0
+LogReg,"C=0.1, class_weight=None",0.5,0.5,0.8931,0.6119,0.5834,0.7708,0.4122,0.9009,0.9876,0.9423,0.6574,0.1791,0.2815,5915,74,651,142,0.0318
+LogReg,"C=0.1, class_weight=None",oof_f1_max,0.2052,0.8732,0.6843,0.6793,0.7708,0.4122,0.9247,0.9324,0.9285,0.4549,0.4262,0.4401,5584,405,455,338,0.1096
+NaiveBayes,"representation=categorical, n_bins=40, alpha=0.1",0.5,0.5,0.8657,0.6627,0.657,0.7628,0.3802,0.9194,0.9294,0.9244,0.419,0.3846,0.4011,5566,423,488,305,0.1073
+NaiveBayes,"representation=categorical, n_bins=40, alpha=0.1",oof_f1_max,0.2783,0.835,0.6503,0.6735,0.7628,0.3802,0.9256,0.8843,0.9044,0.3462,0.4628,0.3961,5296,693,426,367,0.1563
+kNN,"n_neighbors=51, weights=distance",0.5,0.5,0.89,0.5819,0.5625,0.7683,0.3832,0.8963,0.99,0.9408,0.6407,0.1349,0.2229,5929,60,686,107,0.0246
+kNN,"n_neighbors=51, weights=distance",oof_f1_max,0.1923,0.8632,0.6798,0.6862,0.7683,0.3832,0.9271,0.9172,0.9221,0.4212,0.4552,0.4376,5493,496,432,361,0.1264

@@ -1,0 +1,7 @@
+code,category,definition,n_val,pct_of_val,train_yes_rate,val_yes_rate,val_mean_p_yes,n_yes_val,n_fn,pct_of_all_fn,fn_rate_within_yes,n_fp,pct_of_all_fp,fp_rate_within_no,n_in_sample_fn,n_in_sample_fp
+C1,prior_success,poutcome = success (previous campaign succeeded),232,3.4208,0.6577,0.6293,0.6469,146,0,0.0,0.0,85,20.9877,0.9884,0,2
+C2,prev_contacted_no_success,"contacted in a previous campaign (pdays != -1), poutcome not success",1015,14.9661,0.1387,0.1241,0.1448,126,74,16.2637,0.5873,110,27.1605,0.1237,1,4
+C3,cold_contact_missing,never contacted before (pdays = -1) and contact type missing (May-Jun; year inferred from UCI's chronological ordering),1936,28.5462,0.0407,0.0372,0.041,72,72,15.8242,1.0,0,0.0,0.0,1,0
+C4,cold_known_contact_high_rate_month,"never contacted, contact known, month in {dec, mar, oct, sep} (train yes rate > 2 x train base rate)",143,2.1085,0.4382,0.4476,0.3675,64,3,0.6593,0.0469,73,18.0247,0.9241,0,1
+C5,cold_known_contact_low_propensity,"never contacted, contact known, other month, and at least one trait with a train yes rate below the base rate: housing loan, personal loan, month = may, campaign > 3 (train Q3)",2393,35.2846,0.0822,0.0873,0.0869,209,201,44.1758,0.9617,29,7.1605,0.0133,6,1
+C6,cold_known_contact_other,"never contacted, contact known, other month, none of these traits",1063,15.6738,0.1543,0.1656,0.1515,176,105,23.0769,0.5966,108,26.6667,0.1218,2,2

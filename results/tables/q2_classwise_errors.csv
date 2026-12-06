@@ -1,0 +1,14 @@
+model,config,threshold_rule,accuracy,n_yes,fn,missed_yes_pct,n_no,fp,false_alarm_no_pct,recall_yes,recall_no,macro_f1
+Dummy,strategy=most_frequent,0.5,0.8831,793,793,100.0,5989,0,0.0,0.0,1.0,0.469
+LogReg,"C=0.1, class_weight=None",0.5,0.8931,793,651,82.0933,5989,74,1.2356,0.1791,0.9876,0.6119
+LogReg,"C=0.1, class_weight=None",oof_f1_max,0.8732,793,455,57.377,5989,405,6.7624,0.4262,0.9324,0.6843
+NaiveBayes,"representation=categorical, n_bins=40, alpha=0.1",0.5,0.8657,793,488,61.5385,5989,423,7.0629,0.3846,0.9294,0.6627
+NaiveBayes,"representation=categorical, n_bins=40, alpha=0.1",oof_f1_max,0.835,793,426,53.7201,5989,693,11.5712,0.4628,0.8843,0.6503
+kNN,"n_neighbors=51, weights=distance",0.5,0.89,793,686,86.5069,5989,60,1.0018,0.1349,0.99,0.5819
+kNN,"n_neighbors=51, weights=distance",oof_f1_max,0.8632,793,432,54.4767,5989,496,8.2819,0.4552,0.9172,0.6798
+LogReg [none],"C=0.1, intervention=none",0.5,0.8931,793,651,82.0933,5989,74,1.2356,0.1791,0.9876,0.6119
+LogReg [none],"C=0.1, intervention=none",oof_f1_max,0.8732,793,455,57.377,5989,405,6.7624,0.4262,0.9324,0.6843
+LogReg [balanced],"C=0.1, intervention=class_weight_balanced",0.5,0.7542,793,285,35.9395,5989,1382,23.0756,0.6406,0.7692,0.6127
+LogReg [balanced],"C=0.1, intervention=class_weight_balanced",oof_f1_max,0.8617,793,430,54.2245,5989,508,8.4822,0.4578,0.9152,0.6787
+LogReg [oversample],"C=0.1, intervention=random_oversampling",0.5,0.7558,793,291,36.6961,5989,1365,22.7918,0.633,0.7721,0.6128
+LogReg [oversample],"C=0.1, intervention=random_oversampling",oof_f1_max,0.8649,793,438,55.2333,5989,478,7.9813,0.4477,0.9202,0.68

@@ -1,0 +1,5 @@
+model,config,threshold_tuned,oof_f1_at_threshold,oof_precision,oof_recall,oof_pr_auc,note
+Dummy,strategy=most_frequent,,,,,,constant score: threshold tuning not meaningful; 0.5 only
+LogReg,"C=0.1, class_weight=None",0.2052,0.4435,0.4573,0.4305,0.4063,F1-max threshold on out-of-fold train predictions
+NaiveBayes,"representation=categorical, n_bins=40, alpha=0.1",0.2783,0.4218,0.3689,0.4926,0.3874,F1-max threshold on out-of-fold train predictions
+kNN,"n_neighbors=51, weights=distance",0.1923,0.428,0.407,0.4513,0.3894,F1-max threshold on out-of-fold train predictions

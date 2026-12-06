@@ -1,0 +1,6 @@
+model,variant,implementation,n_model_inputs,n_configs,representation
+Dummy,-,DummyClassifier,51,1,ignores features (predicts the training majority class)
+LogReg,-,LogisticRegression,51,10,numeric: pdays sentinel flag + median impute + StandardScaler; categorical: 'missing' + one-hot
+NaiveBayes,gaussian,GaussianNB,51,5,GaussianNB on the LogReg representation (scaled numerics + one-hot dummies)
+NaiveBayes,categorical,CategoricalNB,15,12,"CategoricalNB on integer codes: numerics -> train-fitted quantile bins (KBinsDiscretizer, n_bins tuned in {5, 10, 20, 40}; pdays=-1 and previous=0 own bin), categoricals -> codes ('missing' as a category)"
+kNN,-,KNeighborsClassifier,51,14,same as LogReg (scaling is required for Euclidean distance; one-hot dummies)

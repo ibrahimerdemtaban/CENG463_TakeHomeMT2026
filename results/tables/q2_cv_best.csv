@@ -1,0 +1,5 @@
+model,config,params_json,cv_pr_auc_mean,cv_pr_auc_std,cv_roc_auc_mean,cv_roc_auc_std,convergence_warnings,fold1_pr_auc,fold2_pr_auc,fold3_pr_auc,fold4_pr_auc,fold5_pr_auc,finalized_candidate
+Dummy,strategy=most_frequent,"{""strategy"": ""most_frequent""}",0.117,0.0001,0.5,0.0,0,0.1171,0.1171,0.1169,0.1169,0.1171,False
+LogReg,"C=0.1, class_weight=None","{""C"": 0.1, ""class_weight"": null}",0.4087,0.0181,0.7657,0.0099,0,0.4359,0.392,0.3941,0.3968,0.4247,True
+NaiveBayes,"representation=categorical, n_bins=40, alpha=0.1","{""representation"": ""categorical"", ""n_bins"": 40, ""alpha"": 0.1}",0.3894,0.0152,0.7615,0.0103,0,0.4075,0.378,0.3789,0.3741,0.4084,False
+kNN,"n_neighbors=51, weights=distance","{""n_neighbors"": 51, ""weights"": ""distance""}",0.3906,0.0131,0.7611,0.0067,0,0.4039,0.3787,0.3816,0.3797,0.4089,False
