@@ -1,0 +1,10 @@
+method,partition,n,n_pos,yes_rate_pct,abs_dev_pp,row_index_range,top_months,pct_contact_nan,pct_previously_contacted
+ordered (first 70% / next 15% / last 15%),train,31647,1840,5.814,5.884,0-31646,may:25% jul:20% aug:16%,40.34,6.5
+ordered (first 70% / next 15% / last 15%),val,6782,781,11.516,0.183,31647-38428,may:63% apr:37%,0.0,40.7
+ordered (first 70% / next 15% / last 15%),test,6782,2668,39.339,27.641,38429-45210,may:23% aug:15% jun:13%,3.76,50.71
+stratified (seed 42),train,31647,3703,11.701,0.002,shuffled,may:30% jul:15% aug:14%,28.77,18.21
+stratified (seed 42),val,6782,793,11.693,0.006,shuffled,may:31% jul:15% aug:14%,28.74,18.39
+stratified (seed 42),test,6782,793,11.693,0.006,shuffled,may:30% jul:15% aug:14%,29.0,18.37
+random (seed 42),train,31647,3714,11.736,0.037,shuffled,may:30% jul:15% aug:14%,28.81,18.33
+random (seed 42),val,6782,763,11.25,0.448,shuffled,may:31% jul:16% aug:13%,28.63,17.72
+random (seed 42),test,6782,812,11.973,0.274,shuffled,may:31% jul:15% aug:14%,28.89,18.48

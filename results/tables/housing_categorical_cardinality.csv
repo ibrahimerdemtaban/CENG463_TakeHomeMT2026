@@ -1,0 +1,2 @@
+column,n_categories_incl_missing,categories,scope
+ocean_proximity,5,<1H OCEAN:9136|INLAND:6551|NEAR OCEAN:2658|NEAR BAY:2290|ISLAND:5,full_data

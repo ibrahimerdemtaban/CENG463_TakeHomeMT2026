@@ -1,0 +1,11 @@
+column,role,dtype,n_nan,pct_nan,n_unknown_str,pct_unknown_str,n_missing_total,pct_missing_total,n_unique_non_null,missing_mechanism_note,scope
+longitude,feature,float64,0,0.0,0,0.0,0,0.0,844,,full_data
+latitude,feature,float64,0,0.0,0,0.0,0,0.0,862,,full_data
+housing_median_age,feature,float64,0,0.0,0,0.0,0,0.0,52,,full_data
+total_rooms,feature,float64,0,0.0,0,0.0,0,0.0,5926,,full_data
+total_bedrooms,feature,float64,207,1.003,0,0.0,207,1.003,1923,"NaN (~1%): imputed inside the pipeline (median, fit on train)",full_data
+population,feature,float64,0,0.0,0,0.0,0,0.0,3888,,full_data
+households,feature,float64,0,0.0,0,0.0,0,0.0,1815,,full_data
+median_income,feature,float64,0,0.0,0,0.0,0,0.0,12928,,full_data
+median_house_value,target,float64,0,0.0,0,0.0,0,0.0,3842,,full_data
+ocean_proximity,feature,object,0,0.0,0,0.0,0,0.0,5,,full_data

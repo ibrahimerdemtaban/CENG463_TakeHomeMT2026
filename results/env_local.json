@@ -1,0 +1,63 @@
+{
+  "label": "local",
+  "generated_at_utc": "2026-12-06T20:45:31+00:00",
+  "python": {
+    "version": "3.13.6",
+    "implementation": "CPython",
+    "build": "main Aug 14 2025 16:22:54",
+    "compiler": "MSC v.1944 64 bit (AMD64)"
+  },
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "cpu": {
+    "model": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "machine": "AMD64",
+    "logical_cores": 12
+  },
+  "memory": {
+    "total_gb": 31.73,
+    "physical_cores": 8
+  },
+  "gpu": [
+    "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 621.40"
+  ],
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2",
+    "ucimlrepo": "0.0.7",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "blas_openmp": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.31.188.0",
+      "num_threads": 12,
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.29.dev",
+      "num_threads": 12,
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "version": null,
+      "num_threads": 12
+    }
+  ]
+}

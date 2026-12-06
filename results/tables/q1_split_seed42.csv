@@ -1,0 +1,7 @@
+method,seed,partition,n,n_pos,abs_dev_pp,rel_dev_pct,yes_rate_pct,full_data_yes_rate_pct
+stratified,42,train,31647,3703,0.0025,0.021,11.701,11.698
+stratified,42,val,6782,793,0.0058,0.049,11.693,11.698
+stratified,42,test,6782,793,0.0058,0.049,11.693,11.698
+random,42,train,31647,3714,0.0372,0.318,11.736,11.698
+random,42,val,6782,763,0.4481,3.831,11.25,11.698
+random,42,test,6782,812,0.2744,2.346,11.973,11.698

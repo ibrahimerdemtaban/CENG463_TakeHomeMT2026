@@ -1,0 +1,23 @@
+check,value,unit,source,scope
+UCI note: duration is not known before a call is performed,True,bool (text found),"UCI ML Repository Bank Marketing (id=222), variable description of `duration` (ucimlrepo variables table; text verified programmatically)",metadata
+UCI note: duration should be discarded for a realistic predictive model,True,bool (text found),"UCI ML Repository Bank Marketing (id=222), variable description of `duration` (ucimlrepo variables table; text verified programmatically)",metadata
+duration ROC-AUC (raw value as score),0.8096,ROC-AUC,computed,train
+duration PR-AUC (raw value as score),0.394,PR-AUC,computed,train
+positive rate (PR-AUC baseline),0.117,rate (0-1),computed,train
+rows with duration == 0,3,count,computed,full_data
+rows with duration == 0,1,count,computed,train
+yes among rows with duration == 0,0,count,computed,train
+"yes rate, duration decile 1 (-0.001, 59.0] s (n=3238)",0.15,percent,computed,train
+"yes rate, duration decile 2 (59.0, 89.0] s (n=3112)",1.22,percent,computed,train
+"yes rate, duration decile 3 (89.0, 118.0] s (n=3206)",2.74,percent,computed,train
+"yes rate, duration decile 4 (118.0, 148.0] s (n=3154)",4.79,percent,computed,train
+"yes rate, duration decile 5 (148.0, 181.0] s (n=3154)",6.82,percent,computed,train
+"yes rate, duration decile 6 (181.0, 223.0] s (n=3127)",8.73,percent,computed,train
+"yes rate, duration decile 7 (223.0, 280.0] s (n=3199)",12.25,percent,computed,train
+"yes rate, duration decile 8 (280.0, 368.0] s (n=3138)",13.86,percent,computed,train
+"yes rate, duration decile 9 (368.0, 548.0] s (n=3162)",20.65,percent,computed,train
+"yes rate, duration decile 10 (548.0, 4918.0] s (n=3157)",46.02,percent,computed,train
+rows with duration < 60 s,3238,count,computed,train
+yes rate where duration < 60 s,0.15,percent,computed,train
+rows with duration < 120 s,9676,count,computed,train
+yes rate where duration < 120 s,1.4,percent,computed,train

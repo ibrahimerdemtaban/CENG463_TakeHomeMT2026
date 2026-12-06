@@ -1,0 +1,14 @@
+check,count,pct_of_rows,scope
+pdays == -1,36954,81.737,full_data
+previous == 0,36954,81.737,full_data
+pdays == -1 AND previous == 0,36954,81.737,full_data
+pdays == -1 AND previous != 0,0,0.0,full_data
+pdays != -1 AND previous == 0,0,0.0,full_data
+poutcome missing (NaN/unknown),36959,81.748,full_data
+pdays == -1 AND poutcome missing,36954,81.737,full_data
+pdays != -1 AND poutcome missing,5,0.011,full_data
+pdays min,-1,,full_data
+pdays min where != -1,1,,full_data
+"balance < 0 (overdraft; valid value, not an anomaly)",3766,8.33,full_data
+balance == 0,3514,7.772,full_data
+duration == 0,3,0.007,full_data

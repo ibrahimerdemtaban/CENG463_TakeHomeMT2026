@@ -1,0 +1,18 @@
+column,role,dtype,n_nan,pct_nan,n_unknown_str,pct_unknown_str,n_missing_total,pct_missing_total,n_unique_non_null,missing_mechanism_note,scope
+age,feature,int64,0,0.0,0,0.0,0,0.0,77,,full_data
+job,feature,object,288,0.637,0,0.0,288,0.637,11,NaN (0.6%): kept as own 'missing' category (yes rate of NaN rows: see bank_categorical_yes_rate_train.csv),full_data
+marital,feature,object,0,0.0,0,0.0,0,0.0,3,,full_data
+education,feature,object,1857,4.107,0,0.0,1857,4.107,3,NaN (4.1%): kept as own 'missing' category,full_data
+default,feature,object,0,0.0,0,0.0,0,0.0,2,,full_data
+balance,feature,int64,0,0.0,0,0.0,0,0.0,7168,,full_data
+housing,feature,object,0,0.0,0,0.0,0,0.0,2,,full_data
+loan,feature,object,0,0.0,0,0.0,0,0.0,2,,full_data
+contact,feature,object,13020,28.798,0,0.0,13020,28.798,2,NaN (28.8%): structural / MAR given period (not MCAR) - concentrated in early rows / May-Jun (see bank_contact_missing_by_month.csv); missingness is predictive of y (lower yes rate in train),full_data
+day,feature,int64,0,0.0,0,0.0,0,0.0,31,,full_data
+month,feature,object,0,0.0,0,0.0,0,0.0,12,,full_data
+duration,feature,int64,0,0.0,0,0.0,0,0.0,1573,,full_data
+campaign,feature,int64,0,0.0,0,0.0,0,0.0,48,,full_data
+pdays,feature,int64,0,0.0,0,0.0,0,0.0,559,"no NaN, but -1 is a sentinel = never contacted before (structural missing)",full_data
+previous,feature,int64,0,0.0,0,0.0,0,0.0,41,,full_data
+poutcome,feature,object,36959,81.748,0,0.0,36959,81.748,3,NaN (81.7%): structural - no previous campaign (pdays == -1) for all but 5 rows; 'missing' category,full_data
+y,target,object,0,0.0,0,0.0,0,0.0,2,,full_data

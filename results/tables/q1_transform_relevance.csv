@@ -1,0 +1,9 @@
+model_family,scaling,one_hot_encoding,imputation,accepts_NaN_sklearn_verified,preprocessor,reason,sklearn_version
+LogisticRegression,required,required,required,False,build_bank_preprocessor(scale=True),L2 penalty and solver convergence depend on feature scale; linear model needs numeric one-hot input; no NaN support.,1.6.1
+kNN (KNeighborsClassifier),required (critical),required,required,False,build_bank_preprocessor(scale=True),Euclidean distance is dominated by large-scale features (balance) without scaling; nominal categories need one-hot to define distance; no NaN support.,1.6.1
+SVM (SVC),required (critical),required,required,False,build_bank_preprocessor(scale=True),RBF kernel / margin are distance-based; unscaled balance dominates; no NaN support.,1.6.1
+DecisionTree,not needed,required in sklearn (no native categorical),"optional (native NaN support), imputed for consistency",True,build_bank_preprocessor(scale=False),Threshold splits are invariant to monotone rescaling; the never_contacted flag lets a split isolate the sentinel.,1.6.1
+RandomForest,not needed,required in sklearn,"optional (native NaN support), imputed for consistency",True,build_bank_preprocessor(scale=False),Same as DecisionTree.,1.6.1
+GradientBoosting (GradientBoostingClassifier),not needed,required,required,False,build_bank_preprocessor(scale=False),"Tree base learners are scale-invariant, but this estimator does not accept NaN.",1.6.1
+HistGradientBoosting,not needed,optional (native categorical support),optional (native NaN),True,build_bank_preprocessor(scale=False),Bins features internally; one-hot kept for a common input.,1.6.1
+NaiveBayes (GaussianNB),not needed (per-feature Gaussian is scale-equivariant),required (or CategoricalNB with ordinal codes),required,False,build_bank_preprocessor(scale=False),Assumes Gaussian features: skewed balance/pdays fit poorly regardless of scaling; one-hot indicators are treated as Gaussian (approximation).,1.6.1

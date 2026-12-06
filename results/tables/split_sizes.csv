@@ -1,0 +1,7 @@
+dataset,partition,n_rows,pct_of_total,n_positive,positive_rate_pct,stratify,seed
+bank,train,31647,70.0,3703.0,11.701,y,42
+bank,val,6782,15.0,793.0,11.693,y,42
+bank,test,6782,15.0,793.0,11.693,y,42
+housing,train,14448,70.0,,,median_house_value quantile bins (q=5),42
+housing,val,3096,15.0,,,median_house_value quantile bins (q=5),42
+housing,test,3096,15.0,,,median_house_value quantile bins (q=5),42

@@ -1,0 +1,29 @@
+dataset,column,known_at_prediction_time,rationale,evidence_train
+bank,age,yes,Client demographics; available in the CRM before the call.,"single-feature ROC-AUC(best dir, train)=0.503"
+bank,job,yes,Client profile.,
+bank,marital,yes,Client profile.,
+bank,education,yes,Client profile.,
+bank,default,yes,Credit history; known before the call.,
+bank,balance,yes,Account balance; known before the call (snapshot time not documented).,"single-feature ROC-AUC(best dir, train)=0.5923"
+bank,housing,yes,Has housing loan; known before the call.,
+bank,loan,yes,Has personal loan; known before the call.,
+bank,contact,yes,Contact channel; known when the call is planned. NaN is structural / MAR given period (not MCAR; concentrated in early rows / May-Jun); missingness is predictive of y.,
+bank,day,yes (with caveat),Day of month of the last contact (ucimlrepo name `day_of_week` is misleading: values 1-31). Known when the call is planned. Possible temporal proxy / drift: rows are ordered by date and the yes rate changes strongly with row position (see bank_row_order_drift.csv); month/day may partly encode the period of the campaign rather than a stable client effect.,"single-feature ROC-AUC(best dir, train)=0.5275; train yes rate by row-order decile ranges 3.12%-47.51%"
+bank,month,yes (with caveat),Month of the last contact; known when the call is planned. Possible temporal proxy / drift: rows are ordered by date and the yes rate changes strongly with row position (see bank_row_order_drift.csv); month/day may partly encode the period of the campaign rather than a stable client effect.,train yes rate by row-order decile ranges 3.12%-47.51%
+bank,duration,NO - leakage,Duration of the last call; known only after the call ends (together with the outcome). UCI: should be discarded for a realistic model. Excluded from realistic models.,"single-feature ROC-AUC(best dir, train)=0.8096"
+bank,campaign,yes (with caveat),Number of contacts in this campaign (incl. the last one). The value before the call is known; if counted at campaign close there is a slight leakage risk.,"single-feature ROC-AUC(best dir, train)=0.5715"
+bank,pdays,yes,Days since last contact in a previous campaign; -1 = never contacted (sentinel).,"single-feature ROC-AUC(best dir, train)=0.5946"
+bank,previous,yes,Number of contacts before this campaign; historical.,"single-feature ROC-AUC(best dir, train)=0.6035"
+bank,poutcome,yes,Outcome of the previous campaign; historical. NaN mostly means never contacted before (structural missing).,
+bank,y,target,Target: term deposit subscription.,
+housing,longitude,yes,Geographic location; fixed in the census.,"pearson=-0.0468, spearman=-0.07 (train)"
+housing,latitude,yes,Geographic location; fixed in the census.,"pearson=-0.1437, spearman=-0.1671 (train)"
+housing,housing_median_age,yes,Median building age of the census block group (capped at 52).,"pearson=0.106, spearman=0.0733 (train)"
+housing,total_rooms,yes,Census count; measured independently of price.,"pearson=0.1372, spearman=0.2091 (train)"
+housing,total_bedrooms,yes,Census count; ~1% NaN.,"pearson=0.0517, spearman=0.088 (train)"
+housing,population,yes,Census count.,"pearson=-0.0239, spearman=0.0052 (train)"
+housing,households,yes,Census count.,"pearson=0.0672, spearman=0.1147 (train)"
+housing,median_income,yes,Census median household income; not derived from price (strongest signal but not leakage).,"pearson=0.6902, spearman=0.6789 (train)"
+housing,median_house_value,target,"Target (capped at 500,001).",
+housing,ocean_proximity,yes,Location-based category; not derived from price.,
+housing,<all features>,check,Search for target-derived columns: no feature with |r| > 0.95 means no suspicious derivation.,"max |pearson|=0.6902, max |spearman|=0.6789 (train)"

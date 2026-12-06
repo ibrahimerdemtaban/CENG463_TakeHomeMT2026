@@ -1,0 +1,13 @@
+month,n_rows,n_contact_nan,pct_contact_nan,scope
+jan,1403,9,0.64,full_data
+feb,2649,13,0.49,full_data
+mar,477,7,1.47,full_data
+apr,2932,6,0.2,full_data
+may,13766,7975,57.93,full_data
+jun,5341,4532,84.85,full_data
+jul,6895,276,4.0,full_data
+aug,6247,51,0.82,full_data
+sep,579,47,8.12,full_data
+oct,738,50,6.78,full_data
+nov,3970,51,1.28,full_data
+dec,214,3,1.4,full_data

@@ -1,0 +1,5 @@
+scope,class,count,pct
+full_data,no,39922,88.302
+full_data,yes,5289,11.698
+train,no,27944,88.299
+train,yes,3703,11.701

@@ -1,0 +1,5 @@
+key,check,value,scope
+client_id,client ID column available,no,full_data (target-free)
+rows_repeated_profile,"rows whose client profile (age, job, marital, education, default, balance, housing, loan) appears more than once",7255,full_data (target-free)
+distinct_repeated_profiles,distinct repeated profiles,3092,full_data (target-free)
+note,note,identical profiles are only a proxy (different clients can share them); group-aware splitting (GroupKFold) is impossible without an ID,full_data (target-free)

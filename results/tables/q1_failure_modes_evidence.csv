@@ -1,0 +1,19 @@
+failure_mode,status,evidence_metric,value,comparison_value,comparison_label,unit,scope,source_table
+Target leakage via post-outcome feature (duration),measured,CV ROC-AUC: INVALID-B minus VALID,0.1506,0.0124,fold sd of VALID,ROC-AUC difference,train CV,q1_leakage_demo.csv
+Target leakage via post-outcome feature (duration),measured,val ROC-AUC: INVALID-B minus VALID,0.1414,,,ROC-AUC difference,val,q1_leakage_demo.csv
+Target leakage via post-outcome feature (duration),measured,CV PR-AUC: INVALID-B minus VALID,0.1591,,,PR-AUC difference,train CV,q1_leakage_demo.csv
+Feature selection fitted outside CV (selection leakage),measured (controlled),"CV ROC-AUC: INVALID-A minus VALID, n=500, p=5000 noise features (mean over seeds)",0.381,0.0611,sd over noise seeds,ROC-AUC difference,train subsample CV,q1_leakage_pn_sweep.csv
+Feature selection fitted outside CV (selection leakage),measured (controlled),"CV ROC-AUC: INVALID-A minus VALID, n=2000, p=1000 noise features (mean over seeds)",0.2,0.0185,sd over noise seeds,ROC-AUC difference,train subsample CV,q1_leakage_pn_sweep.csv
+Feature selection fitted outside CV (selection leakage),measured: negligible here,"CV ROC-AUC: INVALID-A (fit on train+val) minus VALID, real features",0.0023,0.0124,fold sd of VALID,ROC-AUC difference,train CV,q1_leakage_demo.csv
+Temporal drift hidden by random/stratified splitting (rows are date-ordered),measured,"yes rate, ordered split: train",5.814,39.339,ordered test partition (label count only),percent,full data,q1_split_temporal.csv
+Temporal drift hidden by random/stratified splitting (rows are date-ordered),measured,"val ROC-AUC, VALID pipeline: ordered split",0.6605,0.7545,stratified split,ROC-AUC,val,q1_split_temporal_metric.csv
+Temporal drift hidden by random/stratified splitting (rows are date-ordered),measured,"val minus CV ROC-AUC, ordered split",0.0118,0.0013,stratified split,ROC-AUC difference,train CV vs val,q1_split_temporal_metric.csv
+Unstratified split: class-proportion deviation,measured,p95 over 1000 seeds of max |rate deviation| over partitions: random,0.791,0.0058,stratified,pp,full data,q1_split_1000seeds_summary.csv
+Small sample: val/test without positives,measured,n=200: P(val or test has 0 positives) over 1000 seeds: random,0.029,0.0,stratified,probability,subsample,q1_split_small_sample.csv
+Small sample: val/test without positives,measured,n=200: p95 |rate deviation| in val/test: random,8.5,1.5,stratified,pp,subsample,q1_split_small_sample.csv
+Small sample: val/test without positives,measured,n=200: P(val or test has < 5 positives): stratified,1.0,0.957,random,probability,subsample,q1_split_small_sample.csv
+Grouped data: same client may appear in several partitions,listed (proxy only; no client ID),rows with a repeated client profile,7255,,,count,full data,q1_split_group_check.csv
+Test-set reuse for model / threshold selection,"listed, not run (by design)",test used once after the final refit (Q2-Q5),,,,,,q1_protocol_steps.csv
+Accuracy under class imbalance,measured,majority-class accuracy,88.3,,,percent,train,bank_class_distribution.csv
+Accuracy under class imbalance,measured,PR-AUC of a random scorer (= positive rate),0.117,,,rate (0-1),train,bank_class_distribution.csv
+Sentinel value treated as a number (pdays = -1),measured,share of rows with pdays == -1,81.74,81.79,train split,percent,full data,bank_sentinels.csv

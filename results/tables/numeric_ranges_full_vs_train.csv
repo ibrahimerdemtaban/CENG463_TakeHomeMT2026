@@ -1,0 +1,16 @@
+dataset,column,min_full,max_full,min_train,max_train,n_rows_at_full_max,partition_of_full_max_row,partition_of_full_min_row,n_negative_full,n_negative_train,n_nan_full,scope,note
+bank,age,18.0,95.0,18.0,95.0,2,train,train,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+bank,balance,-8019.0,102127.0,-6847.0,102127.0,1,train,val,3766,2668,0,full_data (min/max/negatives) + train (min_train/max_train),"negative balance = overdraft; plausible value, not an anomaly; heavy right tail"
+bank,day,1.0,31.0,1.0,31.0,643,train,test,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+bank,duration,0.0,4918.0,0.0,4918.0,1,train,val,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+bank,campaign,1.0,63.0,1.0,58.0,1,val,train,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+bank,pdays,-1.0,871.0,-1.0,850.0,1,val,train,36954,25883,0,full_data (min/max/negatives) + train (min_train/max_train),-1 sentinel = never contacted before
+bank,previous,0.0,275.0,0.0,55.0,1,val,train,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+housing,longitude,-124.35,-114.31,-124.35,-114.31,1,train,train,20640,14448,0,full_data (min/max/negatives) + train (min_train/max_train),
+housing,latitude,32.54,41.95,32.55,41.95,2,train,test,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+housing,housing_median_age,1.0,52.0,1.0,52.0,1273,train,train,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),"max 52 is a cap (spike at max, see housing_caps.csv)"
+housing,total_rooms,2.0,39320.0,2.0,39320.0,1,train,train,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+housing,total_bedrooms,1.0,6445.0,1.0,6445.0,1,train,train,0,0,207,full_data (min/max/negatives) + train (min_train/max_train),
+housing,population,3.0,35682.0,3.0,35682.0,1,train,train,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+housing,households,1.0,6082.0,1.0,6082.0,1,train,train,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),
+housing,median_income,0.4999,15.0001,0.4999,15.0001,49,test,train,0,0,0,full_data (min/max/negatives) + train (min_train/max_train),max 15.0001 appears capped (see housing_caps.csv)

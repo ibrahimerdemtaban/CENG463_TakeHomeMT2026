@@ -1,0 +1,18 @@
+column,role,feature_type,dtype,n_missing_nan,pct_missing,n_unknown_str,missing_mechanism,n_unique,min_full,max_full,anomaly_or_sentinel,problematic,problem_reason
+age,feature,"numeric (integer, continuous-like)",int64,0,0.0,0,none,77,18.0,95.0,,False,
+job,feature,nominal categorical,object,288,0.64,0,"NaN; train yes rate 14.42% (NaN, n=208) vs 11.68% (observed) -> own 'missing' category",11,,,,False,
+marital,feature,nominal categorical,object,0,0.0,0,none,3,,,,False,
+education,feature,ordinal categorical (primary < secondary < tertiary),object,1857,4.11,0,NaN; train yes rate 14.15% (NaN) vs 11.60% (observed) -> own 'missing' category (no mode imputation),3,,,,False,
+default,feature,binary,object,0,0.0,0,none,2,,,,True,very imbalanced binary: only 1.80% 'yes' -> little information
+balance,feature,numeric continuous,int64,0,0.0,0,none,7168,-8019.0,102127.0,"3766 negative values (8.3%, overdraft - plausible, not an error); heavy right tail (skew=8.4)",True,heavy tail / negative values -> scaling sensitive; robust models or scaling in pipeline
+housing,feature,binary,object,0,0.0,0,none,2,,,,False,
+loan,feature,binary,object,0,0.0,0,none,2,,,,False,
+contact,feature,nominal categorical,object,13020,28.8,0,NaN; structural / MAR given period (not MCAR): 96.1% of NaNs fall in May-Jun (early rows); missingness is predictive of y: train yes rate 4.15% (NaN) vs 14.75% (observed),2,,,,True,missingness tied to campaign period and predictive of y -> explicit 'missing' category
+day,feature,cyclic / temporal (day of month),int64,0,0.0,0,none,31,1.0,31.0,values 1..31 (ucimlrepo name day_of_week is misleading; renamed to day),True,possible temporal proxy / drift (same reason as month)
+month,feature,cyclic / temporal (month),object,0,0.0,0,none,12,,,,True,possible temporal proxy / drift (rows are date-ordered; yes rate varies strongly by period)
+duration,feature,numeric continuous (seconds),int64,0,0.0,0,none,1573,0.0,4918.0,3 rows with duration == 0,True,TARGET LEAKAGE: known only after the call; single-feature ROC-AUC on train = 0.810; dropped from realistic models
+campaign,feature,numeric count,int64,0,0.0,0,none,48,1.0,63.0,"long right tail (max 63, next 58)",True,may be counted at campaign close (includes last contact) -> slight leakage risk
+pdays,feature,numeric count (days) with sentinel,int64,0,0.0,0,"no NaN; -1 sentinel = never contacted (36954 rows, 81.7%)",559,-1.0,871.0,"-1 is a sentinel, not a day count",True,sentinel -1 (81.7% of rows) would be read as a real number -> flag + NaN + imputation
+previous,feature,numeric count,int64,0,0.0,0,none,41,0.0,275.0,max 275 (in the val split) is an extreme single value (next largest 58); heavy right tail,True,extreme value 275 outside the training range (train max 55); heavy tail -> influential for linear / distance models
+poutcome,feature,nominal categorical,object,36959,81.75,0,NaN; structural: no previous campaign (pdays == -1) for all but 5 rows,3,,,,True,mostly structural NaN (81.7%) -> explicit 'missing' category
+y,target,binary target,object,0,0.0,0,none,2,,,,False,

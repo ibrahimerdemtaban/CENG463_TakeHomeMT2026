@@ -1,0 +1,22 @@
+scope,check,value
+full_data,median_house_value max,500001.0
+full_data,median_house_value == 500001 (count),965.0
+full_data,median_house_value == 500001 (pct),4.675
+full_data,median_house_value min,14999.0
+full_data,median_house_value == min (count),4.0
+full_data,housing_median_age max,52.0
+full_data,housing_median_age == max (count),1273.0
+full_data,housing_median_age == max (pct),6.168
+full_data,median_income max,15.0001
+full_data,median_income == max (count),49.0
+train,median_house_value max,500001.0
+train,median_house_value == 500001 (count),683.0
+train,median_house_value == 500001 (pct),4.727
+train,median_house_value min,22500.0
+train,median_house_value == min (count),4.0
+train,housing_median_age max,52.0
+train,housing_median_age == max (count),923.0
+train,housing_median_age == max (pct),6.388
+train,median_income max,15.0001
+train,median_income == max (count),33.0
+full_data,"housing_median_age == 51 (count, value below max)",48.0

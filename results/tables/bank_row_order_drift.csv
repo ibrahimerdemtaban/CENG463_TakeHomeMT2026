@@ -1,0 +1,11 @@
+row_decile,row_index_first,row_index_last,n_train,n_yes_train,yes_rate_pct_train,top_months_full,pct_contact_nan_full,pct_pdays_contacted_full,scope
+1,0,4521,3177,99,3.12,may:100%,100.0,0.0,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+2,4522,9042,3135,122,3.89,may:76%|jun:24%,100.0,0.0,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+3,9043,13563,3197,153,4.79,jun:75%|jul:25%,79.94,0.0,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+4,13564,18084,3200,204,6.38,jul:100%,0.46,0.0,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+5,18085,22605,3140,189,6.02,aug:84%|jul:16%,0.2,0.0,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+6,22606,27126,3161,184,5.82,nov:67%|aug:32%|oct:2%,1.64,16.97,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+7,27127,31647,3118,328,10.52,feb:51%|jan:26%|nov:13%,0.09,28.56,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+8,31648,36168,3170,427,13.47,apr:56%|may:44%,0.0,38.93,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+9,36169,40689,3192,497,15.57,may:79%|jun:14%|jul:5%,0.0,39.31,yes rate: train rows; month/contact/pdays shares: full data (target-free)
+10,40690,45210,3157,1500,47.51,aug:21%|oct:15%|sep:13%,5.64,58.88,yes rate: train rows; month/contact/pdays shares: full data (target-free)

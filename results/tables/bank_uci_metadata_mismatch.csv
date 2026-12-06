@@ -1,0 +1,10 @@
+column,item,metadata_says,data_shows,conclusion,scope
+job,missing_values flag,no,yes (n_nan=288),ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data
+job,category list,admin.|blue-collar|entrepreneur|housemaid|management|retired|self-employed|services|student|technician|unemployed|unknown,admin.|blue-collar|entrepreneur|housemaid|management|retired|self-employed|services|student|technician|unemployed (+NaN n=288),ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data
+marital,category list,divorced|married|single|unknown,divorced|married|single,ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data
+education,missing_values flag,no,yes (n_nan=1857),ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data
+education,category list,basic.4y|basic.6y|basic.9y|high.school|illiterate|professional.course|university.degree|unknown,primary|secondary|tertiary (+NaN n=1857),ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data
+pdays,missing_values flag,yes,no (n_nan=0); missingness encoded by sentinel -1 (n=36954),ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data
+poutcome,category list,failure|nonexistent|success,failure|other|success (+NaN n=36959),ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data
+day (ucimlrepo: day_of_week),meaning / range,type=Date; 'last contact day of the week',integer 1..31 = day of month; renamed to `day`,ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data
+<all categorical>,missing encoding,bank-full variable_info lists 'unknown' as a category value,'unknown' strings: 0; missing values are NaN instead,ucimlrepo variables table partly describes bank-additional; not quoted in the report,full_data

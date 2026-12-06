@@ -1,0 +1,20 @@
+check,expected,observed,result,fit_on
+duration removed by xy_bank,'duration' in X.columns: False,'duration' in X.columns: False,pass,train split only
+"split_bank default == stratified=True, reproducible",identical indices,True,pass,train split only
+pdays imputer median == train median of pdays (pdays != -1),195.0,195.0,pass,train split only
+"full-data median of pdays (pdays != -1), for contrast",-,194.0,info,train split only
+all numeric imputer medians == train medians,"[39.0, 450.0, 16.0, 2.0, 195.0, 0.0, 1.0]","[39.0, 450.0, 16.0, 2.0, 195.0, 0.0, 1.0]",pass,train split only
+scaler mean_ == mean of imputed train columns,allclose,True,pass,train split only
+scaled train numeric columns: max |mean|,~0,2.86e-16,pass,train split only
+scaled val numeric columns: max |mean| (scaler not refit on val),> 0,0.0290,pass,train split only
+one-hot categories == categories seen in train (+ 'missing'),True,True,pass,train split only
+never_contacted flag == (pdays == -1) count in train,25883,25883,pass,train split only
+unseen category 'astronaut_SYNTHETIC' (job) on a val row: no error,no error,True,pass,train split only
+unseen job -> all job one-hot columns 0,0.0,0.0,pass,train split only
+unseen month 'smarch_SYNTHETIC' -> all month one-hot columns 0,0.0,0.0,pass,train split only
+"NaN in age (never NaN in train) -> imputed with train median, scaled",-0.182645,-0.182645,pass,train split only
+"output has no NaN (train, val)",False,False,pass,train split only
+PdaysSentinel raises on column order mismatch,ValueError,True,pass,train split only
+output feature count (scale=True),6 numeric + 1 flag + one-hot,51,info,train split only
+output feature count (scale=False) == scale=True,51,51,pass,train split only
+scale=False keeps raw (imputed) values,balance unchanged,True,pass,train split only

@@ -1,0 +1,5 @@
+n,p,p_over_n,n_pos,pos_rate,n_noise_seeds,valid_roc_mean,valid_roc_sd,invalid_roc_mean,invalid_roc_sd,delta_roc_mean,delta_roc_sd,valid_pr_mean,invalid_pr_mean,delta_pr_mean,delta_pr_sd,setup
+500,1000,2.0,59,0.118,10,0.4849,0.0448,0.8364,0.027,0.3514,0.0366,0.1502,0.5063,0.3561,0.0531,"train subsample (stratified, seed 42), N(0,1) noise only, SelectKBest(f_classif, k=20) + LR; 5-fold StratifiedKFold(rs=42); noise seeds 0..9"
+500,5000,10.0,59,0.118,10,0.4882,0.0649,0.8692,0.0256,0.381,0.0611,0.1569,0.5979,0.441,0.058,"train subsample (stratified, seed 42), N(0,1) noise only, SelectKBest(f_classif, k=20) + LR; 5-fold StratifiedKFold(rs=42); noise seeds 0..9"
+2000,1000,0.5,234,0.117,10,0.4883,0.0313,0.6883,0.0172,0.2,0.0185,0.125,0.2633,0.1383,0.0114,"train subsample (stratified, seed 42), N(0,1) noise only, SelectKBest(f_classif, k=20) + LR; 5-fold StratifiedKFold(rs=42); noise seeds 0..9"
+2000,5000,2.5,234,0.117,10,0.5089,0.0214,0.7338,0.0109,0.2248,0.0172,0.132,0.3035,0.1714,0.0151,"train subsample (stratified, seed 42), N(0,1) noise only, SelectKBest(f_classif, k=20) + LR; 5-fold StratifiedKFold(rs=42); noise seeds 0..9"

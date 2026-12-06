@@ -1,0 +1,10 @@
+column,n_categories_incl_missing,categories,scope
+job,12,<NaN>|admin.|blue-collar|entrepreneur|housemaid|management|retired|self-employed|services|student|technician|unemployed,full_data
+marital,3,divorced|married|single,full_data
+education,4,<NaN>|primary|secondary|tertiary,full_data
+default,2,no|yes,full_data
+housing,2,no|yes,full_data
+loan,2,no|yes,full_data
+contact,3,<NaN>|cellular|telephone,full_data
+month,12,apr|aug|dec|feb|jan|jul|jun|mar|may|nov|oct|sep,full_data
+poutcome,4,<NaN>|failure|other|success,full_data

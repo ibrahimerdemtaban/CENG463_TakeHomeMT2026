@@ -1,0 +1,10 @@
+step,action,input,fitted_on,output,executed_in_Q1
+1,Load bank-full (ucimlrepo id=222); rename day_of_week -> day,"raw data (45,211 x 17)",none,DataFrame,yes
+2,Remove target-leaking column duration (xy_bank),DataFrame,none,15 input columns + y,yes
+3,Stratified 70/15/15 split on y (seed 42),all rows,none (y only used to stratify),train 31647 / val 6782 / test 6782,yes
+4,"5-fold StratifiedKFold (shuffle, rs=42)",train split,none,5 train/validation folds,yes
+5,Pipeline per fold: pdays flag + median imputer + scaler | 'missing' imputer + one-hot (+ feature selection) + model,fold-train rows,fold-train rows only,"fold-validation scores (ROC-AUC, PR-AUC)",yes (Q1d)
+6,Model / hyperparameter selection,CV scores,nothing new (selection only),chosen configuration,no - plan for Q2-Q5
+7,Validation check; decision threshold chosen from CV out-of-fold predictions on train (or on val) - caveat: the threshold is transferred to the train+val refit,val split / OOF predictions,pipeline refit on the full train split,"val ROC-AUC / PR-AUC, threshold",partly (val scores in Q1b/Q1d; threshold in Q2)
+8,Final refit of the chosen pipeline,train + val,train + val,final model,no - plan for Q2-Q5
+9,"Single test evaluation, no further changes",test split,nothing (predict only),reported test metrics,no - plan for Q2-Q5

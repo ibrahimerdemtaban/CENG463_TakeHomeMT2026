@@ -1,0 +1,3 @@
+# Sadece yerel ortam için (Colab'da kurma: Colab'ın kendi kernel'ını bozabilir)
+-r requirements.txt
+ipykernel==7.4.0

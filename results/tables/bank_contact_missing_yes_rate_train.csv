@@ -1,0 +1,3 @@
+group,n_train,n_yes,yes_rate_pct,scope
+contact is NaN,9104,378,4.15,train
+contact observed,22543,3325,14.75,train
