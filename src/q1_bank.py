@@ -526,10 +526,11 @@ def part_b_temporal_metric(df: pd.DataFrame) -> pd.DataFrame:
             "val_roc_auc": roc_auc_score(yva, p), "val_pr_auc": average_precision_score(yva, p),
         })
     t = pd.DataFrame(rows)
-    t["val_minus_cv_roc_auc"] = t["val_roc_auc"] - t["cv_roc_auc_mean"]
-    t["val_minus_cv_pr_auc"] = t["val_pr_auc"] - t["cv_pr_auc_mean"]
     fcols = [c for c in t.columns if t[c].dtype.kind == "f" and "pct" not in c]
     t[fcols] = t[fcols].round(4) + 0.0
+    # differences from the rounded (reported) values -> platform-stable at the reported precision
+    t["val_minus_cv_roc_auc"] = (t["val_roc_auc"] - t["cv_roc_auc_mean"]).round(4) + 0.0
+    t["val_minus_cv_pr_auc"] = (t["val_pr_auc"] - t["cv_pr_auc_mean"]).round(4) + 0.0
     t["pipeline"] = "VALID pipeline of (d): preprocessor + SelectKBest(k=20) + LR; CV = 5-fold stratified within train"
     save(t, "q1_split_temporal_metric")
     tex(t.drop(columns=["pipeline"]), "q1_split_temporal_metric",
@@ -778,8 +779,8 @@ def part_d(df: pd.DataFrame, tr: pd.DataFrame, va: pd.DataFrame) -> dict:
     p = lr().fit(Ztr, ytr).predict_proba(Zva)[:, 1]
     valid_sel = set(valid_pipeline().fit(X_all.loc[pos_tr], ytr)[:-1].get_feature_names_out())
     inv_sel = set(pre.get_feature_names_out()[sel.get_support()])
-    d_cv = float(np.mean(cvr_a["test_roc"]) - np.mean(cvr["test_roc"]))
-    d_val = float(roc_auc_score(yva, p) - rows[0]["val_roc_auc"])
+    d_cv = round(round(float(np.mean(cvr_a["test_roc"])), 4) - round(float(np.mean(cvr["test_roc"])), 4), 4) + 0.0
+    d_val = round(round(float(roc_auc_score(yva, p)), 4) - round(rows[0]["val_roc_auc"], 4), 4) + 0.0
     rows.append(summarize(
         "invalid_a_orig", "INVALID-A: preprocessing + feature selection fit on train+val rows before CV",
         "INVALID", "original (15 inputs, duration dropped)", cvr_a, roc_auc_score(yva, p),
@@ -800,11 +801,12 @@ def part_d(df: pd.DataFrame, tr: pd.DataFrame, va: pd.DataFrame) -> dict:
                           "pipeline itself is fitted correctly per fold; the leak is the feature"))
 
     res = pd.DataFrame(rows)
-    base = res.set_index("key").loc["valid_orig"]
-    for metric in ("cv_roc_auc_mean", "cv_pr_auc_mean", "val_roc_auc", "val_pr_auc"):
-        res[f"delta_{metric}_vs_valid"] = res[metric] - base[metric]
     fcols = [c for c in res.columns if res[c].dtype.kind == "f"]
     res[fcols] = res[fcols].round(4) + 0.0
+    # deltas from the rounded (reported) values -> platform-stable at the reported precision
+    base = res.set_index("key").loc["valid_orig"]
+    for metric in ("cv_roc_auc_mean", "cv_pr_auc_mean", "val_roc_auc", "val_pr_auc"):
+        res[f"delta_{metric}_vs_valid"] = (res[metric] - base[metric]).round(4) + 0.0
     res.insert(1, "model", "LogisticRegression(max_iter=2000, random_state=42)")
     res["cv"] = f"StratifiedKFold({CV_FOLDS}, shuffle, rs={SEED}) on train (n={len(pos_tr)})"
     res["val_n"] = len(pos_va)
