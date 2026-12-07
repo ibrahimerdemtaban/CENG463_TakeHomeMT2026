@@ -1,0 +1,17 @@
+feature,in_correlated_group,OLS,Ridge best,Ridge 1-SE,Ridge CV-matched,Lasso best,Lasso 1-SE,Lasso one-of-group
+longitude,False,-51433.3,-51433.3,-29915.5,-15507.0,-51419.0,-30751.8,0.0
+latitude,False,-52186.8,-52186.8,-29953.2,-15958.3,-52175.7,-30889.7,0.0
+housing_median_age,False,13339.8,13339.8,13912.4,13207.7,13339.5,13138.0,10037.1
+total_rooms,True,-10197.8,-10197.8,-1873.3,5305.8,-10178.5,0.0,0.0
+total_bedrooms,True,29560.7,29560.7,20557.7,9088.1,29551.3,19861.1,3708.0
+population,True,-43108.3,-43108.3,-33599.9,-17219.2,-43101.5,-34697.9,0.0
+households,True,28558.3,28558.2,20741.3,9524.3,28542.0,20203.8,0.0
+median_income,False,74000.4,74000.4,70670.9,60836.2,73995.2,71629.1,69391.1
+ocean: INLAND vs <1H OCEAN,False,-39732.1,-39732.1,-49165.6,-41705.2,-39738.8,-51546.3,-53422.0
+ocean: ISLAND vs <1H OCEAN,False,141587.3,141557.1,-9702.5,-10917.5,137976.1,0.0,0.0
+ocean: NEAR BAY vs <1H OCEAN,False,-2823.6,-2823.6,-1054.7,-2773.0,-2806.1,0.0,0.0
+ocean: NEAR OCEAN vs <1H OCEAN,False,5886.3,5886.3,5717.7,-257.6,5881.0,1493.5,0.0
+group sum (4 counts),True,4812.8,4812.8,5825.8,6699.0,4813.3,5366.9,3708.0
+exact zero numeric coefficients (of 8),False,0.0,0.0,0.0,0.0,0.0,1.0,5.0
+convergence warnings (full-train fit),False,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+CV RMSE (USD),False,69072.3,69072.3,69682.0,74139.6,69072.6,69487.1,74301.5

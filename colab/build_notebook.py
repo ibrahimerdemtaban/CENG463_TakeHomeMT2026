@@ -26,11 +26,14 @@ REPO_BRANCH = "main"
 QN_SCRIPTS = {
     "q1": ["src/q1_bank.py"],
     "q2": ["src/q2_bank.py"],
-    "q3": [],
+    "q3": ["src/q3_housing.py"],
     "q4": [],
     "q5": [],
 }
-ENABLED = {"q1", "q2"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
+ENABLED = {"q1", "q2", "q3"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
+QN_NOTES = {  # soru hücresinin markdown'ına eklenen kısa not
+    "q3": " Not: Q3 Colab'da ~10–15 dk sürebilir (random forest tuning + learning curve; yerelde ~2–3 dk).",
+}
 
 QUESTIONS = [
     ("q1", "Q1 — Data preparation & leakage"),
@@ -363,7 +366,7 @@ for prefix, title in QUESTIONS:
         md(f"""
             ## {title}
 
-            Çalışan script(ler): {listed}.
+            Çalışan script(ler): {listed}.{QN_NOTES.get(prefix, "")}
         """)
         code(f"""
             run_scripts("{prefix}")

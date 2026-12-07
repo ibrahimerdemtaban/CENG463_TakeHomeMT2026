@@ -1,0 +1,63 @@
+{
+  "label": "colab",
+  "generated_at_utc": "2026-12-07T08:49:13+00:00",
+  "python": {
+    "version": "3.13.16",
+    "implementation": "CPython",
+    "build": "main Oct  1 2026 15:40:24",
+    "compiler": "GCC 13.3.0"
+  },
+  "os": {
+    "system": "Linux",
+    "release": "6.6.159+",
+    "version": "#1 SMP Thu Oct 22 03:07:54 UTC 2026",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "cpu": {
+    "model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "machine": "x86_64",
+    "logical_cores": 2
+  },
+  "memory": {
+    "total_gb": 12.67,
+    "physical_cores": 1
+  },
+  "gpu": [
+    "Tesla T4, 15360 MiB, 580.82.07"
+  ],
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2",
+    "ucimlrepo": "0.0.7",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "blas_openmp": [
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "version": null,
+      "num_threads": 2
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.29.dev",
+      "num_threads": 2,
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.31.188.0",
+      "num_threads": 2,
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ]
+}

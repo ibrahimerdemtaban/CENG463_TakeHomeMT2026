@@ -1,0 +1,3 @@
+model,n_cells_ge20_rows,rows_in_these_cells,cell_mean_residual_min,cell_mean_residual_max,cell_mean_residual_sd,n_cells_abs_mean_gt_20k,pct_val_rows_in_those_cells
+OLS,29,2634,-57673.8,73728.3,26796.9,12,30.04
+RandomForest,29,2634,-28112.2,47475.8,13185.1,3,2.16

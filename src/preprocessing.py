@@ -192,3 +192,35 @@ def build_bank_nb_categorical_preprocessor(n_bins: int = 10) -> NBDiscretizer:
     previous == 0 as own bins) + integer-coded categoricals (NaN -> "missing")."""
     return NBDiscretizer(numeric_cols=BANK_NUMERIC, categorical_cols=BANK_CATEGORICAL,
                          n_bins=n_bins, special_values={"pdays": PDAYS_SENTINEL, "previous": 0})
+
+
+# ---------------------------------------------------------------- California Housing (Q3)
+HOUSING_NUMERIC = ["longitude", "latitude", "housing_median_age", "total_rooms", "total_bedrooms",
+                   "population", "households", "median_income"]
+HOUSING_CATEGORICAL = ["ocean_proximity"]
+
+
+def build_housing_preprocessor(scale: bool = True, poly_degree: int = 1) -> ColumnTransformer:
+    """ColumnTransformer for the California Housing data (added for Q3).
+
+    Numeric branch:     SimpleImputer(median) (total_bedrooms has ~1% NaN)
+                        -> StandardScaler (scale=True, linear models) or passthrough (trees)
+                        -> optional PolynomialFeatures(poly_degree, no bias) + StandardScaler
+                           (complexity curves; numeric columns only, ocean_proximity not crossed)
+    Categorical branch: OneHotEncoder(handle_unknown="ignore") on ocean_proximity (no NaN; the
+                        rare ISLAND level may be absent from a training fold -> all-zero row).
+    All statistics (medians, means/sds, categories) are learned in ``fit`` only.
+    """
+    from sklearn.preprocessing import PolynomialFeatures
+
+    num_steps = [("impute", SimpleImputer(strategy="median")),
+                 ("scale", StandardScaler() if scale else "passthrough")]
+    if poly_degree > 1:
+        num_steps += [("poly", PolynomialFeatures(degree=poly_degree, include_bias=False)),
+                      ("poly_scale", StandardScaler())]
+    return ColumnTransformer(
+        [("num", Pipeline(num_steps), list(HOUSING_NUMERIC)),
+         ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), list(HOUSING_CATEGORICAL))],
+        remainder="drop",
+        verbose_feature_names_out=True,
+    )

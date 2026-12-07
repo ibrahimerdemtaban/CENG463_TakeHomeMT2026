@@ -1,0 +1,703 @@
+model,alpha,feature,coef,is_zero
+Ridge,0.001,longitude,-51433.25,False
+Ridge,0.001,latitude,-52186.81,False
+Ridge,0.001,housing_median_age,13339.81,False
+Ridge,0.001,total_rooms,-10197.82,False
+Ridge,0.001,total_bedrooms,29560.74,False
+Ridge,0.001,population,-43108.28,False
+Ridge,0.001,households,28558.19,False
+Ridge,0.001,median_income,74000.41,False
+Ridge,0.001,ocean_proximity_<1H OCEAN,-20977.55,False
+Ridge,0.001,ocean_proximity_INLAND,-60709.64,False
+Ridge,0.001,ocean_proximity_ISLAND,120579.55,False
+Ridge,0.001,ocean_proximity_NEAR BAY,-23801.11,False
+Ridge,0.001,ocean_proximity_NEAR OCEAN,-15091.24,False
+Ridge,0.0017782794100389228,longitude,-51433.23,False
+Ridge,0.0017782794100389228,latitude,-52186.8,False
+Ridge,0.0017782794100389228,housing_median_age,13339.82,False
+Ridge,0.0017782794100389228,total_rooms,-10197.79,False
+Ridge,0.0017782794100389228,total_bedrooms,29560.76,False
+Ridge,0.0017782794100389228,population,-43108.27,False
+Ridge,0.0017782794100389228,households,28558.13,False
+Ridge,0.0017782794100389228,median_income,74000.4,False
+Ridge,0.0017782794100389228,ocean_proximity_<1H OCEAN,-20972.86,False
+Ridge,0.0017782794100389228,ocean_proximity_INLAND,-60704.96,False
+Ridge,0.0017782794100389228,ocean_proximity_ISLAND,120560.76,False
+Ridge,0.0017782794100389228,ocean_proximity_NEAR BAY,-23796.4,False
+Ridge,0.0017782794100389228,ocean_proximity_NEAR OCEAN,-15086.54,False
+Ridge,0.0031622776601683794,longitude,-51433.18,False
+Ridge,0.0031622776601683794,latitude,-52186.77,False
+Ridge,0.0031622776601683794,housing_median_age,13339.83,False
+Ridge,0.0031622776601683794,total_rooms,-10197.75,False
+Ridge,0.0031622776601683794,total_bedrooms,29560.79,False
+Ridge,0.0031622776601683794,population,-43108.24,False
+Ridge,0.0031622776601683794,households,28558.04,False
+Ridge,0.0031622776601683794,median_income,74000.38,False
+Ridge,0.0031622776601683794,ocean_proximity_<1H OCEAN,-20964.52,False
+Ridge,0.0031622776601683794,ocean_proximity_INLAND,-60696.64,False
+Ridge,0.0031622776601683794,ocean_proximity_ISLAND,120527.37,False
+Ridge,0.0031622776601683794,ocean_proximity_NEAR BAY,-23788.02,False
+Ridge,0.0031622776601683794,ocean_proximity_NEAR OCEAN,-15078.19,False
+Ridge,0.005623413251903491,longitude,-51433.1,False
+Ridge,0.005623413251903491,latitude,-52186.71,False
+Ridge,0.005623413251903491,housing_median_age,13339.84,False
+Ridge,0.005623413251903491,total_rooms,-10197.67,False
+Ridge,0.005623413251903491,total_bedrooms,29560.85,False
+Ridge,0.005623413251903491,population,-43108.2,False
+Ridge,0.005623413251903491,households,28557.86,False
+Ridge,0.005623413251903491,median_income,74000.35,False
+Ridge,0.005623413251903491,ocean_proximity_<1H OCEAN,-20949.71,False
+Ridge,0.005623413251903491,ocean_proximity_INLAND,-60681.84,False
+Ridge,0.005623413251903491,ocean_proximity_ISLAND,120468.05,False
+Ridge,0.005623413251903491,ocean_proximity_NEAR BAY,-23773.13,False
+Ridge,0.005623413251903491,ocean_proximity_NEAR OCEAN,-15063.36,False
+Ridge,0.01,longitude,-51432.96,False
+Ridge,0.01,latitude,-52186.62,False
+Ridge,0.01,housing_median_age,13339.87,False
+Ridge,0.01,total_rooms,-10197.54,False
+Ridge,0.01,total_bedrooms,29560.96,False
+Ridge,0.01,population,-43108.12,False
+Ridge,0.01,households,28557.55,False
+Ridge,0.01,median_income,74000.29,False
+Ridge,0.01,ocean_proximity_<1H OCEAN,-20923.41,False
+Ridge,0.01,ocean_proximity_INLAND,-60655.58,False
+Ridge,0.01,ocean_proximity_ISLAND,120362.69,False
+Ridge,0.01,ocean_proximity_NEAR BAY,-23746.69,False
+Ridge,0.01,ocean_proximity_NEAR OCEAN,-15037.02,False
+Ridge,0.01778279410038923,longitude,-51432.7,False
+Ridge,0.01778279410038923,latitude,-52186.45,False
+Ridge,0.01778279410038923,housing_median_age,13339.93,False
+Ridge,0.01778279410038923,total_rooms,-10197.3,False
+Ridge,0.01778279410038923,total_bedrooms,29561.15,False
+Ridge,0.01778279410038923,population,-43107.99,False
+Ridge,0.01778279410038923,households,28556.99,False
+Ridge,0.01778279410038923,median_income,74000.18,False
+Ridge,0.01778279410038923,ocean_proximity_<1H OCEAN,-20876.75,False
+Ridge,0.01778279410038923,ocean_proximity_INLAND,-60608.98,False
+Ridge,0.01778279410038923,ocean_proximity_ISLAND,120175.79,False
+Ridge,0.01778279410038923,ocean_proximity_NEAR BAY,-23699.78,False
+Ridge,0.01778279410038923,ocean_proximity_NEAR OCEAN,-14990.28,False
+Ridge,0.03162277660168379,longitude,-51432.24,False
+Ridge,0.03162277660168379,latitude,-52186.14,False
+Ridge,0.03162277660168379,housing_median_age,13340.03,False
+Ridge,0.03162277660168379,total_rooms,-10196.87,False
+Ridge,0.03162277660168379,total_bedrooms,29561.47,False
+Ridge,0.03162277660168379,population,-43107.74,False
+Ridge,0.03162277660168379,households,28556.0,False
+Ridge,0.03162277660168379,median_income,73999.99,False
+Ridge,0.03162277660168379,ocean_proximity_<1H OCEAN,-20794.13,False
+Ridge,0.03162277660168379,ocean_proximity_INLAND,-60526.48,False
+Ridge,0.03162277660168379,ocean_proximity_ISLAND,119844.87,False
+Ridge,0.03162277660168379,ocean_proximity_NEAR BAY,-23616.72,False
+Ridge,0.03162277660168379,ocean_proximity_NEAR OCEAN,-14907.53,False
+Ridge,0.05623413251903491,longitude,-51431.41,False
+Ridge,0.05623413251903491,latitude,-52185.58,False
+Ridge,0.05623413251903491,housing_median_age,13340.2,False
+Ridge,0.05623413251903491,total_rooms,-10196.11,False
+Ridge,0.05623413251903491,total_bedrooms,29562.05,False
+Ridge,0.05623413251903491,population,-43107.31,False
+Ridge,0.05623413251903491,households,28554.26,False
+Ridge,0.05623413251903491,median_income,73999.65,False
+Ridge,0.05623413251903491,ocean_proximity_<1H OCEAN,-20648.33,False
+Ridge,0.05623413251903491,ocean_proximity_INLAND,-60380.9,False
+Ridge,0.05623413251903491,ocean_proximity_ISLAND,119260.88,False
+Ridge,0.05623413251903491,ocean_proximity_NEAR BAY,-23470.14,False
+Ridge,0.05623413251903491,ocean_proximity_NEAR OCEAN,-14761.5,False
+Ridge,0.1,longitude,-51429.89,False
+Ridge,0.1,latitude,-52184.54,False
+Ridge,0.1,housing_median_age,13340.5,False
+Ridge,0.1,total_rooms,-10194.77,False
+Ridge,0.1,total_bedrooms,29563.03,False
+Ridge,0.1,population,-43106.54,False
+Ridge,0.1,households,28551.19,False
+Ridge,0.1,median_income,73999.06,False
+Ridge,0.1,ocean_proximity_<1H OCEAN,-20392.53,False
+Ridge,0.1,ocean_proximity_INLAND,-60125.53,False
+Ridge,0.1,ocean_proximity_ISLAND,118236.34,False
+Ridge,0.1,ocean_proximity_NEAR BAY,-23212.98,False
+Ridge,0.1,ocean_proximity_NEAR OCEAN,-14505.3,False
+Ridge,0.1778279410038923,longitude,-51427.08,False
+Ridge,0.1778279410038923,latitude,-52182.54,False
+Ridge,0.1778279410038923,housing_median_age,13341.02,False
+Ridge,0.1778279410038923,total_rooms,-10192.39,False
+Ridge,0.1778279410038923,total_bedrooms,29564.69,False
+Ridge,0.1778279410038923,population,-43105.16,False
+Ridge,0.1778279410038923,households,28545.85,False
+Ridge,0.1778279410038923,median_income,73998.02,False
+Ridge,0.1778279410038923,ocean_proximity_<1H OCEAN,-19948.35,False
+Ridge,0.1778279410038923,ocean_proximity_INLAND,-59682.19,False
+Ridge,0.1778279410038923,ocean_proximity_ISLAND,116457.33,False
+Ridge,0.1778279410038923,ocean_proximity_NEAR BAY,-22766.4,False
+Ridge,0.1778279410038923,ocean_proximity_NEAR OCEAN,-14060.39,False
+Ridge,0.31622776601683794,longitude,-51421.73,False
+Ridge,0.31622776601683794,latitude,-52178.55,False
+Ridge,0.31622776601683794,housing_median_age,13341.93,False
+Ridge,0.31622776601683794,total_rooms,-10188.21,False
+Ridge,0.31622776601683794,total_bedrooms,29567.34,False
+Ridge,0.31622776601683794,population,-43102.67,False
+Ridge,0.31622776601683794,households,28536.67,False
+Ridge,0.31622776601683794,median_income,73996.21,False
+Ridge,0.31622776601683794,ocean_proximity_<1H OCEAN,-19190.63,False
+Ridge,0.31622776601683794,ocean_proximity_INLAND,-58926.22,False
+Ridge,0.31622776601683794,ocean_proximity_ISLAND,113422.75,False
+Ridge,0.31622776601683794,ocean_proximity_NEAR BAY,-22004.52,False
+Ridge,0.31622776601683794,ocean_proximity_NEAR OCEAN,-13301.39,False
+Ridge,0.5623413251903491,longitude,-51411.22,False
+Ridge,0.5623413251903491,latitude,-52170.22,False
+Ridge,0.5623413251903491,housing_median_age,13343.47,False
+Ridge,0.5623413251903491,total_rooms,-10180.89,False
+Ridge,0.5623413251903491,total_bedrooms,29571.17,False
+Ridge,0.5623413251903491,population,-43098.15,False
+Ridge,0.5623413251903491,households,28521.28,False
+Ridge,0.5623413251903491,median_income,73993.1,False
+Ridge,0.5623413251903491,ocean_proximity_<1H OCEAN,-17936.42,False
+Ridge,0.5623413251903491,ocean_proximity_INLAND,-57675.85,False
+Ridge,0.5623413251903491,ocean_proximity_ISLAND,108400.39,False
+Ridge,0.5623413251903491,ocean_proximity_NEAR BAY,-20743.24,False
+Ridge,0.5623413251903491,ocean_proximity_NEAR OCEAN,-12044.88,False
+Ridge,1.0,longitude,-51389.8,False
+Ridge,1.0,latitude,-52152.02,False
+Ridge,1.0,housing_median_age,13345.99,False
+Ridge,1.0,total_rooms,-10168.21,False
+Ridge,1.0,total_bedrooms,29575.64,False
+Ridge,1.0,population,-43089.88,False
+Ridge,1.0,households,28496.45,False
+Ridge,1.0,median_income,73987.89,False
+Ridge,1.0,ocean_proximity_<1H OCEAN,-15960.42,False
+Ridge,1.0,ocean_proximity_INLAND,-55708.68,False
+Ridge,1.0,ocean_proximity_ISLAND,100489.38,False
+Ridge,1.0,ocean_proximity_NEAR BAY,-18755.5,False
+Ridge,1.0,ocean_proximity_NEAR OCEAN,-10064.77,False
+Ridge,1.7782794100389228,longitude,-51345.03,False
+Ridge,1.7782794100389228,latitude,-52111.34,False
+Ridge,1.7782794100389228,housing_median_age,13349.98,False
+Ridge,1.7782794100389228,total_rooms,-10146.46,False
+Ridge,1.7782794100389228,total_bedrooms,29577.76,False
+Ridge,1.7782794100389228,population,-43074.58,False
+Ridge,1.7782794100389228,households,28458.59,False
+Ridge,1.7782794100389228,median_income,73979.37,False
+Ridge,1.7782794100389228,ocean_proximity_<1H OCEAN,-13076.98,False
+Ridge,1.7782794100389228,ocean_proximity_INLAND,-52845.85,False
+Ridge,1.7782794100389228,ocean_proximity_ISLAND,88950.11,False
+Ridge,1.7782794100389228,ocean_proximity_NEAR BAY,-15853.32,False
+Ridge,1.7782794100389228,ocean_proximity_NEAR OCEAN,-7173.97,False
+Ridge,3.1622776601683795,longitude,-51251.26,False
+Ridge,3.1622776601683795,latitude,-52021.37,False
+Ridge,3.1622776601683795,housing_median_age,13355.96,False
+Ridge,3.1622776601683795,total_rooms,-10109.58,False
+Ridge,3.1622776601683795,total_bedrooms,29569.05,False
+Ridge,3.1622776601683795,population,-43046.12,False
+Ridge,3.1622776601683795,households,28404.78,False
+Ridge,3.1622776601683795,median_income,73965.88,False
+Ridge,3.1622776601683795,ocean_proximity_<1H OCEAN,-9306.93,False
+Ridge,3.1622776601683795,ocean_proximity_INLAND,-49122.84,False
+Ridge,3.1622776601683795,ocean_proximity_ISLAND,73875.12,False
+Ridge,3.1622776601683795,ocean_proximity_NEAR BAY,-12054.55,False
+Ridge,3.1622776601683795,ocean_proximity_NEAR OCEAN,-3390.81,False
+Ridge,5.623413251903491,longitude,-51060.43,False
+Ridge,5.623413251903491,latitude,-51831.11,False
+Ridge,5.623413251903491,housing_median_age,13364.6,False
+Ridge,5.623413251903491,total_rooms,-10047.25,False
+Ridge,5.623413251903491,total_bedrooms,29531.6,False
+Ridge,5.623413251903491,population,-42993.3,False
+Ridge,5.623413251903491,households,28333.0,False
+Ridge,5.623413251903491,median_income,73944.83,False
+Ridge,5.623413251903491,ocean_proximity_<1H OCEAN,-5024.92,False
+Ridge,5.623413251903491,ocean_proximity_INLAND,-44942.3,False
+Ridge,5.623413251903491,ocean_proximity_ISLAND,56782.76,False
+Ridge,5.623413251903491,ocean_proximity_NEAR BAY,-7729.88,False
+Ridge,5.623413251903491,ocean_proximity_NEAR OCEAN,914.35,False
+Ridge,10.0,longitude,-50691.11,False
+Ridge,10.0,latitude,-51454.2,False
+Ridge,10.0,housing_median_age,13377.05,False
+Ridge,10.0,total_rooms,-9941.4,False
+Ridge,10.0,total_bedrooms,29434.89,False
+Ridge,10.0,population,-42896.53,False
+Ridge,10.0,households,28238.85,False
+Ridge,10.0,median_income,73911.55,False
+Ridge,10.0,ocean_proximity_<1H OCEAN,-868.07,False
+Ridge,10.0,ocean_proximity_INLAND,-40988.46,False
+Ridge,10.0,ocean_proximity_ISLAND,40255.0,False
+Ridge,10.0,ocean_proximity_NEAR BAY,-3509.82,False
+Ridge,10.0,ocean_proximity_NEAR OCEAN,5111.34,False
+Ridge,17.78279410038923,longitude,-50015.99,False
+Ridge,17.78279410038923,latitude,-50756.62,False
+Ridge,17.78279410038923,housing_median_age,13395.63,False
+Ridge,17.78279410038923,total_rooms,-9760.11,False
+Ridge,17.78279410038923,total_bedrooms,29233.04,False
+Ridge,17.78279410038923,population,-42722.16,False
+Ridge,17.78279410038923,households,28107.07,False
+Ridge,17.78279410038923,median_income,73857.04,False
+Ridge,17.78279410038923,ocean_proximity_<1H OCEAN,2609.65,False
+Ridge,17.78279410038923,ocean_proximity_INLAND,-37887.18,False
+Ridge,17.78279410038923,ocean_proximity_ISLAND,26557.64,False
+Ridge,17.78279410038923,ocean_proximity_NEAR BAY,63.6,False
+Ridge,17.78279410038923,ocean_proximity_NEAR OCEAN,8656.29,False
+Ridge,31.622776601683793,longitude,-48848.75,False
+Ridge,31.622776601683793,latitude,-49543.68,False
+Ridge,31.622776601683793,housing_median_age,13424.55,False
+Ridge,31.622776601683793,total_rooms,-9448.42,False
+Ridge,31.622776601683793,total_bedrooms,28860.05,False
+Ridge,31.622776601683793,population,-42413.29,False
+Ridge,31.622776601683793,households,27898.86,False
+Ridge,31.622776601683793,median_income,73764.24,False
+Ridge,31.622776601683793,ocean_proximity_<1H OCEAN,5202.72,False
+Ridge,31.622776601683793,ocean_proximity_INLAND,-35945.09,False
+Ridge,31.622776601683793,ocean_proximity_ISLAND,16582.63,False
+Ridge,31.622776601683793,ocean_proximity_NEAR BAY,2803.98,False
+Ridge,31.622776601683793,ocean_proximity_NEAR OCEAN,11355.76,False
+Ridge,56.23413251903491,longitude,-46945.15,False
+Ridge,56.23413251903491,latitude,-47561.58,False
+Ridge,56.23413251903491,housing_median_age,13470.25,False
+Ridge,56.23413251903491,total_rooms,-8916.63,False
+Ridge,56.23413251903491,total_bedrooms,28223.74,False
+Ridge,56.23413251903491,population,-41875.75,False
+Ridge,56.23413251903491,households,27533.43,False
+Ridge,56.23413251903491,median_income,73602.41,False
+Ridge,56.23413251903491,ocean_proximity_<1H OCEAN,7022.14,False
+Ridge,56.23413251903491,ocean_proximity_INLAND,-35173.54,False
+Ridge,56.23413251903491,ocean_proximity_ISLAND,9978.81,False
+Ridge,56.23413251903491,ocean_proximity_NEAR BAY,4845.5,False
+Ridge,56.23413251903491,ocean_proximity_NEAR OCEAN,13327.08,False
+Ridge,100.0,longitude,-44057.06,False
+Ridge,100.0,latitude,-44554.56,False
+Ridge,100.0,housing_median_age,13540.66,False
+Ridge,100.0,total_rooms,-8030.52,False
+Ridge,100.0,total_bedrooms,27205.24,False
+Ridge,100.0,population,-40961.05,False
+Ridge,100.0,households,26862.27,False
+Ridge,100.0,median_income,73318.27,False
+Ridge,100.0,ocean_proximity_<1H OCEAN,8311.64,False
+Ridge,100.0,ocean_proximity_INLAND,-35423.47,False
+Ridge,100.0,ocean_proximity_ISLAND,5874.09,False
+Ridge,100.0,ocean_proximity_NEAR BAY,6445.21,False
+Ridge,100.0,ocean_proximity_NEAR OCEAN,14792.53,False
+Ridge,177.82794100389228,longitude,-40074.35,False
+Ridge,177.82794100389228,latitude,-40415.31,False
+Ridge,177.82794100389228,housing_median_age,13642.3,False
+Ridge,177.82794100389228,total_rooms,-6621.02,False
+Ridge,177.82794100389228,total_bedrooms,25669.22,False
+Ridge,177.82794100389228,population,-39454.51,False
+Ridge,177.82794100389228,households,25655.32,False
+Ridge,177.82794100389228,median_income,72825.27,False
+Ridge,177.82794100389228,ocean_proximity_<1H OCEAN,9300.15,False
+Ridge,177.82794100389228,ocean_proximity_INLAND,-36412.66,False
+Ridge,177.82794100389228,ocean_proximity_ISLAND,3417.24,False
+Ridge,177.82794100389228,ocean_proximity_NEAR BAY,7805.35,False
+Ridge,177.82794100389228,ocean_proximity_NEAR OCEAN,15889.92,False
+Ridge,316.22776601683796,longitude,-35194.67,False
+Ridge,316.22776601683796,latitude,-35365.9,False
+Ridge,316.22776601683796,housing_median_age,13773.68,False
+Ridge,316.22776601683796,total_rooms,-4552.12,False
+Ridge,316.22776601683796,total_bedrooms,23483.0,False
+Ridge,316.22776601683796,population,-37087.28,False
+Ridge,316.22776601683796,households,23655.54,False
+Ridge,316.22776601683796,median_income,71997.17,False
+Ridge,316.22776601683796,ocean_proximity_<1H OCEAN,10131.16,False
+Ridge,316.22776601683796,ocean_proximity_INLAND,-37635.01,False
+Ridge,316.22776601683796,ocean_proximity_ISLAND,1975.98,False
+Ridge,316.22776601683796,ocean_proximity_NEAR BAY,8966.42,False
+Ridge,316.22776601683796,ocean_proximity_NEAR OCEAN,16561.44,False
+Ridge,562.341325190349,longitude,-29915.49,False
+Ridge,562.341325190349,latitude,-29953.2,False
+Ridge,562.341325190349,housing_median_age,13912.38,False
+Ridge,562.341325190349,total_rooms,-1873.33,False
+Ridge,562.341325190349,total_bedrooms,20557.67,False
+Ridge,562.341325190349,population,-33599.85,False
+Ridge,562.341325190349,households,20741.32,False
+Ridge,562.341325190349,median_income,70670.87,False
+Ridge,562.341325190349,ocean_proximity_<1H OCEAN,10841.0,False
+Ridge,562.341325190349,ocean_proximity_INLAND,-38324.57,False
+Ridge,562.341325190349,ocean_proximity_ISLAND,1138.5,False
+Ridge,562.341325190349,ocean_proximity_NEAR BAY,9786.34,False
+Ridge,562.341325190349,ocean_proximity_NEAR OCEAN,16558.73,False
+Ridge,1000.0,longitude,-24747.92,False
+Ridge,1000.0,latitude,-24751.8,False
+Ridge,1000.0,housing_median_age,13988.88,False
+Ridge,1000.0,total_rooms,1042.31,False
+Ridge,1000.0,total_bedrooms,16946.03,False
+Ridge,1000.0,population,-28885.92,False
+Ridge,1000.0,households,17093.59,False
+Ridge,1000.0,median_income,68631.81,False
+Ridge,1000.0,ocean_proximity_<1H OCEAN,11360.78,False
+Ridge,1000.0,ocean_proximity_INLAND,-37643.17,False
+Ridge,1000.0,ocean_proximity_ISLAND,654.04,False
+Ridge,1000.0,ocean_proximity_NEAR BAY,10029.81,False
+Ridge,1000.0,ocean_proximity_NEAR OCEAN,15598.54,False
+Ridge,1778.2794100389228,longitude,-19938.72,False
+Ridge,1778.2794100389228,latitude,-20069.24,False
+Ridge,1778.2794100389228,housing_median_age,13843.34,False
+Ridge,1778.2794100389228,total_rooms,3598.75,False
+Ridge,1778.2794100389228,total_bedrooms,12949.9,False
+Ridge,1778.2794100389228,population,-23196.41,False
+Ridge,1778.2794100389228,households,13176.73,False
+Ridge,1778.2794100389228,median_income,65535.43,False
+Ridge,1778.2794100389228,ocean_proximity_<1H OCEAN,11527.82,False
+Ridge,1778.2794100389228,ocean_proximity_INLAND,-35044.07,False
+Ridge,1778.2794100389228,ocean_proximity_ISLAND,374.4,False
+Ridge,1778.2794100389228,ocean_proximity_NEAR BAY,9536.36,False
+Ridge,1778.2794100389228,ocean_proximity_NEAR OCEAN,13605.48,False
+Ridge,3162.2776601683795,longitude,-15506.96,False
+Ridge,3162.2776601683795,latitude,-15958.35,False
+Ridge,3162.2776601683795,housing_median_age,13207.74,False
+Ridge,3162.2776601683795,total_rooms,5305.84,False
+Ridge,3162.2776601683795,total_bedrooms,9088.15,False
+Ridge,3162.2776601683795,population,-17219.23,False
+Ridge,3162.2776601683795,households,9524.26,False
+Ridge,3162.2776601683795,median_income,60836.21,False
+Ridge,3162.2776601683795,ocean_proximity_<1H OCEAN,11130.65,False
+Ridge,3162.2776601683795,ocean_proximity_INLAND,-30574.54,False
+Ridge,3162.2776601683795,ocean_proximity_ISLAND,213.17,False
+Ridge,3162.2776601683795,ocean_proximity_NEAR BAY,8357.7,False
+Ridge,3162.2776601683795,ocean_proximity_NEAR OCEAN,10873.02,False
+Ridge,5623.413251903491,longitude,-11465.12,False
+Ridge,5623.413251903491,latitude,-12392.78,False
+Ridge,5623.413251903491,housing_median_age,11816.02,False
+Ridge,5623.413251903491,total_rooms,5989.02,False
+Ridge,5623.413251903491,total_bedrooms,5877.67,False
+Ridge,5623.413251903491,population,-11806.8,False
+Ridge,5623.413251903491,households,6520.39,False
+Ridge,5623.413251903491,median_income,53966.78,False
+Ridge,5623.413251903491,ocean_proximity_<1H OCEAN,10035.91,False
+Ridge,5623.413251903491,ocean_proximity_INLAND,-24876.33,False
+Ridge,5623.413251903491,ocean_proximity_ISLAND,120.42,False
+Ridge,5623.413251903491,ocean_proximity_NEAR BAY,6750.5,False
+Ridge,5623.413251903491,ocean_proximity_NEAR OCEAN,7969.51,False
+Ridge,10000.0,longitude,-7932.5,False
+Ridge,10000.0,latitude,-9348.38,False
+Ridge,10000.0,housing_median_age,9656.79,False
+Ridge,10000.0,total_rooms,5752.65,False
+Ridge,10000.0,total_bedrooms,3586.93,False
+Ridge,10000.0,population,-7525.43,False
+Ridge,10000.0,households,4308.02,False
+Ridge,10000.0,median_income,44868.13,False
+Ridge,10000.0,ocean_proximity_<1H OCEAN,8335.58,False
+Ridge,10000.0,ocean_proximity_INLAND,-18864.68,False
+Ridge,10000.0,ocean_proximity_ISLAND,67.41,False
+Ridge,10000.0,ocean_proximity_NEAR BAY,5039.34,False
+Ridge,10000.0,ocean_proximity_NEAR OCEAN,5422.34,False
+Ridge,17782.794100389227,longitude,-5082.03,False
+Ridge,17782.794100389227,latitude,-6800.66,False
+Ridge,17782.794100389227,housing_median_age,7115.96,False
+Ridge,17782.794100389227,total_rooms,4882.36,False
+Ridge,17782.794100389227,total_bedrooms,2162.98,False
+Ridge,17782.794100389227,population,-4484.42,False
+Ridge,17782.794100389227,households,2816.9,False
+Ridge,17782.794100389227,median_income,34458.19,False
+Ridge,17782.794100389227,ocean_proximity_<1H OCEAN,6348.75,False
+Ridge,17782.794100389227,ocean_proximity_INLAND,-13359.09,False
+Ridge,17782.794100389227,ocean_proximity_ISLAND,37.46,False
+Ridge,17782.794100389227,ocean_proximity_NEAR BAY,3490.28,False
+Ridge,17782.794100389227,ocean_proximity_NEAR OCEAN,3482.61,False
+Ridge,31622.776601683792,longitude,-3018.19,False
+Ridge,31622.776601683792,latitude,-4732.0,False
+Ridge,31622.776601683792,housing_median_age,4755.57,False
+Ridge,31622.776601683792,total_rooms,3741.65,False
+Ridge,31622.776601683792,total_bedrooms,1352.44,False
+Ridge,31622.776601683792,population,-2503.37,False
+Ridge,31622.776601683792,households,1857.99,False
+Ridge,31622.776601683792,median_income,24370.8,False
+Ridge,31622.776601683792,ocean_proximity_<1H OCEAN,4455.73,False
+Ridge,31622.776601683792,ocean_proximity_INLAND,-8879.97,False
+Ridge,31622.776601683792,ocean_proximity_ISLAND,20.74,False
+Ridge,31622.776601683792,ocean_proximity_NEAR BAY,2259.58,False
+Ridge,31622.776601683792,ocean_proximity_NEAR OCEAN,2143.92,False
+Ridge,56234.13251903491,longitude,-1689.32,False
+Ridge,56234.13251903491,latitude,-3133.76,False
+Ridge,56234.13251903491,housing_median_age,2943.36,False
+Ridge,56234.13251903491,total_rooms,2637.72,False
+Ridge,56234.13251903491,total_bedrooms,884.35,False
+Ridge,56234.13251903491,population,-1315.59,False
+Ridge,56234.13251903491,households,1232.77,False
+Ridge,56234.13251903491,median_income,16023.79,False
+Ridge,56234.13251903491,ocean_proximity_<1H OCEAN,2917.29,False
+Ridge,56234.13251903491,ocean_proximity_INLAND,-5594.62,False
+Ridge,56234.13251903491,ocean_proximity_ISLAND,11.49,False
+Ridge,56234.13251903491,ocean_proximity_NEAR BAY,1385.86,False
+Ridge,56234.13251903491,ocean_proximity_NEAR OCEAN,1279.98,False
+Ridge,100000.0,longitude,-915.02,False
+Ridge,100000.0,latitude,-1979.06,False
+Ridge,100000.0,housing_median_age,1732.17,False
+Ridge,100000.0,total_rooms,1739.11,False
+Ridge,100000.0,total_bedrooms,583.95,False
+Ridge,100000.0,population,-661.64,False
+Ridge,100000.0,households,805.99,False
+Ridge,100000.0,median_income,9959.45,False
+Ridge,100000.0,ocean_proximity_<1H OCEAN,1810.78,False
+Ridge,100000.0,ocean_proximity_INLAND,-3383.75,False
+Ridge,100000.0,ocean_proximity_ISLAND,6.39,False
+Ridge,100000.0,ocean_proximity_NEAR BAY,818.78,False
+Ridge,100000.0,ocean_proximity_NEAR OCEAN,747.79,False
+Lasso,1.0,longitude,-51419.01,False
+Lasso,1.0,latitude,-52175.71,False
+Lasso,1.0,housing_median_age,13339.45,False
+Lasso,1.0,total_rooms,-10178.52,False
+Lasso,1.0,total_bedrooms,29551.31,False
+Lasso,1.0,population,-43101.52,False
+Lasso,1.0,households,28542.03,False
+Lasso,1.0,median_income,73995.17,False
+Lasso,1.0,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,1.0,ocean_proximity_INLAND,-39738.81,False
+Lasso,1.0,ocean_proximity_ISLAND,137976.05,False
+Lasso,1.0,ocean_proximity_NEAR BAY,-2806.11,False
+Lasso,1.0,ocean_proximity_NEAR OCEAN,5880.99,False
+Lasso,1.7782794100389228,longitude,-51407.9,False
+Lasso,1.7782794100389228,latitude,-52167.01,False
+Lasso,1.7782794100389228,housing_median_age,13339.17,False
+Lasso,1.7782794100389228,total_rooms,-10163.47,False
+Lasso,1.7782794100389228,total_bedrooms,29543.98,False
+Lasso,1.7782794100389228,population,-43096.25,False
+Lasso,1.7782794100389228,households,28529.4,False
+Lasso,1.7782794100389228,median_income,73991.06,False
+Lasso,1.7782794100389228,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,1.7782794100389228,ocean_proximity_INLAND,-39744.15,False
+Lasso,1.7782794100389228,ocean_proximity_ISLAND,135165.51,False
+Lasso,1.7782794100389228,ocean_proximity_NEAR BAY,-2792.58,False
+Lasso,1.7782794100389228,ocean_proximity_NEAR OCEAN,5876.84,False
+Lasso,3.1622776601683795,longitude,-51388.16,False
+Lasso,3.1622776601683795,latitude,-52151.67,False
+Lasso,3.1622776601683795,housing_median_age,13338.69,False
+Lasso,3.1622776601683795,total_rooms,-10136.74,False
+Lasso,3.1622776601683795,total_bedrooms,29530.97,False
+Lasso,3.1622776601683795,population,-43086.87,False
+Lasso,3.1622776601683795,households,28506.94,False
+Lasso,3.1622776601683795,median_income,73983.8,False
+Lasso,3.1622776601683795,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,3.1622776601683795,ocean_proximity_INLAND,-39753.36,False
+Lasso,3.1622776601683795,ocean_proximity_ISLAND,130167.6,False
+Lasso,3.1622776601683795,ocean_proximity_NEAR BAY,-2768.29,False
+Lasso,3.1622776601683795,ocean_proximity_NEAR OCEAN,5869.51,False
+Lasso,5.623413251903491,longitude,-51353.06,False
+Lasso,5.623413251903491,latitude,-52124.55,False
+Lasso,5.623413251903491,housing_median_age,13337.88,False
+Lasso,5.623413251903491,total_rooms,-10089.26,False
+Lasso,5.623413251903491,total_bedrooms,29507.88,False
+Lasso,5.623413251903491,population,-43070.16,False
+Lasso,5.623413251903491,households,28467.0,False
+Lasso,5.623413251903491,median_income,73970.94,False
+Lasso,5.623413251903491,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,5.623413251903491,ocean_proximity_INLAND,-39769.45,False
+Lasso,5.623413251903491,ocean_proximity_ISLAND,121279.96,False
+Lasso,5.623413251903491,ocean_proximity_NEAR BAY,-2724.85,False
+Lasso,5.623413251903491,ocean_proximity_NEAR OCEAN,5856.55,False
+Lasso,10.0,longitude,-51290.9,False
+Lasso,10.0,latitude,-52075.76,False
+Lasso,10.0,housing_median_age,13336.24,False
+Lasso,10.0,total_rooms,-10004.72,False
+Lasso,10.0,total_bedrooms,29467.09,False
+Lasso,10.0,population,-43040.43,False
+Lasso,10.0,households,28395.54,False
+Lasso,10.0,median_income,73947.83,False
+Lasso,10.0,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,10.0,ocean_proximity_INLAND,-39799.57,False
+Lasso,10.0,ocean_proximity_ISLAND,105474.87,False
+Lasso,10.0,ocean_proximity_NEAR BAY,-2649.07,False
+Lasso,10.0,ocean_proximity_NEAR OCEAN,5833.09,False
+Lasso,17.78279410038923,longitude,-51146.31,False
+Lasso,17.78279410038923,latitude,-51953.42,False
+Lasso,17.78279410038923,housing_median_age,13334.03,False
+Lasso,17.78279410038923,total_rooms,-9839.68,False
+Lasso,17.78279410038923,total_bedrooms,29378.59,False
+Lasso,17.78279410038923,population,-42992.35,False
+Lasso,17.78279410038923,households,28275.26,False
+Lasso,17.78279410038923,median_income,73903.94,False
+Lasso,17.78279410038923,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,17.78279410038923,ocean_proximity_INLAND,-39877.5,False
+Lasso,17.78279410038923,ocean_proximity_ISLAND,77380.24,False
+Lasso,17.78279410038923,ocean_proximity_NEAR BAY,-2512.31,False
+Lasso,17.78279410038923,ocean_proximity_NEAR OCEAN,5795.26,False
+Lasso,31.622776601683793,longitude,-50904.03,False
+Lasso,31.622776601683793,latitude,-51752.63,False
+Lasso,31.622776601683793,housing_median_age,13329.9,False
+Lasso,31.622776601683793,total_rooms,-9561.07,False
+Lasso,31.622776601683793,total_bedrooms,29232.07,False
+Lasso,31.622776601683793,population,-42902.16,False
+Lasso,31.622776601683793,households,28060.09,False
+Lasso,31.622776601683793,median_income,73829.37,False
+Lasso,31.622776601683793,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,31.622776601683793,ocean_proximity_INLAND,-40000.94,False
+Lasso,31.622776601683793,ocean_proximity_ISLAND,27417.21,False
+Lasso,31.622776601683793,ocean_proximity_NEAR BAY,-2267.02,False
+Lasso,31.622776601683793,ocean_proximity_NEAR OCEAN,5727.49,False
+Lasso,56.23413251903491,longitude,-50370.29,False
+Lasso,56.23413251903491,latitude,-51277.36,False
+Lasso,56.23413251903491,housing_median_age,13310.55,False
+Lasso,56.23413251903491,total_rooms,-9092.47,False
+Lasso,56.23413251903491,total_bedrooms,28861.98,False
+Lasso,56.23413251903491,population,-42723.98,False
+Lasso,56.23413251903491,households,27799.77,False
+Lasso,56.23413251903491,median_income,73716.14,False
+Lasso,56.23413251903491,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,56.23413251903491,ocean_proximity_INLAND,-40238.57,False
+Lasso,56.23413251903491,ocean_proximity_ISLAND,0.0,True
+Lasso,56.23413251903491,ocean_proximity_NEAR BAY,-1783.28,False
+Lasso,56.23413251903491,ocean_proximity_NEAR OCEAN,5668.0,False
+Lasso,100.0,longitude,-49335.98,False
+Lasso,100.0,latitude,-50334.41,False
+Lasso,100.0,housing_median_age,13266.75,False
+Lasso,100.0,total_rooms,-8288.33,False
+Lasso,100.0,total_bedrooms,28129.81,False
+Lasso,100.0,population,-42388.09,False
+Lasso,100.0,households,27424.21,False
+Lasso,100.0,median_income,73532.15,False
+Lasso,100.0,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,100.0,ocean_proximity_INLAND,-40676.69,False
+Lasso,100.0,ocean_proximity_ISLAND,0.0,True
+Lasso,100.0,ocean_proximity_NEAR BAY,-884.51,False
+Lasso,100.0,ocean_proximity_NEAR OCEAN,5611.73,False
+Lasso,177.82794100389228,longitude,-47632.7,False
+Lasso,177.82794100389228,latitude,-48692.07,False
+Lasso,177.82794100389228,housing_median_age,13225.86,False
+Lasso,177.82794100389228,total_rooms,-6845.01,False
+Lasso,177.82794100389228,total_bedrooms,26869.38,False
+Lasso,177.82794100389228,population,-41821.93,False
+Lasso,177.82794100389228,households,26742.99,False
+Lasso,177.82794100389228,median_income,73203.66,False
+Lasso,177.82794100389228,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,177.82794100389228,ocean_proximity_INLAND,-41574.34,False
+Lasso,177.82794100389228,ocean_proximity_ISLAND,0.0,True
+Lasso,177.82794100389228,ocean_proximity_NEAR BAY,0.0,True
+Lasso,177.82794100389228,ocean_proximity_NEAR OCEAN,5373.47,False
+Lasso,316.22776601683796,longitude,-44906.98,False
+Lasso,316.22776601683796,latitude,-45851.62,False
+Lasso,316.22776601683796,housing_median_age,13234.47,False
+Lasso,316.22776601683796,total_rooms,-4244.26,False
+Lasso,316.22776601683796,total_bedrooms,24711.34,False
+Lasso,316.22776601683796,population,-40886.39,False
+Lasso,316.22776601683796,households,25507.97,False
+Lasso,316.22776601683796,median_income,72615.46,False
+Lasso,316.22776601683796,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,316.22776601683796,ocean_proximity_INLAND,-43429.83,False
+Lasso,316.22776601683796,ocean_proximity_ISLAND,0.0,True
+Lasso,316.22776601683796,ocean_proximity_NEAR BAY,0.0,True
+Lasso,316.22776601683796,ocean_proximity_NEAR OCEAN,4644.56,False
+Lasso,562.341325190349,longitude,-40063.21,False
+Lasso,562.341325190349,latitude,-40793.53,False
+Lasso,562.341325190349,housing_median_age,13243.12,False
+Lasso,562.341325190349,total_rooms,0.0,True
+Lasso,562.341325190349,total_bedrooms,21153.63,False
+Lasso,562.341325190349,population,-39141.69,False
+Lasso,562.341325190349,households,23313.79,False
+Lasso,562.341325190349,median_income,71653.88,False
+Lasso,562.341325190349,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,562.341325190349,ocean_proximity_INLAND,-46664.36,False
+Lasso,562.341325190349,ocean_proximity_ISLAND,0.0,True
+Lasso,562.341325190349,ocean_proximity_NEAR BAY,0.0,True
+Lasso,562.341325190349,ocean_proximity_NEAR OCEAN,3364.45,False
+Lasso,1000.0,longitude,-30751.79,False
+Lasso,1000.0,latitude,-30889.67,False
+Lasso,1000.0,housing_median_age,13138.01,False
+Lasso,1000.0,total_rooms,0.0,True
+Lasso,1000.0,total_bedrooms,19861.06,False
+Lasso,1000.0,population,-34697.93,False
+Lasso,1000.0,households,20203.81,False
+Lasso,1000.0,median_income,71629.1,False
+Lasso,1000.0,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,1000.0,ocean_proximity_INLAND,-51546.35,False
+Lasso,1000.0,ocean_proximity_ISLAND,0.0,True
+Lasso,1000.0,ocean_proximity_NEAR BAY,0.0,True
+Lasso,1000.0,ocean_proximity_NEAR OCEAN,1493.5,False
+Lasso,1778.2794100389228,longitude,-13895.21,False
+Lasso,1778.2794100389228,latitude,-12920.5,False
+Lasso,1778.2794100389228,housing_median_age,12991.52,False
+Lasso,1778.2794100389228,total_rooms,0.0,True
+Lasso,1778.2794100389228,total_bedrooms,17481.75,False
+Lasso,1778.2794100389228,population,-26710.65,False
+Lasso,1778.2794100389228,households,14695.37,False
+Lasso,1778.2794100389228,median_income,71625.56,False
+Lasso,1778.2794100389228,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,1778.2794100389228,ocean_proximity_INLAND,-60067.7,False
+Lasso,1778.2794100389228,ocean_proximity_ISLAND,0.0,True
+Lasso,1778.2794100389228,ocean_proximity_NEAR BAY,0.0,True
+Lasso,1778.2794100389228,ocean_proximity_NEAR OCEAN,0.0,True
+Lasso,3162.2776601683795,longitude,-1309.45,False
+Lasso,3162.2776601683795,latitude,0.0,True
+Lasso,3162.2776601683795,housing_median_age,12271.68,False
+Lasso,3162.2776601683795,total_rooms,0.0,True
+Lasso,3162.2776601683795,total_bedrooms,15494.31,False
+Lasso,3162.2776601683795,population,-12772.46,False
+Lasso,3162.2776601683795,households,2629.34,False
+Lasso,3162.2776601683795,median_income,71137.09,False
+Lasso,3162.2776601683795,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,3162.2776601683795,ocean_proximity_INLAND,-63037.38,False
+Lasso,3162.2776601683795,ocean_proximity_ISLAND,0.0,True
+Lasso,3162.2776601683795,ocean_proximity_NEAR BAY,0.0,True
+Lasso,3162.2776601683795,ocean_proximity_NEAR OCEAN,0.0,True
+Lasso,5623.413251903491,longitude,0.0,True
+Lasso,5623.413251903491,latitude,0.0,True
+Lasso,5623.413251903491,housing_median_age,10037.06,False
+Lasso,5623.413251903491,total_rooms,0.0,True
+Lasso,5623.413251903491,total_bedrooms,3708.03,False
+Lasso,5623.413251903491,population,0.0,True
+Lasso,5623.413251903491,households,0.0,True
+Lasso,5623.413251903491,median_income,69391.12,False
+Lasso,5623.413251903491,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,5623.413251903491,ocean_proximity_INLAND,-53422.02,False
+Lasso,5623.413251903491,ocean_proximity_ISLAND,0.0,True
+Lasso,5623.413251903491,ocean_proximity_NEAR BAY,0.0,True
+Lasso,5623.413251903491,ocean_proximity_NEAR OCEAN,0.0,True
+Lasso,10000.0,longitude,0.0,True
+Lasso,10000.0,latitude,0.0,True
+Lasso,10000.0,housing_median_age,5963.47,False
+Lasso,10000.0,total_rooms,0.0,True
+Lasso,10000.0,total_bedrooms,0.0,True
+Lasso,10000.0,population,0.0,True
+Lasso,10000.0,households,0.0,True
+Lasso,10000.0,median_income,66364.48,False
+Lasso,10000.0,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,10000.0,ocean_proximity_INLAND,-36883.31,False
+Lasso,10000.0,ocean_proximity_ISLAND,0.0,True
+Lasso,10000.0,ocean_proximity_NEAR BAY,0.0,True
+Lasso,10000.0,ocean_proximity_NEAR OCEAN,0.0,True
+Lasso,17782.794100389227,longitude,0.0,True
+Lasso,17782.794100389227,latitude,0.0,True
+Lasso,17782.794100389227,housing_median_age,1016.55,False
+Lasso,17782.794100389227,total_rooms,0.0,True
+Lasso,17782.794100389227,total_bedrooms,0.0,True
+Lasso,17782.794100389227,population,0.0,True
+Lasso,17782.794100389227,households,0.0,True
+Lasso,17782.794100389227,median_income,61438.67,False
+Lasso,17782.794100389227,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,17782.794100389227,ocean_proximity_INLAND,-6037.94,False
+Lasso,17782.794100389227,ocean_proximity_ISLAND,0.0,True
+Lasso,17782.794100389227,ocean_proximity_NEAR BAY,0.0,True
+Lasso,17782.794100389227,ocean_proximity_NEAR OCEAN,0.0,True
+Lasso,31622.776601683792,longitude,0.0,True
+Lasso,31622.776601683792,latitude,0.0,True
+Lasso,31622.776601683792,housing_median_age,0.0,True
+Lasso,31622.776601683792,total_rooms,0.0,True
+Lasso,31622.776601683792,total_bedrooms,0.0,True
+Lasso,31622.776601683792,population,0.0,True
+Lasso,31622.776601683792,households,0.0,True
+Lasso,31622.776601683792,median_income,48152.35,False
+Lasso,31622.776601683792,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,31622.776601683792,ocean_proximity_INLAND,0.0,True
+Lasso,31622.776601683792,ocean_proximity_ISLAND,0.0,True
+Lasso,31622.776601683792,ocean_proximity_NEAR BAY,0.0,True
+Lasso,31622.776601683792,ocean_proximity_NEAR OCEAN,0.0,True
+Lasso,56234.13251903491,longitude,0.0,True
+Lasso,56234.13251903491,latitude,0.0,True
+Lasso,56234.13251903491,housing_median_age,0.0,True
+Lasso,56234.13251903491,total_rooms,0.0,True
+Lasso,56234.13251903491,total_bedrooms,0.0,True
+Lasso,56234.13251903491,population,0.0,True
+Lasso,56234.13251903491,households,0.0,True
+Lasso,56234.13251903491,median_income,23540.99,False
+Lasso,56234.13251903491,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,56234.13251903491,ocean_proximity_INLAND,0.0,True
+Lasso,56234.13251903491,ocean_proximity_ISLAND,0.0,True
+Lasso,56234.13251903491,ocean_proximity_NEAR BAY,0.0,True
+Lasso,56234.13251903491,ocean_proximity_NEAR OCEAN,0.0,True
+Lasso,100000.0,longitude,0.0,True
+Lasso,100000.0,latitude,0.0,True
+Lasso,100000.0,housing_median_age,0.0,True
+Lasso,100000.0,total_rooms,0.0,True
+Lasso,100000.0,total_bedrooms,0.0,True
+Lasso,100000.0,population,0.0,True
+Lasso,100000.0,households,0.0,True
+Lasso,100000.0,median_income,0.0,True
+Lasso,100000.0,ocean_proximity_<1H OCEAN,0.0,True
+Lasso,100000.0,ocean_proximity_INLAND,0.0,True
+Lasso,100000.0,ocean_proximity_ISLAND,0.0,True
+Lasso,100000.0,ocean_proximity_NEAR BAY,0.0,True
+Lasso,100000.0,ocean_proximity_NEAR OCEAN,0.0,True

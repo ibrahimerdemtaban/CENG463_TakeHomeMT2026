@@ -37,6 +37,8 @@ src/
   preprocessing.py        # shared preprocessing pipelines
   phase1_eda.py           # phase 1: data audit and EDA for both datasets
   q1_bank.py              # Q1: data preparation and leakage (Bank Marketing)
+  q2_bank.py              # Q2: classifiers, tuning, imbalance, error analysis (Bank Marketing)
+  q3_housing.py           # Q3: regression, complexity curves, Ridge/Lasso, residuals (California Housing)
   env_report.py           # hardware/software environment report -> results/env_<local|colab>.json
   results_manifest.py     # results manifest + local vs. Colab comparison
 colab/
@@ -81,9 +83,16 @@ Run from the project root:
 ```
 python src/env_report.py          # environment summary -> results/env_<local|colab>.json
 python src/phase1_eda.py          # data audit / EDA tables and figures
-python src/q1_bank.py             # Q1
+python src/q1_bank.py             # Q1  (~1 min locally)
+python src/q2_bank.py             # Q2  (~1-1.5 min locally)
+python src/q3_housing.py          # Q3  (~2-3 min locally on 12 cores; ~10-15 min on Colab's 2 cores)
 python src/results_manifest.py    # manifest of all result tables -> results/manifest_<local|colab>.json
 ```
+
+The Q2 and Q3 scripts run in stages; `--stages` runs a subset (later stages read the tables written by
+earlier ones), e.g. `python src/q3_housing.py --stages c,d`. Times are recorded in
+`results/runtime_q<N>.json` (local reference: Q1 55 s, Q2 73 s, Q3 about 130-170 s; most of Q3 is the
+random-forest tuning and learning curve).
 
 Tables are written to `results/tables/` and figures to `results/figures/`.
 

@@ -1,0 +1,11 @@
+column,n_missing_train_val,pct_missing_train_val,n_missing_train,pct_missing_train,n_missing_validation,pct_missing_validation,handling
+longitude,0,0.0,0,0.0,0,0.0,none needed
+latitude,0,0.0,0,0.0,0,0.0,none needed
+housing_median_age,0,0.0,0,0.0,0,0.0,none needed
+total_rooms,0,0.0,0,0.0,0,0.0,none needed
+total_bedrooms,173,0.986,140,0.969,33,1.066,median imputation inside the pipeline (train median 432; refitted per CV fold)
+population,0,0.0,0,0.0,0,0.0,none needed
+households,0,0.0,0,0.0,0,0.0,none needed
+median_income,0,0.0,0,0.0,0,0.0,none needed
+ocean_proximity,0,0.0,0,0.0,0,0.0,none needed
+median_house_value,0,0.0,0,0.0,0,0.0,none needed

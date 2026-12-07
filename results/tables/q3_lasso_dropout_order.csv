@@ -1,0 +1,14 @@
+feature,kind,in_correlated_group,coef_at_smallest_alpha,zero_from_alpha,zero_from_alpha_str
+ocean_proximity_<1H OCEAN,one-hot (dummy trap),False,0.0,1.0,1
+ocean_proximity_ISLAND,one-hot (dummy trap),False,137976.05,56.23413251903491,56.23
+ocean_proximity_NEAR BAY,one-hot (dummy trap),False,-2806.11,177.82794100389228,177.8
+total_rooms,numeric,True,-10178.52,562.341325190349,562.3
+ocean_proximity_NEAR OCEAN,one-hot (dummy trap),False,5880.99,1778.2794100389228,1778
+latitude,numeric,False,-52175.71,3162.2776601683795,3162
+longitude,numeric,False,-51419.01,5623.413251903491,5623
+population,numeric,True,-43101.52,5623.413251903491,5623
+households,numeric,True,28542.03,5623.413251903491,5623
+total_bedrooms,numeric,True,29551.31,10000.0,1e+04
+housing_median_age,numeric,False,13339.45,31622.776601683792,3.162e+04
+ocean_proximity_INLAND,one-hot (dummy trap),False,-39738.81,31622.776601683792,3.162e+04
+median_income,numeric,False,73995.17,100000.0,1e+05

@@ -1,0 +1,7 @@
+code,category,n_val,pct_of_val,mae,rmse,mean_residual,rmse_best_linear,mean_residual_best_linear,n_in_top10,n_in_top1pct,added_after_val_inspection,definition
+R1,capped_target,151,4.88,70818.6,101871.2,70818.6,157535.0,101998.5,6,14,False,"true value recorded as 500,001 (right-censored)"
+R2,income_at_cap_or_floor,2,0.06,61732.0,61938.9,-61732.0,50833.3,47440.2,0,0,False,median_income at the cap 15.0001 or the floor 0.4999
+R3,extreme_household_ratio,126,4.07,43267.3,62604.8,-8942.1,80878.2,17402.9,2,3,False,"a per-household ratio outside the training [p1, p99] range: rooms_per_household [2.58, 10.3], population_per_household [1.54, 5.41], bedrooms_per_room [0.124, 0.405]"
+R4,small_block,108,3.49,46295.0,65178.1,-20355.6,81769.1,-15668.0,1,1,True,households <= training p5 (122): block medians based on few households are noisy
+R5,high_income_or_coastal,743,24.0,37250.0,50806.0,-4566.4,67819.3,-5497.6,0,4,False,"median_income >= training p90 (6.187) or ocean_proximity in {NEAR BAY, NEAR OCEAN, ISLAND}"
+R6,other,1966,63.5,25482.1,37563.6,-2350.0,53310.8,-6274.8,1,9,False,none of the above

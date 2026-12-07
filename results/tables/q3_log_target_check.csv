@@ -1,0 +1,3 @@
+model,config,cv_rmse_raw,cv_rmse_log_target,cv_rmse_median_fold_raw,cv_rmse_median_fold_log_target,cv_mae_raw,cv_mae_log_target,delta_rmse_log_minus_raw,delta_mae_log_minus_raw
+OLS,-,69072.3,85849.3,68407.5,84609.0,49972.5,51192.0,16777.0,1219.5
+DecisionTree,max_depth=9,63011.2,61693.2,62745.5,61551.1,42687.6,40937.3,-1318.0,-1750.3

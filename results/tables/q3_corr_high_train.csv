@@ -1,0 +1,8 @@
+feature_a,feature_b,pearson_r_train
+total_bedrooms,households,0.9808
+total_rooms,total_bedrooms,0.9301
+longitude,latitude,-0.9239
+total_rooms,households,0.9186
+population,households,0.903
+total_bedrooms,population,0.8745
+total_rooms,population,0.8541

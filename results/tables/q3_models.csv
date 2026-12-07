@@ -1,0 +1,7 @@
+model,implementation,n_configs,representation
+Dummy,DummyRegressor,1,ignores features (predicts the training mean)
+OLS,LinearRegression,1,"median impute + StandardScaler (numeric), one-hot ocean_proximity"
+Ridge,Ridge,33,same as OLS; L2 penalty alpha tuned by CV
+Lasso,Lasso,21,"same as OLS; L1 penalty alpha tuned by CV (coordinate descent on the Gram matrix, max_iter=100000)"
+DecisionTree,DecisionTreeRegressor,20,"median impute (no scaling), one-hot ocean_proximity; max_depth tuned 1-20"
+RandomForest,RandomForestRegressor,4,"same as DecisionTree; 300 trees, random_state=42, max_features in {1, 0.5, 0.33, 0.2}"

@@ -1,0 +1,36 @@
+config,alpha,feature,coef_full_train,fold_mean,fold_sd,fold_min,fold_max,n_pos,n_neg,n_zero,sign_stable,rel_sd,convergence_warnings_fold_fits
+OLS,-,total_rooms,-10197.8,-10125.2,1249.3,-11458.8,-8340.2,0,5,0,True,0.1234,0
+OLS,-,total_bedrooms,29560.7,29434.1,1065.8,27786.1,30973.0,5,0,0,True,0.0362,0
+OLS,-,households,28558.3,28900.1,2833.3,25324.0,33106.8,5,0,0,True,0.098,0
+OLS,-,population,-43108.3,-43406.2,2675.5,-48195.4,-40724.8,0,5,0,True,0.0616,0
+OLS,-,group_sum,4812.8,4802.8,335.3,4357.3,5302.1,5,0,0,True,0.0698,0
+Ridge best,0.001,total_rooms,-10197.8,-10125.2,1249.3,-11458.8,-8340.2,0,5,0,True,0.1234,0
+Ridge best,0.001,total_bedrooms,29560.7,29434.1,1065.8,27786.2,30973.0,5,0,0,True,0.0362,0
+Ridge best,0.001,households,28558.2,28900.0,2833.3,25323.9,33106.7,5,0,0,True,0.098,0
+Ridge best,0.001,population,-43108.3,-43406.2,2675.5,-48195.4,-40724.8,0,5,0,True,0.0616,0
+Ridge best,0.001,group_sum,4812.8,4802.8,335.3,4357.3,5302.1,5,0,0,True,0.0698,0
+Ridge 1-SE,562.3,total_rooms,-1873.3,-715.4,599.3,-1387.3,6.1,2,3,0,False,0.8377,0
+Ridge 1-SE,562.3,total_bedrooms,20557.7,19249.3,340.0,18583.4,19517.0,5,0,0,True,0.0177,0
+Ridge 1-SE,562.3,households,20741.3,19472.3,946.7,17998.4,20662.3,5,0,0,True,0.0486,0
+Ridge 1-SE,562.3,population,-33599.9,-32042.0,1413.7,-34461.4,-30621.7,0,5,0,True,0.0441,0
+Ridge 1-SE,562.3,group_sum,5825.8,5964.1,259.1,5641.6,6373.1,5,0,0,True,0.0434,0
+Ridge CV-matched,3162,total_rooms,5305.8,5696.2,181.2,5470.4,5978.0,5,0,0,True,0.0318,0
+Ridge CV-matched,3162,total_bedrooms,9088.1,7753.7,174.2,7431.4,7910.7,5,0,0,True,0.0225,0
+Ridge CV-matched,3162,households,9524.3,8281.4,260.6,7799.5,8513.8,5,0,0,True,0.0315,0
+Ridge CV-matched,3162,population,-17219.2,-15039.7,411.6,-15629.9,-14519.4,0,5,0,True,0.0274,0
+Ridge CV-matched,3162,group_sum,6699.0,6691.6,211.5,6439.0,7054.9,5,0,0,True,0.0316,0
+Lasso best,1,total_rooms,-10178.5,-10105.7,1249.5,-11439.8,-8320.6,0,5,0,True,0.1236,0
+Lasso best,1,total_bedrooms,29551.3,29425.1,1064.8,27778.7,30962.8,5,0,0,True,0.0362,0
+Lasso best,1,households,28542.0,28883.5,2832.1,25308.1,33088.2,5,0,0,True,0.0981,0
+Lasso best,1,population,-43101.5,-43399.5,2675.0,-48187.8,-40718.3,0,5,0,True,0.0616,0
+Lasso best,1,group_sum,4813.3,4803.4,335.2,4358.5,5302.6,5,0,0,True,0.0698,0
+Lasso 1-SE,1000,total_rooms,0.0,0.0,0.0,0.0,0.0,0,0,5,True,,0
+Lasso 1-SE,1000,total_bedrooms,19861.1,19787.1,625.0,19077.8,20762.6,5,0,0,True,0.0316,0
+Lasso 1-SE,1000,households,20203.8,20484.1,2526.9,17234.3,24349.3,5,0,0,True,0.1234,0
+Lasso 1-SE,1000,population,-34697.9,-34914.0,2139.7,-38562.9,-32634.6,0,5,0,True,0.0613,0
+Lasso 1-SE,1000,group_sum,5366.9,5357.1,326.7,4864.2,5800.7,5,0,0,True,0.061,0
+Lasso one-of-group,5623,total_rooms,0.0,0.0,0.0,0.0,0.0,0,0,5,True,,0
+Lasso one-of-group,5623,total_bedrooms,3708.0,3708.9,226.1,3394.8,4023.0,5,0,0,True,0.061,0
+Lasso one-of-group,5623,households,0.0,0.0,0.0,0.0,0.0,0,0,5,True,,0
+Lasso one-of-group,5623,population,0.0,0.0,0.0,0.0,0.0,0,0,5,True,,0
+Lasso one-of-group,5623,group_sum,3708.0,3708.9,226.1,3394.8,4023.0,5,0,0,True,0.061,0

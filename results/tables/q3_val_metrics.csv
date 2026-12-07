@@ -1,0 +1,7 @@
+model,config,cv_rmse_mean,cv_rmse_sd,cv_mae_mean,cv_r2_mean,val_mae,val_rmse,val_r2,val_mean_residual,val_minus_cv_rmse,n_pred_above_cap,n_pred_negative,convergence_warnings_full_fit,finalized_candidate
+Dummy,strategy=mean,115589.4,1216.4,91244.8,-0.0007,91980.6,116327.0,0.0,716.3,737.6,0,0,0,False
+OLS,-,69072.3,1232.9,49972.5,0.6426,49512.1,67971.1,0.6586,-136.8,-1101.2,25,1,0,False
+Ridge,alpha=0.001,69072.3,1232.9,49972.5,0.6426,49512.1,67971.1,0.6586,-136.8,-1101.2,25,1,0,False
+Lasso,alpha=1,69072.6,1234.0,49972.8,0.6426,49513.7,67972.7,0.6586,-136.3,-1099.9,25,1,0,False
+DecisionTree,max_depth=9,63011.2,786.1,42687.6,0.7026,41548.5,61834.6,0.7174,-765.1,-1176.6,0,0,0,False
+RandomForest,"n_estimators=300, max_features=0.5",49276.5,502.0,32650.4,0.8181,31990.7,48288.9,0.8277,-248.0,-987.6,0,0,0,True

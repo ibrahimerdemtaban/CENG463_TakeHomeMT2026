@@ -1,0 +1,6 @@
+ocean_proximity,n_train_val,n_train,n_validation,train_target_mean,train_target_median,train_pct_capped
+<1H OCEAN,7750,6335,1415,240052.1,214800.0,5.7
+INLAND,5569,4590,979,124907.1,109150.0,0.35
+ISLAND,5,4,1,363050.0,357350.0,0.0
+NEAR BAY,1958,1641,317,259751.2,232100.0,9.26
+NEAR OCEAN,2262,1878,384,249043.5,226500.0,8.2

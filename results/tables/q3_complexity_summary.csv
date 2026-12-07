@@ -1,0 +1,6 @@
+curve,setting,range,best_by_mean,cv_rmse_mean_at_best,train_rmse_at_best,gap_at_best,best_by_median_fold,cv_rmse_median_at_best_median,train_rmse_low,cv_rmse_low,gap_low,train_rmse_high,cv_rmse_high,gap_high
+polynomial degree,OLS,1-4,1,69072.3,68795.7,276.6,2,63585.8,68795.7,69072.3,276.6,52987.8,697600.0,644600.0
+polynomial degree,"Ridge alpha=1 (illustrative, not tuned)",1-4,1,69074.3,68797.6,276.7,4,60619.6,68797.6,69074.3,276.7,54811.9,89216.9,34405.0
+tree max_depth,DecisionTree,1-20,9,63011.2,51759.7,11251.5,9,62745.5,95700.7,95937.9,237.2,7674.7,70567.4,62892.7
+learning curve (train fraction),"RandomForest n_estimators=300, max_features=0.5",0.1-1,n/a,,,,n/a,,22513.3,59466.7,36953.4,18277.4,49276.5,30999.1
+learning curve (train fraction),OLS,0.1-1,n/a,,,,n/a,,69084.7,69471.8,387.1,68795.7,69072.3,276.6

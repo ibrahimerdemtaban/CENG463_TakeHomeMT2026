@@ -1,0 +1,4 @@
+partition,n_rows,pct_of_total,target_mean,target_median,target_sd,pct_capped,n_island,pct_train_q1,pct_train_q2,pct_train_q3,pct_train_q4,pct_train_q5
+train,14448,70.0,206911.8,179500.0,115585.6,4.727,4.0,19.98,19.98,20.04,20.0,20.0
+validation,3096,15.0,207628.1,180600.0,116343.6,4.877,1.0,19.99,19.93,19.99,20.06,20.03
+test (locked),3096,15.0,,,,,,,,,,

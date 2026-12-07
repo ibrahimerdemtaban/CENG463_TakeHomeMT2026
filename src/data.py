@@ -25,7 +25,7 @@ from sklearn.model_selection import train_test_split
 SEED = 42
 VAL_FRAC = 0.15   # train/val/test = 70/15/15
 TEST_FRAC = 0.15
-CV_FOLDS = 5      # StratifiedKFold(shuffle=True, random_state=SEED) on the training split
+CV_FOLDS = 5      # on the training split: StratifiedKFold (Bank) / KFold (Housing), shuffle=True, random_state=SEED
 
 try:
     ROOT = Path(__file__).resolve().parents[1]

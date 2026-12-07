@@ -1,0 +1,5 @@
+check,n_train_val,pct_train_val,n_train,pct_train,n_validation,pct_validation
+median_house_value == 500001 (target cap),834,4.754,683,4.727,151,4.877
+median_income == 15.0001 (income cap),42,0.239,33,0.228,9,0.291
+median_income == 0.4999 (income floor),9,0.051,6,0.042,3,0.097
+housing_median_age == 52 (age cap),1091,6.219,923,6.388,168,5.426

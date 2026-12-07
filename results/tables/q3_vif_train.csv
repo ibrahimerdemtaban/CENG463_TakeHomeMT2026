@@ -1,0 +1,9 @@
+feature,r2_on_others,vif,in_correlated_group,corr_with_target_train
+longitude,0.8841,8.63,False,-0.0468
+latitude,0.8856,8.74,False,-0.1437
+housing_median_age,0.204,1.26,False,0.106
+total_rooms,0.9166,11.99,True,0.1372
+total_bedrooms,0.962,26.29,True,0.0513
+population,0.8323,5.96,True,-0.0239
+households,0.964,27.74,True,0.0672
+median_income,0.4072,1.69,False,0.6902

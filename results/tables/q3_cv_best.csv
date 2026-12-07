@@ -1,0 +1,7 @@
+model,config,params_json,cv_rmse_mean,cv_rmse_sd,cv_mae_mean,cv_r2_mean,train_rmse_mean,train_rmse_sd,train_r2_mean,convergence_warnings,linalg_warnings,gap_rmse,fold1_rmse,fold2_rmse,fold3_rmse,fold4_rmse,fold5_rmse,finalized_candidate,at_grid_edge,edge_note
+Dummy,strategy=mean,"{""strategy"": ""mean""}",115589.4,1216.4,91244.8,-0.0007,115579.6,303.5,0.0,0,0,9.8,115399.5,114927.3,117321.0,116479.6,113819.6,False,False,
+OLS,-,{},69072.3,1232.9,49972.5,0.6426,68795.7,273.1,0.6457,0,0,276.6,68256.2,68407.5,71442.5,68138.4,69116.8,False,False,
+Ridge,alpha=0.001,"{""alpha"": 0.001}",69072.3,1232.9,49972.5,0.6426,68795.7,273.1,0.6457,0,0,276.6,68256.2,68407.5,71442.5,68138.4,69116.8,False,True,"lower edge = OLS limit: CV curve is flat towards alpha -> 0; with n >> p (about 11,558 rows per training fold vs 13 inputs) regularization gives no predictive gain"
+Lasso,alpha=1,"{""alpha"": 1.0}",69072.6,1234.0,49972.8,0.6426,68795.8,273.1,0.6457,0,0,276.8,68256.7,68407.2,71445.7,68138.6,69114.7,False,True,"lower edge = OLS limit: CV curve is flat towards alpha -> 0; with n >> p (about 11,558 rows per training fold vs 13 inputs) regularization gives no predictive gain"
+DecisionTree,max_depth=9,"{""max_depth"": 9}",63011.2,786.1,42687.6,0.7026,51759.7,373.7,0.7994,0,0,11251.5,62439.3,62745.5,64513.3,62351.4,63006.6,False,False,
+RandomForest,"n_estimators=300, max_features=0.5","{""n_estimators"": 300, ""max_features"": 0.5}",49276.5,502.0,32650.4,0.8181,18277.4,89.9,0.975,0,0,30999.1,48629.3,49628.9,49907.2,49471.0,48746.0,True,False,

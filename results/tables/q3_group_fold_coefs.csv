@@ -1,0 +1,141 @@
+config,fold,feature,coef
+OLS,1,total_rooms,-11015.2
+OLS,1,total_bedrooms,28923.6
+OLS,1,households,30257.7
+OLS,1,population,-43643.5
+OLS,2,total_rooms,-10893.4
+OLS,2,total_bedrooms,30011.3
+OLS,2,households,29613.7
+OLS,2,population,-43429.4
+OLS,3,total_rooms,-8340.2
+OLS,3,total_bedrooms,27786.1
+OLS,3,households,33106.8
+OLS,3,population,-48195.4
+OLS,4,total_rooms,-11458.8
+OLS,4,total_bedrooms,30973.0
+OLS,4,households,26198.3
+OLS,4,population,-40724.8
+OLS,5,total_rooms,-8918.4
+OLS,5,total_bedrooms,29476.5
+OLS,5,households,25324.0
+OLS,5,population,-41037.8
+Ridge best,1,total_rooms,-11015.1
+Ridge best,1,total_bedrooms,28923.6
+Ridge best,1,households,30257.6
+Ridge best,1,population,-43643.5
+Ridge best,2,total_rooms,-10893.4
+Ridge best,2,total_bedrooms,30011.3
+Ridge best,2,households,29613.6
+Ridge best,2,population,-43429.4
+Ridge best,3,total_rooms,-8340.2
+Ridge best,3,total_bedrooms,27786.2
+Ridge best,3,households,33106.7
+Ridge best,3,population,-48195.4
+Ridge best,4,total_rooms,-11458.8
+Ridge best,4,total_bedrooms,30973.0
+Ridge best,4,households,26198.3
+Ridge best,4,population,-40724.8
+Ridge best,5,total_rooms,-8918.4
+Ridge best,5,total_bedrooms,29476.5
+Ridge best,5,households,25323.9
+Ridge best,5,population,-41037.8
+Ridge 1-SE,1,total_rooms,-1193.3
+Ridge 1-SE,1,total_bedrooms,19410.2
+Ridge 1-SE,1,households,19915.4
+Ridge 1-SE,1,population,-32381.8
+Ridge 1-SE,2,total_rooms,-1003.2
+Ridge 1-SE,2,total_bedrooms,19517.0
+Ridge 1-SE,2,households,19977.3
+Ridge 1-SE,2,population,-32118.0
+Ridge 1-SE,3,total_rooms,6.1
+Ridge 1-SE,3,total_bedrooms,19434.4
+Ridge 1-SE,3,households,20662.3
+Ridge 1-SE,3,population,-34461.4
+Ridge 1-SE,4,total_rooms,-1387.3
+Ridge 1-SE,4,total_bedrooms,19301.5
+Ridge 1-SE,4,households,18807.9
+Ridge 1-SE,4,population,-30621.7
+Ridge 1-SE,5,total_rooms,0.5
+Ridge 1-SE,5,total_bedrooms,18583.4
+Ridge 1-SE,5,households,17998.4
+Ridge 1-SE,5,population,-30627.2
+Ridge CV-matched,1,total_rooms,5546.7
+Ridge CV-matched,1,total_bedrooms,7883.3
+Ridge CV-matched,1,households,8435.0
+Ridge CV-matched,1,population,-15332.7
+Ridge CV-matched,2,total_rooms,5683.6
+Ridge CV-matched,2,total_bedrooms,7910.7
+Ridge CV-matched,2,households,8513.8
+Ridge CV-matched,2,population,-15053.3
+Ridge CV-matched,3,total_rooms,5802.3
+Ridge CV-matched,3,total_bedrooms,7825.1
+Ridge CV-matched,3,households,8441.5
+Ridge CV-matched,3,population,-15629.9
+Ridge CV-matched,4,total_rooms,5470.4
+Ridge CV-matched,4,total_bedrooms,7718.1
+Ridge CV-matched,4,households,8217.0
+Ridge CV-matched,4,population,-14663.1
+Ridge CV-matched,5,total_rooms,5978.0
+Ridge CV-matched,5,total_bedrooms,7431.4
+Ridge CV-matched,5,households,7799.5
+Ridge CV-matched,5,population,-14519.4
+Lasso best,1,total_rooms,-10995.8
+Lasso best,1,total_bedrooms,28915.1
+Lasso best,1,households,30240.4
+Lasso best,1,population,-43636.9
+Lasso best,2,total_rooms,-10873.8
+Lasso best,2,total_bedrooms,30001.5
+Lasso best,2,households,29597.4
+Lasso best,2,population,-43422.5
+Lasso best,3,total_rooms,-8320.6
+Lasso best,3,total_bedrooms,27778.7
+Lasso best,3,households,33088.2
+Lasso best,3,population,-48187.8
+Lasso best,4,total_rooms,-11439.8
+Lasso best,4,total_bedrooms,30962.8
+Lasso best,4,households,26183.5
+Lasso best,4,population,-40718.3
+Lasso best,5,total_rooms,-8898.5
+Lasso best,5,total_bedrooms,29467.2
+Lasso best,5,households,25308.1
+Lasso best,5,population,-41032.0
+Lasso 1-SE,1,total_rooms,0.0
+Lasso 1-SE,1,total_bedrooms,19380.9
+Lasso 1-SE,1,households,21242.0
+Lasso 1-SE,1,population,-35459.2
+Lasso 1-SE,2,total_rooms,0.0
+Lasso 1-SE,2,total_bedrooms,19454.9
+Lasso 1-SE,2,households,21363.7
+Lasso 1-SE,2,population,-35017.9
+Lasso 1-SE,3,total_rooms,0.0
+Lasso 1-SE,3,total_bedrooms,19077.8
+Lasso 1-SE,3,households,24349.3
+Lasso 1-SE,3,population,-38562.9
+Lasso 1-SE,4,total_rooms,0.0
+Lasso 1-SE,4,total_bedrooms,20259.2
+Lasso 1-SE,4,households,18231.0
+Lasso 1-SE,4,population,-32895.6
+Lasso 1-SE,5,total_rooms,0.0
+Lasso 1-SE,5,total_bedrooms,20762.6
+Lasso 1-SE,5,households,17234.3
+Lasso 1-SE,5,population,-32634.6
+Lasso one-of-group,1,total_rooms,0.0
+Lasso one-of-group,1,total_bedrooms,3729.5
+Lasso one-of-group,1,households,0.0
+Lasso one-of-group,1,population,0.0
+Lasso one-of-group,2,total_rooms,0.0
+Lasso one-of-group,2,total_bedrooms,4023.0
+Lasso one-of-group,2,households,0.0
+Lasso one-of-group,2,population,0.0
+Lasso one-of-group,3,total_rooms,0.0
+Lasso one-of-group,3,total_bedrooms,3394.8
+Lasso one-of-group,3,households,0.0
+Lasso one-of-group,3,population,0.0
+Lasso one-of-group,4,total_rooms,0.0
+Lasso one-of-group,4,total_bedrooms,3868.4
+Lasso one-of-group,4,households,0.0
+Lasso one-of-group,4,population,0.0
+Lasso one-of-group,5,total_rooms,0.0
+Lasso one-of-group,5,total_bedrooms,3528.9
+Lasso one-of-group,5,households,0.0
+Lasso one-of-group,5,population,0.0

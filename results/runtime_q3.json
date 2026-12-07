@@ -1,0 +1,37 @@
+{
+ "script": "src/q3_housing.py",
+ "stages_run_last": [
+  "a",
+  "b",
+  "c",
+  "d",
+  "e"
+ ],
+ "total_last_run": 173.06,
+ "timings": [
+  {
+   "section": "Q3a audit",
+   "seconds": 2.81
+  },
+  {
+   "section": "Q3b models + CV tuning",
+   "seconds": 76.92
+  },
+  {
+   "section": "Q3c complexity curves",
+   "seconds": 81.31
+  },
+  {
+   "section": "Q3d Ridge vs Lasso",
+   "seconds": 5.68
+  },
+  {
+   "section": "Q3e validation + residuals",
+   "seconds": 6.31
+  },
+  {
+   "section": "total",
+   "seconds": 173.06
+  }
+ ]
+}

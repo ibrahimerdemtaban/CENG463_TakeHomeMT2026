@@ -1,0 +1,14 @@
+item,value,scope
+rows (all partitions; size only),20640.0,all
+rows train+val,17544.0,train_val
+total_bedrooms missing (n),173.0,train_val
+"total_bedrooms missing: train target mean, missing rows",211608.6,train
+"total_bedrooms missing: train target mean, observed rows",206865.8,train
+target capped at 500001 (n),834.0,train_val
+target capped at 500001 (%),4.754,train_val
+target skew (raw),0.9817,train
+target skew (log),-0.1643,train
+pairs with |r| > 0.8,7.0,train
+max VIF,27.74,train
+ISLAND rows,5.0,train_val
+ISLAND rows in train,4.0,train
