@@ -1,0 +1,21 @@
+case,model,item,impurity,impurity_rank,perm,perm_rank,group_perm,group_over_sum
+1 impurity bias to continuous / many-valued features,DecisionTree,balance,0.0741,5,0.0061,8,,
+1 impurity bias to continuous / many-valued features,DecisionTree,age,0.1007,3,0.016,6,,
+1 impurity bias to continuous / many-valued features,DecisionTree,day,0.0497,6,0.0237,5,,
+1 impurity bias to continuous / many-valued features,DecisionTree,"noise_cont (control model, of 17)",0.0491,6,-0.0018,17,,
+2 correlated features share / hide importance,DecisionTree,prior_contact: max single vs group,0.3645,,0.1528,,0.1568,0.97
+1 impurity bias to continuous / many-valued features,RandomForest,balance,0.1265,2,0.0008,13,,
+1 impurity bias to continuous / many-valued features,RandomForest,age,0.1234,3,0.0173,6,,
+1 impurity bias to continuous / many-valued features,RandomForest,day,0.102,5,0.0307,4,,
+1 impurity bias to continuous / many-valued features,RandomForest,"noise_cont (control model, of 17)",0.0986,5,0.0019,12,,
+2 correlated features share / hide importance,RandomForest,prior_contact: max single vs group,0.2134,,0.0873,,0.1716,1.63
+1 impurity bias to continuous / many-valued features,AdaBoost,balance,0.0714,5,0.0076,8,,
+1 impurity bias to continuous / many-valued features,AdaBoost,age,0.0673,6,0.0065,9,,
+1 impurity bias to continuous / many-valued features,AdaBoost,day,0.0742,4,0.0243,4,,
+1 impurity bias to continuous / many-valued features,AdaBoost,"noise_cont (control model, of 17)",0.1391,3,0.001,13,,
+2 correlated features share / hide importance,AdaBoost,prior_contact: max single vs group,0.3489,,0.1341,,0.1504,1.04
+1 impurity bias to continuous / many-valued features,GradBoost,balance,0.0393,8,0.0084,9,,
+1 impurity bias to continuous / many-valued features,GradBoost,age,0.0862,4,0.0122,7,,
+1 impurity bias to continuous / many-valued features,GradBoost,day,0.06,5,0.0589,4,,
+1 impurity bias to continuous / many-valued features,GradBoost,"noise_cont (control model, of 17)",0.0194,9,0.0001,15,,
+2 correlated features share / hide importance,GradBoost,prior_contact: max single vs group,0.4499,,0.1088,,0.1611,1.27

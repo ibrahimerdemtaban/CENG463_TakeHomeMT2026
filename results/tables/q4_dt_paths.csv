@@ -1,0 +1,9 @@
+leaf,rule,n_train,share_train,yes_rate_train,lift,n_val,yes_rate_val,predicted_class,highlight
+3,poutcome != success AND contact != missing AND age <= 60.5,20805,0.6574,0.1142,0.98,4468,0.1179,no,"largest leaf: 20805 train rows (65.7%), yes rate 0.114 = 0.98 x the base rate 0.117; validation 4468 rows, yes rate 0.118"
+4,poutcome != success AND contact != missing AND age > 60.5,706,0.0223,0.3768,3.22,134,0.3507,no,
+6,poutcome != success AND contact = missing AND marital != married,3499,0.1106,0.0554,0.47,738,0.0528,no,
+7,poutcome != success AND contact = missing AND marital = married,5594,0.1768,0.0324,0.28,1210,0.0281,no,"lowest yes rate: 5594 train rows (17.7%), yes rate 0.032 = 0.28 x the base rate 0.117; validation 1210 rows, yes rate 0.028"
+10,poutcome = success AND housing = yes AND pdays <= 83.5,25,0.0008,0.16,1.37,9,0.5556,no,
+11,poutcome = success AND housing = yes AND pdays > 83.5,299,0.0094,0.5753,4.92,64,0.4844,yes,
+13,poutcome = success AND housing = no AND pdays <= 177.5,412,0.013,0.6602,5.64,88,0.7045,yes,
+14,poutcome = success AND housing = no AND pdays > 177.5,307,0.0097,0.7752,6.63,71,0.6761,yes,"highest yes rate: 307 train rows (1.0%), yes rate 0.775 = 6.63 x the base rate 0.117; validation 71 rows, yes rate 0.676"

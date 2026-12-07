@@ -1,0 +1,2 @@
+model,config,params_json,cv_pr_auc_mean,cv_pr_auc_sd,cv_roc_auc_mean,cv_roc_auc_sd,train_pr_auc_mean,train_roc_auc_mean,gap_pr_auc,fold1_pr_auc,fold2_pr_auc,fold3_pr_auc,fold4_pr_auc,fold5_pr_auc
+LogReg,"C=0.1, class_weight=None","{""C"": 0.1, ""class_weight"": null}",0.4087,0.0181,0.7657,0.0099,0.4137,0.7697,0.005,0.4359,0.392,0.3941,0.3968,0.4247

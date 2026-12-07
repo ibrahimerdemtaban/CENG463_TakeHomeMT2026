@@ -1,0 +1,4 @@
+config,is_selected,n_oob_rows,oob_pr_auc,oob_roc_auc,oob_accuracy,cv_pr_auc_mean,cv_pr_auc_sd,oob_minus_cv
+"n_estimators=500, max_depth=20, max_features=sqrt",True,31647,0.4417,0.7934,0.8939,0.4417,0.0217,0.0
+"n_estimators=500, max_depth=20, max_features=0.3",False,31647,0.4431,0.791,0.8943,0.4412,0.0225,0.0019
+"n_estimators=500, max_depth=20, max_features=0.5",False,31647,0.4404,0.7923,0.8938,0.4413,0.0237,-0.0009

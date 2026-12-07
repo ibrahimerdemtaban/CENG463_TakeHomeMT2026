@@ -1,0 +1,7 @@
+model,config,fit_seconds,fit_n_jobs,fit_seconds_single_thread,inference_n_jobs,val_rows,inference_seconds_median,inference_us_per_row,inference_repeats,cpu_count
+LogReg,"C=0.1, class_weight=None",0.359,1 (no n_jobs),0.359,1 (no n_jobs),6782,0.0137,2.03,7,12
+DecisionTree,"criterion=entropy, max_depth=None, min_samples_leaf=50, ccp_alpha=0.0001",0.337,1 (no n_jobs),0.337,1 (no n_jobs),6782,0.0134,1.98,7,12
+RandomForest,"n_estimators=500, max_depth=20, max_features=sqrt",2.302,-1 (all cores),16.566,1,6782,0.5314,78.36,7,12
+RandomForest,"n_estimators=500, max_depth=20, max_features=sqrt",2.302,-1 (all cores),16.566,-1 (all cores),6782,0.1443,21.28,7,12
+AdaBoost,"base_depth=2, n_estimators=450, learning_rate=1",19.149,1 (no n_jobs),19.149,1 (no n_jobs),6782,0.3997,58.94,7,12
+GradBoost,"max_depth=3, n_estimators=450, learning_rate=0.05",23.303,1 (no n_jobs),23.303,1 (no n_jobs),6782,0.0617,9.09,7,12

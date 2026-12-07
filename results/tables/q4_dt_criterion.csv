@@ -1,0 +1,4 @@
+criterion,best_config,best_cv_pr_auc,best_sd,best_cv_roc_auc,best_train_pr_auc,best_mean_leaves,mean_cv_pr_auc_all_configs,paired_mean_diff_vs_gini,configs_better_than_gini,configs_worse_than_gini,n_configs,note
+gini,"max_depth=None, min_samples_leaf=50, ccp_alpha=0",0.4068,0.0218,0.7583,0.4915,358.2,0.3256,0.0,0,0,96,Gini impurity 1 - sum p_k^2
+entropy,"max_depth=None, min_samples_leaf=50, ccp_alpha=0.0001",0.4108,0.0194,0.7595,0.4842,249.2,0.3391,0.0136,85,11,96,Shannon entropy; identical to log_loss in sklearn (max |diff| of CV PR-AUC over 96 paired configs = 0.0e+00)
+log_loss,"max_depth=None, min_samples_leaf=50, ccp_alpha=0.0001",0.4108,0.0194,0.7595,0.4842,249.2,0.3391,0.0136,85,11,96,Shannon entropy; identical to log_loss in sklearn (max |diff| of CV PR-AUC over 96 paired configs = 0.0e+00)

@@ -1,0 +1,38 @@
+{
+ "script": "src/q4_bank.py",
+ "stages_run_last": [
+  "a",
+  "b",
+  "c",
+  "d",
+  "e"
+ ],
+ "total_last_run": 1157.29,
+ "cpu_count": 12,
+ "timings": [
+  {
+   "section": "Q4a models + LR reference",
+   "seconds": 1.6
+  },
+  {
+   "section": "Q4b decision tree",
+   "seconds": 80.1
+  },
+  {
+   "section": "Q4c random forest",
+   "seconds": 291.57
+  },
+  {
+   "section": "Q4d boosting",
+   "seconds": 438.86
+  },
+  {
+   "section": "Q4e comparison + importance",
+   "seconds": 345.07
+  },
+  {
+   "section": "total",
+   "seconds": 1157.29
+  }
+ ]
+}

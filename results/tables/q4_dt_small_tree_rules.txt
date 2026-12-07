@@ -1,0 +1,22 @@
+|--- poutcome=success <= 0.500
+|   |--- contact=missing <= 0.500
+|   |   |--- age <= 60.500
+|   |   |   |--- class: 0
+|   |   |--- age >  60.500
+|   |   |   |--- class: 0
+|   |--- contact=missing >  0.500
+|   |   |--- marital=married <= 0.500
+|   |   |   |--- class: 0
+|   |   |--- marital=married >  0.500
+|   |   |   |--- class: 0
+|--- poutcome=success >  0.500
+|   |--- housing=no <= 0.500
+|   |   |--- pdays <= 83.500
+|   |   |   |--- class: 0
+|   |   |--- pdays >  83.500
+|   |   |   |--- class: 1
+|   |--- housing=no >  0.500
+|   |   |--- pdays <= 177.500
+|   |   |   |--- class: 1
+|   |   |--- pdays >  177.500
+|   |   |   |--- class: 1

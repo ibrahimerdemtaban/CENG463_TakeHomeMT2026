@@ -1,0 +1,6 @@
+model,config,threshold,threshold_exact,oof_f1,oof_precision,oof_recall,oof_pr_auc
+LogReg,"C=0.1, class_weight=None",0.2052,0.20515028932724905,0.4435,0.4573,0.4305,0.4063
+DecisionTree,"criterion=entropy, max_depth=None, min_samples_leaf=50, ccp_alpha=0.0001",0.24,0.24,0.4652,0.4333,0.5023,0.4115
+RandomForest,"n_estimators=500, max_depth=20, max_features=sqrt",0.2143,0.21433539405037424,0.4826,0.4398,0.5347,0.4396
+AdaBoost,"base_depth=2, n_estimators=450, learning_rate=1",0.4439,0.4438926825878791,0.4714,0.4465,0.4993,0.4224
+GradBoost,"max_depth=3, n_estimators=450, learning_rate=0.05",0.1946,0.19457080023781298,0.4934,0.4714,0.5177,0.4449

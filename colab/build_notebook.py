@@ -27,12 +27,21 @@ QN_SCRIPTS = {
     "q1": ["src/q1_bank.py"],
     "q2": ["src/q2_bank.py"],
     "q3": ["src/q3_housing.py"],
-    "q4": [],
+    "q4": ["src/q4_bank.py"],
     "q5": [],
 }
-ENABLED = {"q1", "q2", "q3"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
+ENABLED = {"q1", "q2", "q3", "q4"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
 QN_NOTES = {  # soru hücresinin markdown'ına eklenen kısa not
     "q3": " Not: Q3 Colab'da ~10–15 dk sürebilir (random forest tuning + learning curve; yerelde ~2–3 dk).",
+    "q4": (" Not: Q4 Colab'da uzun sürer, tahminen ~1.5–2 saat (DT ızgarası 288×5 fit, 64 random forest fit'i × 500 "
+           "ağaç, 75 boosting fit'i × 500 estimator, permutation importance; yerelde 12 çekirdekte ~20–23 dk). "
+           "İki hücreye bölündü: önce `--stages a,b,c`, sonra `--stages d,e` (d,e önceki aşamaların tablolarını okur; "
+           "oturum koparsa yalnız kalan hücreyi yeniden çalıştırın). Süre ölçümleri `results/timing/` altına "
+           "yazılır (manifest dışı)."),
+}
+# Bir sorunun script'ini birden fazla hücrede, aşama aşama çalıştırmak için argüman listeleri
+QN_STAGE_SPLITS = {
+    "q4": [["--stages", "a,b,c"], ["--stages", "d,e"]],
 }
 
 QUESTIONS = [
@@ -74,6 +83,10 @@ md("""
     (local) çalıştırmayla karşılaştırmak üzere indirir.
 
     **Sıra:** 1 → 2 → 3 → 4 → 5 → (Q1–Q5) → 6. Hücreleri yukarıdan aşağı çalıştırın.
+
+    **Süre:** Q1–Q5 tam koşusu Colab'ın 2 çekirdeğinde tahminen **~2.5–3 saat** sürer (en uzunu Q4, ~1.5–2 saat).
+    Tarayıcı sekmesini açık tutun; Colab boşta kalan ya da uzun süren oturumları koparabilir. Oturum koparsa
+    1. hücreyi tekrar çalıştırıp kalan soru hücrelerinden devam edin (3. temizlik hücresini atlayın).
 
     - Tüm script'ler `run_py("src/...py")` ile ayrı süreçte (`python`) çalışır; çıktı hücrede görünür,
       script hata verirse (exit code != 0) hücre de hata ile durur. Tablolar `results/tables/`,
@@ -278,7 +291,7 @@ md("""
 
     Repo ya da zip içinden gelen `results/` klasörü **yerelde** üretilmiş tablolar içerebilir.
     Karşılaştırmanın anlamlı olması için Colab'da her şeyin baştan üretilmesi gerekir; bu hücre
-    `results/tables`, `results/figures` ve `results/*.json` dosyalarını siler (yalnızca Colab kopyasında;
+    `results/tables`, `results/figures`, `results/timing` ve `results/*.json` dosyalarını siler (yalnızca Colab kopyasında;
     repo akışında 1. hücre her çalıştırmada repodaki hali geri getirir).
 
     Ham veri (`data/raw/`):
@@ -298,7 +311,7 @@ code(r'''
         print("Colab dışında çalışıyor: yerel results/ ve data/raw korunuyor, temizlik atlandı.")
     else:
         if CLEAN_RESULTS:
-            for sub in ("tables", "figures"):
+            for sub in ("tables", "figures", "timing"):
                 shutil.rmtree(Path("results") / sub, ignore_errors=True)
             for p in Path("results").glob("*.json"):
                 p.unlink()
@@ -343,7 +356,8 @@ code(r'''
     HELPER_SUFFIXES = ("_common", "_utils")
 
 
-    def run_scripts(prefix):
+    def run_scripts(prefix, *args):
+        """args (ör. "--stages", "a,b,c") her script'e aynen geçirilir."""
         listed = QN_SCRIPTS.get(prefix, [])
         if listed:
             scripts = [Path(s) for s in listed]
@@ -357,7 +371,7 @@ code(r'''
             print(f"{prefix}: çalıştırılacak script yok (src/{prefix}_*.py henüz eklenmemiş).")
             return
         for s in scripts:
-            run_py(s)  # 1. hücrede tanımlı; script hata verirse durur
+            run_py(s, *args)  # 1. hücrede tanımlı; script hata verirse durur
 ''')
 
 for prefix, title in QUESTIONS:
@@ -368,9 +382,18 @@ for prefix, title in QUESTIONS:
 
             Çalışan script(ler): {listed}.{QN_NOTES.get(prefix, "")}
         """)
-        code(f"""
-            run_scripts("{prefix}")
-        """)
+        splits = QN_STAGE_SPLITS.get(prefix)
+        if splits:
+            for k, args in enumerate(splits, start=1):
+                arg_str = ", ".join(f'"{a}"' for a in args)
+                code(f"""
+                    # {title}: bölüm {k}/{len(splits)}
+                    run_scripts("{prefix}", {arg_str})
+                """)
+        else:
+            code(f"""
+                run_scripts("{prefix}")
+            """)
     else:
         md(f"""
             ## {title}

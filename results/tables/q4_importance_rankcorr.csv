@@ -1,0 +1,5 @@
+model,spearman_rho,kendall_tau,top5_overlap,top5_impurity,top5_permutation,n_negative_perm
+DecisionTree,0.9429,0.8476,3,"poutcome, month, age, contact, balance","poutcome, month, contact, housing, day",0
+RandomForest,0.3857,0.2952,3,"month, balance, age, poutcome, day","month, poutcome, contact, day, housing",1
+AdaBoost,0.7821,0.581,3,"month, poutcome, pdays, day, balance","poutcome, month, contact, day, housing",0
+GradBoost,0.8929,0.7143,3,"poutcome, month, pdays, age, day","month, poutcome, contact, day, housing",0

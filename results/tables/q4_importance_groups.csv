@@ -1,0 +1,16 @@
+model,group,members,individual_perm,sum_individual,max_individual,group_perm_mean,group_perm_sd,group_over_sum,impurity_sum
+LogReg,prior_contact,"pdays, previous, poutcome","0.0222, -0.0006, 0.1004",0.122,0.1004,0.1334,0.0077,1.09,
+LogReg,calendar,"month, day","0.0782, 0.0007",0.0789,0.0782,0.0767,0.0052,0.97,
+LogReg,month_contact,"month, contact","0.0782, 0.0586",0.1368,0.0782,0.1107,0.0077,0.81,
+DecisionTree,prior_contact,"pdays, previous, poutcome","0.0088, 0.0000, 0.1528",0.1616,0.1528,0.1568,0.0059,0.97,0.3645
+DecisionTree,calendar,"month, day","0.1040, 0.0237",0.1277,0.104,0.1051,0.0038,0.82,0.2454
+DecisionTree,month_contact,"month, contact","0.1040, 0.0724",0.1764,0.104,0.1073,0.0068,0.61,0.295
+RandomForest,prior_contact,"pdays, previous, poutcome","0.0150, 0.0027, 0.0873",0.105,0.0873,0.1716,0.0084,1.63,0.2134
+RandomForest,calendar,"month, day","0.1162, 0.0307",0.1469,0.1162,0.1249,0.006,0.85,0.2384
+RandomForest,month_contact,"month, contact","0.1162, 0.0742",0.1904,0.1162,0.1329,0.0066,0.7,0.1668
+AdaBoost,prior_contact,"pdays, previous, poutcome","0.0106, 0.0002, 0.1341",0.1449,0.1341,0.1504,0.0076,1.04,0.3489
+AdaBoost,calendar,"month, day","0.0870, 0.0243",0.1113,0.087,0.0897,0.0045,0.81,0.2933
+AdaBoost,month_contact,"month, contact","0.0870, 0.0504",0.1374,0.087,0.1145,0.0058,0.83,0.2465
+GradBoost,prior_contact,"pdays, previous, poutcome","0.0179, 0.0002, 0.1088",0.1269,0.1088,0.1611,0.0077,1.27,0.4499
+GradBoost,calendar,"month, day","0.1364, 0.0589",0.1953,0.1364,0.1422,0.0045,0.73,0.2882
+GradBoost,month_contact,"month, contact","0.1364, 0.0725",0.2089,0.1364,0.1538,0.0044,0.74,0.2788

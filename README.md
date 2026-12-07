@@ -39,6 +39,7 @@ src/
   q1_bank.py              # Q1: data preparation and leakage (Bank Marketing)
   q2_bank.py              # Q2: classifiers, tuning, imbalance, error analysis (Bank Marketing)
   q3_housing.py           # Q3: regression, complexity curves, Ridge/Lasso, residuals (California Housing)
+  q4_bank.py              # Q4: decision tree, random forest, AdaBoost, gradient boosting, importance (Bank Marketing)
   env_report.py           # hardware/software environment report -> results/env_<local|colab>.json
   results_manifest.py     # results manifest + local vs. Colab comparison
 colab/
@@ -50,6 +51,7 @@ results/
   figures/                # saved figures (PNG)
   env_*.json              # hardware/software environment summaries (local / colab)
   runtime_*.json          # script run times (not part of the manifest; differ across machines)
+  timing/                 # Q4 wall-clock training/inference timings (not part of the manifest)
   manifest_*.json         # table/figure hashes used for cross-platform comparison
 data/raw/                 # dataset cache (git-ignored, re-downloaded automatically)
 ```
@@ -86,20 +88,28 @@ python src/phase1_eda.py          # data audit / EDA tables and figures
 python src/q1_bank.py             # Q1  (~1 min locally)
 python src/q2_bank.py             # Q2  (~1-1.5 min locally)
 python src/q3_housing.py          # Q3  (~2-3 min locally on 12 cores; ~10-15 min on Colab's 2 cores)
+python src/q4_bank.py             # Q4  (~20-23 min locally on 12 cores; estimated 1.5-2 h on Colab's 2 cores)
 python src/results_manifest.py    # manifest of all result tables -> results/manifest_<local|colab>.json
 ```
 
-The Q2 and Q3 scripts run in stages; `--stages` runs a subset (later stages read the tables written by
+The Q2, Q3 and Q4 scripts run in stages; `--stages` runs a subset (later stages read the tables written by
 earlier ones), e.g. `python src/q3_housing.py --stages c,d`. Times are recorded in
-`results/runtime_q<N>.json` (local reference: Q1 55 s, Q2 73 s, Q3 about 130-170 s; most of Q3 is the
-random-forest tuning and learning curve).
+`results/runtime_q<N>.json`; the exact values are in those files. Approximate local times: Q1 ≈1 min,
+Q2 ≈1-1.5 min, Q3 ≈3 min, Q4 ≈20-23 min. Most of the Q3 time is spent on the random-forest tuning and the
+learning curve; Q4 is dominated by the random-forest grid (64 forests of 500 trees), the staged boosting
+curves (75 fits of 500 estimators) and the permutation importances. The Q4 wall-clock training and
+inference times of (e) are written to `results/timing/` (outside the manifest).
+On Colab, a full Q1-Q5 run is estimated at about 2.5-3 hours; keep the browser tab open, because Colab
+can disconnect long sessions. The notebook runs Q4 in two cells (`--stages a,b,c`, then `--stages d,e`)
+so that an interrupted session can resume from the second cell.
 
 Tables are written to `results/tables/` and figures to `results/figures/`.
 
-To compare a Colab run with a local run (Colab results extracted to `colab_results/`):
+To compare a Colab run with a local run, first extract the downloaded Colab zip to
+`colab_results/run_XXXX/` (git-ignored; `XXXX` = run time, e.g. `run_0907`). Then run:
 
 ```
-python src/results_manifest.py --compare results/manifest_local.json colab_results/results/manifest_colab.json
+python src/results_manifest.py --compare results/manifest_local.json colab_results/run_XXXX/results/manifest_colab.json
 ```
 
 ## Computing environment

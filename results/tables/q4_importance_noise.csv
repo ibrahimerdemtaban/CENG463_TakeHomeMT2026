@@ -1,0 +1,9 @@
+model,feature,kind,impurity,impurity_rank,n_features,perm_mean,perm_sd,perm_rank,n_real_features_below_in_impurity,val_pr_auc_with_noise
+DecisionTree,noise_cont,"N(0,1) continuous",0.0491,6,17,-0.0018,0.0021,17,10,0.4007
+DecisionTree,noise_bin,Bernoulli(0.5),0.0056,16,17,0.0014,0.0006,13,1,0.4007
+RandomForest,noise_cont,"N(0,1) continuous",0.0986,5,17,0.0019,0.0018,12,11,0.4428
+RandomForest,noise_bin,Bernoulli(0.5),0.0185,15,17,0.0021,0.0008,11,2,0.4428
+AdaBoost,noise_cont,"N(0,1) continuous",0.1391,3,17,0.001,0.0009,13,13,0.434
+AdaBoost,noise_bin,Bernoulli(0.5),0.0,16,17,0.0,0.0,16,0,0.434
+GradBoost,noise_cont,"N(0,1) continuous",0.0194,9,17,0.0001,0.0023,15,7,0.4556
+GradBoost,noise_bin,Bernoulli(0.5),0.0009,17,17,-0.0004,0.0003,16,0,0.4556
