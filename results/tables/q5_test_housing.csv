@@ -1,0 +1,3 @@
+model,config,finalized_in_q3,cv_rmse_q3,test_mae,test_rmse,test_r2,test_mean_residual,n_pred_above_cap
+RandomForest,"n_estimators=300, max_features=0.5",True,49276.5,31385.6,48588.7,0.8169,-228.9,0
+OLS,-,False,69072.3,49883.7,68965.6,0.6311,-36.6,23

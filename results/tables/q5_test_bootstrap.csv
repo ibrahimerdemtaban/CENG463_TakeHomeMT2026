@@ -1,0 +1,6 @@
+quantity,model,comparison_model,point,ci95_low,ci95_high,p_gt_0,B,seed,unit,label
+GradBoost PR-AUC,GradBoost,,0.4427,0.4044,0.4828,,2000,42,test row,"descriptive, not used for selection"
+GradBoost ROC-AUC,GradBoost,,0.8007,0.7828,0.8183,,2000,42,test row,"descriptive, not used for selection"
+GradBoost Macro-F1,GradBoost,,0.7097,0.6935,0.7248,,2000,42,test row,"descriptive, not used for selection"
+delta PR-AUC GradBoost - RandomForest,GradBoost,RandomForest,0.0014,-0.014,0.0185,0.597,2000,42,test row,"descriptive, not used for selection"
+delta Macro-F1 GradBoost - RandomForest,GradBoost,RandomForest,0.0129,0.0048,0.0214,0.9975,2000,42,test row,"descriptive, not used for selection"

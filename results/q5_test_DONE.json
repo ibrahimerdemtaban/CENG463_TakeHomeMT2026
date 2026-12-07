@@ -1,0 +1,26 @@
+{
+ "script": "src/q5_test.py",
+ "mode": "official",
+ "utc": "2026-12-07T16:38:38+00:00",
+ "git_head": "770678783a7a34cf379bdfa72a1ce133f8a0935a",
+ "frozen_at_utc": "2026-12-07T16:32:52+00:00",
+ "freeze_sha256": "af7c968b91af6050508ec08c6fe03940b7d34553473ccf2f37b9b25d4570e2b3",
+ "selected_model": "GradBoost",
+ "seconds": 127.11,
+ "cpu_count": 12,
+ "files": [
+  "results/tables/q5_test_bootstrap.csv",
+  "results/tables/q5_test_bootstrap.tex",
+  "results/tables/q5_test_housing.csv",
+  "results/tables/q5_test_housing.tex",
+  "results/tables/q5_test_metrics.csv",
+  "results/tables/q5_test_metrics.tex",
+  "results/tables/q5_test_partitions.csv",
+  "results/tables/q5_test_per_class.tex",
+  "results/tables/q5_test_predictions.csv",
+  "results/tables/q5_test_thresholds.csv",
+  "results/figures/q5_test_confusion.png",
+  "results/figures/q5_test_curves.png",
+  "results/runtime_q5_test.json"
+ ]
+}
