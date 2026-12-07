@@ -1,0 +1,6 @@
+criterion,weight,rationale
+performance,0.4,primary goal of Q2/Q4 (ranking of likely subscribers under 11.7% prevalence); measured with the least noise (5-fold CV on 31.6k rows) -> largest weight
+robustness,0.2,deployment data are incomplete (contact/job/education already have missing values); a model that collapses when fields are missing is risky -> second largest
+interpretability,0.15,a bank campaign model must be explainable to marketing staff / auditors
+cost,0.15,"all candidates train in seconds to minutes and score a row in microseconds, so cost is secondary for an offline campaign list; kept because retraining is periodic"
+complexity,0.1,"maintenance burden (custom code, hyperparameter interactions, artefact size); smallest weight because all candidates are standard scikit-learn pipelines"

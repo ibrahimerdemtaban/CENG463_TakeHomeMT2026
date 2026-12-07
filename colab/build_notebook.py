@@ -28,9 +28,9 @@ QN_SCRIPTS = {
     "q2": ["src/q2_bank.py"],
     "q3": ["src/q3_housing.py"],
     "q4": ["src/q4_bank.py"],
-    "q5": [],
+    "q5": ["src/q5_bank.py"],
 }
-ENABLED = {"q1", "q2", "q3", "q4"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
+ENABLED = {"q1", "q2", "q3", "q4", "q5"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
 QN_NOTES = {  # soru hücresinin markdown'ına eklenen kısa not
     "q3": " Not: Q3 Colab'da ~10–15 dk sürebilir (random forest tuning + learning curve; yerelde ~2–3 dk).",
     "q4": (" Not: Q4 Colab'da uzun sürer, tahminen ~1.5–2 saat (DT ızgarası 288×5 fit, 64 random forest fit'i × 500 "
@@ -38,10 +38,14 @@ QN_NOTES = {  # soru hücresinin markdown'ına eklenen kısa not
            "İki hücreye bölündü: önce `--stages a,b,c`, sonra `--stages d,e` (d,e önceki aşamaların tablolarını okur; "
            "oturum koparsa yalnız kalan hücreyi yeniden çalıştırın). Süre ölçümleri `results/timing/` altına "
            "yazılır (manifest dışı)."),
+    "q5": (" Not: Colab'da `--no-freeze` ile çalışır: (a)–(d) yeniden hesaplanır, ama seçim yalnız karşılaştırma için "
+           "`results/q5_colab_selection.json`'a yazılır; bağlayıcı dondurma dosyası repodaki `results/q5_frozen.json`'dır "
+           "(üzerine yazılmaz). Süreye bağlı seçim tabloları `results/timing/` altına yazılır (manifest dışı)."),
 }
 # Bir sorunun script'ini birden fazla hücrede, aşama aşama çalıştırmak için argüman listeleri
 QN_STAGE_SPLITS = {
     "q4": [["--stages", "a,b,c"], ["--stages", "d,e"]],
+    "q5": [["--no-freeze"]],
 }
 
 QUESTIONS = [
@@ -292,7 +296,9 @@ md("""
     Repo ya da zip içinden gelen `results/` klasörü **yerelde** üretilmiş tablolar içerebilir.
     Karşılaştırmanın anlamlı olması için Colab'da her şeyin baştan üretilmesi gerekir; bu hücre
     `results/tables`, `results/figures`, `results/timing` ve `results/*.json` dosyalarını siler (yalnızca Colab kopyasında;
-    repo akışında 1. hücre her çalıştırmada repodaki hali geri getirir).
+    repo akışında 1. hücre her çalıştırmada repodaki hali geri getirir). **Korunanlar** (Q5 dondurma ve tek final test
+    kaydı; silinirse `q5_test.py --reproduce` çalışamaz): `results/q5_frozen.json`, `results/q5_thresholds_exact.json`,
+    `results/q5_test_DONE.json`, `results/runtime_q5_test.json`, `results/tables/q5_test_*`, `results/figures/q5_test_*`.
 
     Ham veri (`data/raw/`):
     - **Repo (clone) akışı:** `data/raw/` `.gitignore`'da olduğu için klonda yoktur; script'ler datasetleri
@@ -311,11 +317,19 @@ code(r'''
         print("Colab dışında çalışıyor: yerel results/ ve data/raw korunuyor, temizlik atlandı.")
     else:
         if CLEAN_RESULTS:
+            KEEP = ([Path("results") / n for n in ("q5_frozen.json", "q5_thresholds_exact.json",
+                                                   "q5_test_DONE.json", "runtime_q5_test.json")]
+                    + sorted(Path("results/tables").glob("q5_test_*"))
+                    + sorted(Path("results/figures").glob("q5_test_*")))
+            kept = {p: p.read_bytes() for p in KEEP if p.exists()}
             for sub in ("tables", "figures", "timing"):
                 shutil.rmtree(Path("results") / sub, ignore_errors=True)
             for p in Path("results").glob("*.json"):
                 p.unlink()
-            print("results/ temizlendi.")
+            for p, data in kept.items():  # Q5 dondurma + final test kaydı geri yazılır
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(data)
+            print(f"results/ temizlendi; korunan Q5 dosyaları: {len(kept)}")
         if REFRESH_DATA:
             shutil.rmtree(Path("data") / "raw", ignore_errors=True)
             print("data/raw silindi; datasetler yeniden indirilecek.")
@@ -405,6 +419,21 @@ for prefix, title in QUESTIONS:
             # run_scripts("{prefix}")            # QN_SCRIPTS["{prefix}"] ya da src/{prefix}_*.py
             # run_py("src/{prefix}_<script>.py")  # ya da tek bir script
         """)
+
+md("""
+    ## Q5(e) — dondurulmuş final test değerlendirmesinin yeniden üretimi (en son)
+
+    `src/q5_test.py --reproduce`: aynı dondurulmuş değerlendirmenin hesaplama düzeyinde yeniden üretimi; hiçbir
+    karar alınmaz. Yalnızca resmi test koşusu yerelde yapılıp commit'lendikten sonra çalışır
+    (`results/q5_test_DONE.json` ve `results/runtime_q5_test.json`'daki dondurma sha256'sı repodaki
+    `results/q5_frozen.json` ile aynı olmalı); aksi halde reddeder (test Colab'da ilk kez değerlendirilemez).
+    Çıktılar `results/q5_test_repro/<utc>/` altına yazılır (resmi dosyaların üzerine yazmaz) ve sonunda resmi
+    `q5_test_*` tablolarıyla karşılaştırma özeti basılır.
+""")
+
+code(r'''
+    run_py("src/q5_test.py", "--reproduce")
+''')
 
 md("""
     ## 6. Manifest üret ve sonuçları indir

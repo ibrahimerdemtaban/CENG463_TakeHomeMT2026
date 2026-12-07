@@ -1,0 +1,15 @@
+check,stage1_set,winner,same_as_base
+"base (stage-1 set at 95% / B=2000, median times)",GradBoost,GradBoost,True
+"stage-1 on validation pr_auc: 6 of 9 (CI level, B) settings",GradBoost,GradBoost,True
+"stage-1 on validation pr_auc: 3 of 9 (CI level, B) settings","GradBoost, RandomForest",RandomForest,False
+"stage-1 on validation macro_f1: 6 of 9 (CI level, B) settings",GradBoost,GradBoost,True
+"stage-1 on validation macro_f1: 3 of 9 (CI level, B) settings","GradBoost, RandomForest",RandomForest,False
+"stage-1 on train_oof pr_auc: 9 of 9 (CI level, B) settings","GradBoost, RandomForest",RandomForest,False
+"stage-1 on train_oof macro_f1: 9 of 9 (CI level, B) settings",GradBoost,GradBoost,True
+stage-2 criteria min-max re-normalised inside the set (one-element set: no effect),GradBoost,GradBoost,True
+cost weight 0 (others rescaled),GradBoost,GradBoost,True
+times of repeat 1 only,GradBoost,GradBoost,True
+times of repeat 2 only,GradBoost,GradBoost,True
+times of repeat 3 only,GradBoost,GradBoost,True
+fastest fit time of the repeats,GradBoost,GradBoost,True
+robustness = Macro-F1 change at severity 0.3,GradBoost,GradBoost,True

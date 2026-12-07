@@ -1,0 +1,12 @@
+varied,factor,w_performance,w_robustness,w_interpretability,w_cost,w_complexity,winner,winner_score,runner_up,margin
+base,1.0,0.4,0.2,0.15,0.15,0.1,LogReg,0.6292,RandomForest,0.0703
+performance,0.5,0.2,0.2667,0.2,0.2,0.1333,LogReg,0.7274,CategoricalNB,0.1004
+performance,1.5,0.6,0.1333,0.1,0.1,0.0667,GradBoost,0.7022,RandomForest,0.0274
+robustness,0.5,0.45,0.1,0.1688,0.1688,0.1125,LogReg,0.6419,GradBoost,0.0876
+robustness,1.5,0.35,0.3,0.1312,0.1312,0.0875,LogReg,0.6165,RandomForest,0.0297
+interpretability,0.5,0.4353,0.2176,0.075,0.1632,0.1088,RandomForest,0.6083,GradBoost,0.0062
+interpretability,1.5,0.3647,0.1824,0.225,0.1368,0.0912,LogReg,0.6619,RandomForest,0.1523
+cost,0.5,0.4353,0.2176,0.1632,0.075,0.1088,RandomForest,0.6044,LogReg,0.002
+cost,1.5,0.3647,0.1824,0.1368,0.225,0.0912,LogReg,0.6559,GradBoost,0.1254
+complexity,0.5,0.4222,0.2111,0.1583,0.1583,0.05,LogReg,0.6086,GradBoost,0.0246
+complexity,1.5,0.3778,0.1889,0.1417,0.1417,0.15,LogReg,0.6498,RandomForest,0.1034

@@ -1,0 +1,8 @@
+model,fit_seconds_median,fit_seconds_min,fit_seconds_max,inference_seconds_median,inference_us_per_row,pickle_kb,fit_repeats,inference_repeats,val_rows,classifier_n_jobs,cpu_count
+LogReg,0.2113,0.205,0.2225,0.01169,1.723,4.5,3,7,6782,1,12
+CategoricalNB,0.1686,0.1483,0.1793,0.02997,4.419,11.7,3,7,6782,no n_jobs (single thread),12
+kNN,0.0995,0.0983,0.1032,0.39635,58.441,12860.7,3,7,6782,1,12
+DecisionTree,0.3165,0.3139,0.3291,0.01438,2.12,43.8,3,7,6782,no n_jobs (single thread),12
+RandomForest,16.1513,16.0093,16.2172,0.52889,77.985,190097.2,3,7,6782,1,12
+AdaBoost,22.0834,21.929,22.3707,0.43233,63.746,423.5,3,7,6782,no n_jobs (single thread),12
+GradBoost,26.4487,26.0672,26.8663,0.0557,8.213,619.3,3,7,6782,no n_jobs (single thread),12

@@ -1,0 +1,888 @@
+{
+ "frozen_at_utc": "2026-12-07T16:32:52+00:00",
+ "git_head_at_freeze": "6b6f5a49eef0f7d24265bbda8f1394658c5c3cf9",
+ "script": "src/q5_bank.py",
+ "seed": 42,
+ "data": {
+  "dataset": "UCI Bank Marketing bank-full (ucimlrepo id 222)",
+  "split": "data.split_bank: stratified 70/15/15, SEED=42",
+  "dropped_columns": [
+   "duration"
+  ],
+  "features": [
+   "age",
+   "job",
+   "marital",
+   "education",
+   "default",
+   "balance",
+   "housing",
+   "loan",
+   "contact",
+   "day",
+   "month",
+   "campaign",
+   "pdays",
+   "previous",
+   "poutcome"
+  ],
+  "target": "y (yes=1)"
+ },
+ "candidates": [
+  {
+   "name": "LogReg",
+   "family": "linear (probabilistic)",
+   "source_script": "src/q2_bank.py",
+   "source_model": "LogReg",
+   "params": {
+    "C": 0.1,
+    "class_weight": null
+   },
+   "config": "C=0.1, class_weight=None",
+   "preprocessor": "build_bank_preprocessor(scale=True)",
+   "cv_pr_auc_mean": 0.4087,
+   "train_oof_threshold_info_only": 0.20515028932539286
+  },
+  {
+   "name": "CategoricalNB",
+   "family": "probabilistic (generative)",
+   "source_script": "src/q2_bank.py",
+   "source_model": "NaiveBayes",
+   "params": {
+    "representation": "categorical",
+    "n_bins": 40,
+    "alpha": 0.1
+   },
+   "config": "representation=categorical, n_bins=40, alpha=0.1",
+   "preprocessor": "build_bank_nb_categorical_preprocessor(n_bins=40)",
+   "cv_pr_auc_mean": 0.3894,
+   "train_oof_threshold_info_only": 0.278271533960267
+  },
+  {
+   "name": "kNN",
+   "family": "instance-based",
+   "source_script": "src/q2_bank.py",
+   "source_model": "kNN",
+   "params": {
+    "n_neighbors": 51,
+    "weights": "distance"
+   },
+   "config": "n_neighbors=51, weights=distance",
+   "preprocessor": "build_bank_preprocessor(scale=True)",
+   "cv_pr_auc_mean": 0.3906,
+   "train_oof_threshold_info_only": 0.1923350817629855
+  },
+  {
+   "name": "DecisionTree",
+   "family": "single tree",
+   "source_script": "src/q4_bank.py",
+   "source_model": "DecisionTree",
+   "params": {
+    "criterion": "entropy",
+    "max_depth": null,
+    "min_samples_leaf": 50,
+    "ccp_alpha": 0.0001
+   },
+   "config": "criterion=entropy, max_depth=None, min_samples_leaf=50, ccp_alpha=0.0001",
+   "preprocessor": "build_bank_preprocessor(scale=False)",
+   "cv_pr_auc_mean": 0.4108,
+   "train_oof_threshold_info_only": 0.24
+  },
+  {
+   "name": "RandomForest",
+   "family": "ensemble (bagging)",
+   "source_script": "src/q4_bank.py",
+   "source_model": "RandomForest",
+   "params": {
+    "n_estimators": 500,
+    "max_depth": 20,
+    "max_features": "sqrt"
+   },
+   "config": "n_estimators=500, max_depth=20, max_features=sqrt",
+   "preprocessor": "build_bank_preprocessor(scale=False)",
+   "cv_pr_auc_mean": 0.4417,
+   "train_oof_threshold_info_only": 0.21433539405037424
+  },
+  {
+   "name": "AdaBoost",
+   "family": "ensemble (boosting)",
+   "source_script": "src/q4_bank.py",
+   "source_model": "AdaBoost",
+   "params": {
+    "base_depth": 2,
+    "n_estimators": 450,
+    "learning_rate": 1.0
+   },
+   "config": "base_depth=2, n_estimators=450, learning_rate=1",
+   "preprocessor": "build_bank_preprocessor(scale=False)",
+   "cv_pr_auc_mean": 0.4272,
+   "train_oof_threshold_info_only": 0.4438926825878791
+  },
+  {
+   "name": "GradBoost",
+   "family": "ensemble (boosting)",
+   "source_script": "src/q4_bank.py",
+   "source_model": "GradBoost",
+   "params": {
+    "max_depth": 3,
+    "n_estimators": 450,
+    "learning_rate": 0.05
+   },
+   "config": "max_depth=3, n_estimators=450, learning_rate=0.05",
+   "preprocessor": "build_bank_preprocessor(scale=False)",
+   "cv_pr_auc_mean": 0.4471,
+   "train_oof_threshold_info_only": 0.19457080023781298
+  }
+ ],
+ "candidates_sha256": "30eec103c26926a14364e2312cf047f809ea84b19cdcb170f8e162470c2668dc",
+ "threshold_rule": {
+  "rule": "F1-max threshold of the positive class on pooled out-of-fold predictions",
+  "data": "train + validation",
+  "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "applied_to": "test predictions of the model refitted on train + validation"
+ },
+ "refit_rule": "each frozen configuration is refitted once on train + validation (same pipeline)",
+ "test_metrics": [
+  "accuracy",
+  "macro_f1",
+  "per-class precision/recall/F1",
+  "roc_auc",
+  "pr_auc",
+  "confusion matrix"
+ ],
+ "selection_rule": {
+  "method": "two-stage rule (Q5 d)",
+  "stage1_performance_filter": {
+   "reference": "candidate with the highest mean CV PR-AUC (Q5 a)",
+   "reference_model": "GradBoost",
+   "test": "paired bootstrap of delta = PR-AUC(reference) - PR-AUC(candidate)",
+   "data": "validation predictions of the frozen configurations fitted on the training split (n = 6782); independent of the tuning folds",
+   "unit": "validation row (client contact record)",
+   "B": 2000,
+   "seed": 42,
+   "same_indices_for_both_models": true,
+   "ci": "percentile",
+   "ci_level": 0.95,
+   "rule": "CI contains 0 -> not distinguishable -> kept together with the reference; CI entirely > 0 -> eliminated; CI entirely < 0 -> kept (significantly better than reference)",
+   "intervals": [
+    {
+     "reference": "GradBoost",
+     "candidate": "LogReg",
+     "ref_pr_auc": 0.4596,
+     "cand_pr_auc": 0.4122,
+     "delta_point": 0.0474,
+     "ci_low": 0.0273,
+     "ci_high": 0.0659,
+     "p_delta_gt_0": 1.0,
+     "ci_contains_0": false,
+     "decision": "eliminated (CI entirely > 0)"
+    },
+    {
+     "reference": "GradBoost",
+     "candidate": "CategoricalNB",
+     "ref_pr_auc": 0.4596,
+     "cand_pr_auc": 0.3802,
+     "delta_point": 0.0794,
+     "ci_low": 0.0589,
+     "ci_high": 0.0989,
+     "p_delta_gt_0": 1.0,
+     "ci_contains_0": false,
+     "decision": "eliminated (CI entirely > 0)"
+    },
+    {
+     "reference": "GradBoost",
+     "candidate": "kNN",
+     "ref_pr_auc": 0.4596,
+     "cand_pr_auc": 0.3832,
+     "delta_point": 0.0764,
+     "ci_low": 0.0533,
+     "ci_high": 0.0978,
+     "p_delta_gt_0": 1.0,
+     "ci_contains_0": false,
+     "decision": "eliminated (CI entirely > 0)"
+    },
+    {
+     "reference": "GradBoost",
+     "candidate": "DecisionTree",
+     "ref_pr_auc": 0.4596,
+     "cand_pr_auc": 0.3991,
+     "delta_point": 0.0605,
+     "ci_low": 0.042,
+     "ci_high": 0.0792,
+     "p_delta_gt_0": 1.0,
+     "ci_contains_0": false,
+     "decision": "eliminated (CI entirely > 0)"
+    },
+    {
+     "reference": "GradBoost",
+     "candidate": "RandomForest",
+     "ref_pr_auc": 0.4596,
+     "cand_pr_auc": 0.4417,
+     "delta_point": 0.0179,
+     "ci_low": 0.0022,
+     "ci_high": 0.0329,
+     "p_delta_gt_0": 0.9855,
+     "ci_contains_0": false,
+     "decision": "eliminated (CI entirely > 0)"
+    },
+    {
+     "reference": "GradBoost",
+     "candidate": "AdaBoost",
+     "ref_pr_auc": 0.4596,
+     "cand_pr_auc": 0.4349,
+     "delta_point": 0.0247,
+     "ci_low": 0.0097,
+     "ci_high": 0.0383,
+     "p_delta_gt_0": 1.0,
+     "ci_contains_0": false,
+     "decision": "eliminated (CI entirely > 0)"
+    }
+   ],
+   "set": [
+    "GradBoost"
+   ]
+  },
+  "stage2_tie_break": {
+   "weights": {
+    "robustness": 0.33333333333333337,
+    "interpretability": 0.25,
+    "cost": 0.25,
+    "complexity": 0.16666666666666669
+   },
+   "weights_before_renormalisation": {
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "cost": 0.15,
+    "complexity": 0.1
+   },
+   "normalisation": "min-max over all 7 candidates (not re-normalised inside the set)",
+   "criteria_direction": {
+    "robustness": "normalised area under validation Macro-F1 retention curve, MCAR missing inputs, severities 0-0.5, higher better",
+    "interpretability": "ordinal 1-5, higher better",
+    "cost": "mean of min-max normalised log10 median fit time and log10 median inference time per row, lower better",
+    "complexity": "ordinal 1-5, lower better"
+   },
+   "rule": "highest weighted score inside the stage-1 set wins; a one-element set wins directly",
+   "scores": [
+    {
+     "model": "GradBoost",
+     "in_stage1_set": true,
+     "stage2_score": 0.2554
+    },
+    {
+     "model": "LogReg",
+     "in_stage1_set": false,
+     "stage2_score": 0.8256
+    },
+    {
+     "model": "CategoricalNB",
+     "in_stage1_set": false,
+     "stage2_score": 0.7837
+    },
+    {
+     "model": "DecisionTree",
+     "in_stage1_set": false,
+     "stage2_score": 0.4534
+    },
+    {
+     "model": "kNN",
+     "in_stage1_set": false,
+     "stage2_score": 0.4477
+    },
+    {
+     "model": "RandomForest",
+     "in_stage1_set": false,
+     "stage2_score": 0.3273
+    },
+    {
+     "model": "AdaBoost",
+     "in_stage1_set": false,
+     "stage2_score": 0.3114
+    }
+   ]
+  },
+  "selected_model": "GradBoost",
+  "stage1_sensitivity_by_source": [
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.9,
+    "B": 1000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.9,
+    "B": 2000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.9,
+    "B": 5000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.95,
+    "B": 1000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.95,
+    "B": 2000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": true
+   },
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.95,
+    "B": 5000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.99,
+    "B": 1000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.99,
+    "B": 2000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "pr_auc",
+    "ci_level": 0.99,
+    "B": 5000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.9,
+    "B": 1000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.9,
+    "B": 2000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.9,
+    "B": 5000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.95,
+    "B": 1000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.95,
+    "B": 2000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.95,
+    "B": 5000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.99,
+    "B": 1000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.99,
+    "B": 2000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "validation",
+    "metric": "macro_f1",
+    "ci_level": 0.99,
+    "B": 5000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.9,
+    "B": 1000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.9,
+    "B": 2000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.9,
+    "B": 5000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.95,
+    "B": 1000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.95,
+    "B": 2000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.95,
+    "B": 5000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.99,
+    "B": 1000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.99,
+    "B": 2000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "pr_auc",
+    "ci_level": 0.99,
+    "B": 5000,
+    "set": "GradBoost, RandomForest",
+    "winner": "RandomForest",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.9,
+    "B": 1000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.9,
+    "B": 2000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.9,
+    "B": 5000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.95,
+    "B": 1000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.95,
+    "B": 2000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.95,
+    "B": 5000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.99,
+    "B": 1000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.99,
+    "B": 2000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   },
+   {
+    "source": "train_oof",
+    "metric": "macro_f1",
+    "ci_level": 0.99,
+    "B": 5000,
+    "set": "GradBoost",
+    "winner": "GradBoost",
+    "is_rule": false
+   }
+  ],
+  "sensitivity": {
+   "stage2_oat_winners": [
+    "GradBoost"
+   ],
+   "stage2_dirichlet_win_rates": [
+    {
+     "scheme": "flat (alpha=1)",
+     "draws": 2000,
+     "GradBoost": 1.0
+    },
+    {
+     "scheme": "centred (alpha=5*K*w)",
+     "draws": 2000,
+     "GradBoost": 1.0
+    }
+   ],
+   "checks": [
+    {
+     "check": "base (stage-1 set at 95% / B=2000, median times)",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "stage-1 on validation pr_auc: 6 of 9 (CI level, B) settings",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "stage-1 on validation pr_auc: 3 of 9 (CI level, B) settings",
+     "stage1_set": "GradBoost, RandomForest",
+     "winner": "RandomForest",
+     "same_as_base": false
+    },
+    {
+     "check": "stage-1 on validation macro_f1: 6 of 9 (CI level, B) settings",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "stage-1 on validation macro_f1: 3 of 9 (CI level, B) settings",
+     "stage1_set": "GradBoost, RandomForest",
+     "winner": "RandomForest",
+     "same_as_base": false
+    },
+    {
+     "check": "stage-1 on train_oof pr_auc: 9 of 9 (CI level, B) settings",
+     "stage1_set": "GradBoost, RandomForest",
+     "winner": "RandomForest",
+     "same_as_base": false
+    },
+    {
+     "check": "stage-1 on train_oof macro_f1: 9 of 9 (CI level, B) settings",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "stage-2 criteria min-max re-normalised inside the set (one-element set: no effect)",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "cost weight 0 (others rescaled)",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "times of repeat 1 only",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "times of repeat 2 only",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "times of repeat 3 only",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "fastest fit time of the repeats",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    },
+    {
+     "check": "robustness = Macro-F1 change at severity 0.3",
+     "stage1_set": "GradBoost",
+     "winner": "GradBoost",
+     "same_as_base": true
+    }
+   ],
+   "timing_rank_check": {
+    "fit": {
+     "median_order": [
+      "kNN",
+      "CategoricalNB",
+      "LogReg",
+      "DecisionTree",
+      "RandomForest",
+      "AdaBoost",
+      "GradBoost"
+     ],
+     "repeats_with_same_order_as_median": 3,
+     "repeats": 3
+    },
+    "inference": {
+     "median_order": [
+      "LogReg",
+      "DecisionTree",
+      "CategoricalNB",
+      "GradBoost",
+      "kNN",
+      "AdaBoost",
+      "RandomForest"
+     ],
+     "repeats_with_same_order_as_median": 6,
+     "repeats": 7
+    }
+   }
+  },
+  "note": "Stage-1 data source set to validation (independent of tuning folds) after inspecting validation/OOF results, before any test access; the OOF variant would have selected RandomForest; the original single-stage rule selected LogReg.",
+  "decided_before_test": true
+ },
+ "single_stage_reference_not_used": {
+  "label": "single-stage weighted score (not used for selection)",
+  "weights": {
+   "performance": 0.4,
+   "robustness": 0.2,
+   "interpretability": 0.15,
+   "cost": 0.15,
+   "complexity": 0.1
+  },
+  "top_model": "LogReg",
+  "ranking": [
+   {
+    "model": "LogReg",
+    "total_score": 0.6292,
+    "rank": 1
+   },
+   {
+    "model": "RandomForest",
+    "total_score": 0.5589,
+    "rank": 2
+   },
+   {
+    "model": "GradBoost",
+    "total_score": 0.5532,
+    "rank": 3
+   },
+   {
+    "model": "CategoricalNB",
+    "total_score": 0.4702,
+    "rank": 4
+   },
+   {
+    "model": "AdaBoost",
+    "total_score": 0.4489,
+    "rank": 5
+   },
+   {
+    "model": "DecisionTree",
+    "total_score": 0.4204,
+    "rank": 6
+   },
+   {
+    "model": "kNN",
+    "total_score": 0.2769,
+    "rank": 7
+   }
+  ],
+  "oat_winners": [
+   "GradBoost",
+   "LogReg",
+   "RandomForest"
+  ],
+  "dirichlet_win_rates": [
+   {
+    "scheme": "flat (alpha=1)",
+    "draws": 2000,
+    "LogReg": 0.7935,
+    "CategoricalNB": 0.113,
+    "kNN": 0.0,
+    "DecisionTree": 0.0,
+    "RandomForest": 0.0435,
+    "AdaBoost": 0.0,
+    "GradBoost": 0.05
+   },
+   {
+    "scheme": "centred (alpha=5*K*w)",
+    "draws": 2000,
+    "LogReg": 0.665,
+    "CategoricalNB": 0.009,
+    "kNN": 0.0,
+    "DecisionTree": 0.0,
+    "RandomForest": 0.163,
+    "AdaBoost": 0.0,
+    "GradBoost": 0.163
+   }
+  ]
+ },
+ "test_reporting_plan": {
+  "primary": "all frozen candidates: metrics listed in test_metrics at the train+validation OOF threshold (0.5 as secondary row); the selected model is highlighted, no choice is made on test",
+  "descriptive_bootstrap": {
+   "label": "descriptive, not used for selection",
+   "unit": "test row",
+   "B": 2000,
+   "seed": 42,
+   "ci": "percentile 95%",
+   "same_indices_for_both_models": true,
+   "quantities": [
+    "selected model: PR-AUC, ROC-AUC, Macro-F1 (fixed threshold)",
+    "selected - comparison model: delta PR-AUC, delta Macro-F1"
+   ],
+   "comparison_model_rule": "candidate with the closest mean CV PR-AUC to the selected model",
+   "comparison_model": "RandomForest"
+  }
+ },
+ "housing_supplementary": {
+  "source": "results/tables/q3_cv_best.csv (src/q3_housing.py make_model)",
+  "split": "data.split_housing: 70/15/15 stratified on target quintiles, SEED=42",
+  "preprocessor": {
+   "RandomForest": "build_housing_preprocessor(scale=False)",
+   "OLS": "build_housing_preprocessor(scale=True)"
+  },
+  "refit_rule": "refit on train + validation; evaluated once on the housing test split (MAE, RMSE, R^2)",
+  "models": {
+   "RandomForest": {
+    "params": {
+     "n_estimators": 300,
+     "max_features": 0.5
+    },
+    "params_json": "{\"n_estimators\": 300, \"max_features\": 0.5}",
+    "config": "n_estimators=300, max_features=0.5",
+    "cv_rmse_mean": 49276.5,
+    "finalized_in_q3": true
+   },
+   "OLS": {
+    "params": {},
+    "params_json": "{}",
+    "config": "-",
+    "cv_rmse_mean": 69072.3,
+    "finalized_in_q3": false
+   }
+  }
+ },
+ "freeze_sha256": "af7c968b91af6050508ec08c6fe03940b7d34553473ccf2f37b9b25d4570e2b3"
+}

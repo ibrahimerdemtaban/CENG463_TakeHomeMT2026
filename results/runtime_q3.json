@@ -1,13 +1,10 @@
 {
  "script": "src/q3_housing.py",
  "stages_run_last": [
-  "a",
-  "b",
-  "c",
   "d",
   "e"
  ],
- "total_last_run": 173.06,
+ "total_last_run": 9.03,
  "timings": [
   {
    "section": "Q3a audit",
@@ -23,15 +20,11 @@
   },
   {
    "section": "Q3d Ridge vs Lasso",
-   "seconds": 5.68
+   "seconds": 3.9
   },
   {
    "section": "Q3e validation + residuals",
-   "seconds": 6.31
-  },
-  {
-   "section": "total",
-   "seconds": 173.06
+   "seconds": 5.1
   }
  ]
 }

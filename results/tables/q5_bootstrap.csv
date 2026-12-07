@@ -1,0 +1,9 @@
+comparison,source,model_a,model_b,metric,a_point,b_point,delta_point,delta_boot_mean,delta_boot_sd,ci95_low,ci95_high,p_delta_gt_0,ci_excludes_0,unit,n_units,B,seed,threshold_a,threshold_b
+top2_by_cv_pr_auc,validation,GradBoost,RandomForest,pr_auc,0.4596,0.4417,0.0179,0.0178,0.008,0.0022,0.0329,0.9855,True,validation row (client contact record),6782,2000,42,0.1946,0.2143
+top2_by_cv_pr_auc,validation,GradBoost,RandomForest,macro_f1,0.7099,0.7003,0.0096,0.0095,0.0044,0.0006,0.0183,0.98,True,validation row (client contact record),6782,2000,42,0.1946,0.2143
+top2_by_cv_pr_auc,train_oof,GradBoost,RandomForest,pr_auc,0.4449,0.4396,0.0053,0.0051,0.004,-0.0024,0.0132,0.904,False,training row (out-of-fold prediction),31647,2000,42,0.1946,0.2143
+top2_by_cv_pr_auc,train_oof,GradBoost,RandomForest,macro_f1,0.7113,0.7028,0.0085,0.0085,0.0021,0.0044,0.0124,1.0,True,training row (out-of-fold prediction),31647,2000,42,0.1946,0.2143
+best_ensemble_vs_logreg,validation,GradBoost,LogReg,pr_auc,0.4596,0.4122,0.0474,0.0466,0.01,0.0273,0.0659,1.0,True,validation row (client contact record),6782,2000,42,0.1946,0.2052
+best_ensemble_vs_logreg,validation,GradBoost,LogReg,macro_f1,0.7099,0.6843,0.0256,0.0258,0.0057,0.0149,0.0372,1.0,True,validation row (client contact record),6782,2000,42,0.1946,0.2052
+best_ensemble_vs_logreg,train_oof,GradBoost,LogReg,pr_auc,0.4449,0.4063,0.0386,0.0384,0.0045,0.0296,0.0473,1.0,True,training row (out-of-fold prediction),31647,2000,42,0.1946,0.2052
+best_ensemble_vs_logreg,train_oof,GradBoost,LogReg,macro_f1,0.7113,0.6861,0.0252,0.0252,0.0028,0.0196,0.0304,1.0,True,training row (out-of-fold prediction),31647,2000,42,0.1946,0.2052

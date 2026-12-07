@@ -1,0 +1,9 @@
+check,winner,same_as_base,margin
+"base (median times, robustness area)",LogReg,True,
+times of repeat 1 only,LogReg,True,
+times of repeat 2 only,LogReg,True,
+times of repeat 3 only,LogReg,True,
+fastest fit time of the repeats,LogReg,True,
+cost weight 0 (others rescaled),RandomForest,False,
+robustness = Macro-F1 change at severity 0.3,LogReg,True,
+base margin winner - runner-up (RandomForest),LogReg,True,0.0703

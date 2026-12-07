@@ -1,0 +1,21 @@
+{
+ "note": "exact F1-max thresholds on the pooled out-of-fold TRAINING predictions (StratifiedKFold(5, shuffle, 42)); full float precision",
+ "thresholds": {
+  "LogReg": 0.20515028932539286,
+  "CategoricalNB": 0.278271533960267,
+  "kNN": 0.1923350817629855,
+  "DecisionTree": 0.24,
+  "RandomForest": 0.21433539405037424,
+  "AdaBoost": 0.4438926825878791,
+  "GradBoost": 0.19457080023781298
+ },
+ "cv_pr_auc_mean_exact": {
+  "LogReg": 0.4087032004168186,
+  "CategoricalNB": 0.3894027468068403,
+  "kNN": 0.39056986002433575,
+  "DecisionTree": 0.4108312632162214,
+  "RandomForest": 0.44173629158664857,
+  "AdaBoost": 0.4272244414888754,
+  "GradBoost": 0.44708126150645705
+ }
+}

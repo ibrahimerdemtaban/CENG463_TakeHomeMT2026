@@ -1,0 +1,9 @@
+varied,factor,w_robustness,w_interpretability,w_cost,w_complexity,winner,margin
+robustness,0.5,0.1667,0.3125,0.3125,0.2083,GradBoost,
+robustness,1.5,0.5,0.1875,0.1875,0.125,GradBoost,
+interpretability,0.5,0.3889,0.125,0.2917,0.1944,GradBoost,
+interpretability,1.5,0.2778,0.375,0.2083,0.1389,GradBoost,
+cost,0.5,0.3889,0.2917,0.125,0.1944,GradBoost,
+cost,1.5,0.2778,0.2083,0.375,0.1389,GradBoost,
+complexity,0.5,0.3667,0.275,0.275,0.0833,GradBoost,
+complexity,1.5,0.3,0.225,0.225,0.25,GradBoost,

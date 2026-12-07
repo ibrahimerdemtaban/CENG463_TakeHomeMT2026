@@ -1,0 +1,8 @@
+model,family,source,config,cv_pr_auc_mean,cv_pr_auc_sd,cv_pr_auc_min,cv_pr_auc_max,cv_roc_auc_mean,cv_roc_auc_sd,cv_macro_f1_mean,cv_macro_f1_sd,oof_threshold,oof_f1_yes,oof_pr_auc,reported_cv_pr_auc,reproduces_reported,rank_cv_pr_auc
+LogReg,linear (probabilistic),Q2,"C=0.1, class_weight=None",0.4087,0.0202,0.392,0.4359,0.7657,0.0111,0.6861,0.0128,0.2052,0.4435,0.4063,0.4087,True,5
+CategoricalNB,probabilistic (generative),Q2,"representation=categorical, n_bins=40, alpha=0.1",0.3894,0.017,0.3741,0.4084,0.7615,0.0116,0.6652,0.0097,0.2783,0.4218,0.3874,0.3894,True,7
+kNN,instance-based,Q2,"n_neighbors=51, weights=distance",0.3906,0.0146,0.3787,0.4089,0.7611,0.0075,0.6737,0.0072,0.1923,0.428,0.3894,0.3906,True,6
+DecisionTree,single tree,Q4,"criterion=entropy, max_depth=None, min_samples_leaf=50, ccp_alpha=0.0001",0.4108,0.0216,0.3919,0.4451,0.7595,0.0097,0.694,0.0124,0.24,0.4652,0.4115,0.4108,True,4
+RandomForest,ensemble (bagging),Q4,"n_estimators=500, max_depth=20, max_features=sqrt",0.4417,0.0243,0.4193,0.4752,0.7899,0.0104,0.7028,0.0089,0.2143,0.4826,0.4396,0.4417,True,2
+AdaBoost,ensemble (boosting),Q4,"base_depth=2, n_estimators=450, learning_rate=1",0.4272,0.0189,0.4106,0.4528,0.7854,0.0107,0.6981,0.0091,0.4439,0.4714,0.4224,0.4272,True,3
+GradBoost,ensemble (boosting),Q4,"max_depth=3, n_estimators=450, learning_rate=0.05",0.4471,0.0263,0.4234,0.4811,0.7949,0.0113,0.7113,0.0116,0.1946,0.4934,0.4449,0.4471,True,1

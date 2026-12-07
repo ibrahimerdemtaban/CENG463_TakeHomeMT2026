@@ -1,0 +1,7 @@
+reference,candidate,ref_pr_auc,cand_pr_auc,delta_point,ci_low,ci_high,p_delta_gt_0,ci_contains_0,decision
+GradBoost,LogReg,0.4596,0.4122,0.0474,0.0273,0.0659,1.0,False,eliminated (CI entirely > 0)
+GradBoost,CategoricalNB,0.4596,0.3802,0.0794,0.0589,0.0989,1.0,False,eliminated (CI entirely > 0)
+GradBoost,kNN,0.4596,0.3832,0.0764,0.0533,0.0978,1.0,False,eliminated (CI entirely > 0)
+GradBoost,DecisionTree,0.4596,0.3991,0.0605,0.042,0.0792,1.0,False,eliminated (CI entirely > 0)
+GradBoost,RandomForest,0.4596,0.4417,0.0179,0.0022,0.0329,0.9855,False,eliminated (CI entirely > 0)
+GradBoost,AdaBoost,0.4596,0.4349,0.0247,0.0097,0.0383,1.0,False,eliminated (CI entirely > 0)

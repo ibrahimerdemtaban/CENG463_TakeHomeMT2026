@@ -1,0 +1,16 @@
+column,type,train_has_missing,one_hot_pipelines,categorical_nb
+age,numeric,False,train median (SimpleImputer),train median -> its quantile bin
+balance,numeric,False,train median (SimpleImputer),train median -> its quantile bin
+day,numeric,False,train median (SimpleImputer),train median -> its quantile bin
+campaign,numeric,False,train median (SimpleImputer),train median -> its quantile bin
+pdays,numeric,False,PdaysSentinel: NaN != -1 -> never_contacted flag 0; then train median of contacted pdays (a masked never-contacted client looks contacted),train median of non-sentinel pdays -> its quantile bin (not the own pdays=-1 code)
+previous,numeric,False,train median (SimpleImputer),train median of previous>0 -> its quantile bin (not the own previous=0 code)
+job,categorical,True,"'missing' category (seen in train, own dummy)",'missing' code (seen in train)
+marital,categorical,False,'missing' unseen in train -> all-zero one-hot row (handle_unknown='ignore'),'missing' unseen in train -> code of the most frequent training category
+education,categorical,True,"'missing' category (seen in train, own dummy)",'missing' code (seen in train)
+default,categorical,False,'missing' unseen in train -> all-zero one-hot row (handle_unknown='ignore'),'missing' unseen in train -> code of the most frequent training category
+housing,categorical,False,'missing' unseen in train -> all-zero one-hot row (handle_unknown='ignore'),'missing' unseen in train -> code of the most frequent training category
+loan,categorical,False,'missing' unseen in train -> all-zero one-hot row (handle_unknown='ignore'),'missing' unseen in train -> code of the most frequent training category
+contact,categorical,True,"'missing' category (seen in train, own dummy)",'missing' code (seen in train)
+month,categorical,False,'missing' unseen in train -> all-zero one-hot row (handle_unknown='ignore'),'missing' unseen in train -> code of the most frequent training category
+poutcome,categorical,True,"'missing' category (seen in train, own dummy)",'missing' code (seen in train)

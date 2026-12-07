@@ -40,6 +40,8 @@ src/
   q2_bank.py              # Q2: classifiers, tuning, imbalance, error analysis (Bank Marketing)
   q3_housing.py           # Q3: regression, complexity curves, Ridge/Lasso, residuals (California Housing)
   q4_bank.py              # Q4: decision tree, random forest, AdaBoost, gradient boosting, importance (Bank Marketing)
+  q5_bank.py              # Q5 (a-d): CV comparison, robustness, paired bootstrap, selection -> results/q5_frozen.json
+  q5_test.py              # Q5 (e): the single final test evaluation of the frozen candidates (+ --reproduce)
   env_report.py           # hardware/software environment report -> results/env_<local|colab>.json
   results_manifest.py     # results manifest + local vs. Colab comparison
 colab/
@@ -51,7 +53,9 @@ results/
   figures/                # saved figures (PNG)
   env_*.json              # hardware/software environment summaries (local / colab)
   runtime_*.json          # script run times (not part of the manifest; differ across machines)
-  timing/                 # Q4 wall-clock training/inference timings (not part of the manifest)
+  timing/                 # Q4/Q5 wall-clock timings and the time-dependent Q5 selection tables (not in the manifest)
+  q5_frozen.json          # Q5 freeze file: frozen configurations, threshold/refit/selection rules (sha256-sealed)
+  q5_test_DONE.json       # written once by the official final test run
   manifest_*.json         # table/figure hashes used for cross-platform comparison
 data/raw/                 # dataset cache (git-ignored, re-downloaded automatically)
 ```
@@ -89,6 +93,8 @@ python src/q1_bank.py             # Q1  (~1 min locally)
 python src/q2_bank.py             # Q2  (~1-1.5 min locally)
 python src/q3_housing.py          # Q3  (~2-3 min locally on 12 cores; ~10-15 min on Colab's 2 cores)
 python src/q4_bank.py             # Q4  (~20-23 min locally on 12 cores; estimated 1.5-2 h on Colab's 2 cores)
+python src/q5_bank.py             # Q5 a-d + freeze -> results/q5_frozen.json (~6-7 min locally)
+python src/q5_test.py             # Q5 e: ONE official test evaluation (refuses a second run; needs the committed freeze)
 python src/results_manifest.py    # manifest of all result tables -> results/manifest_<local|colab>.json
 ```
 
@@ -102,6 +108,18 @@ inference times of (e) are written to `results/timing/` (outside the manifest).
 On Colab, a full Q1-Q5 run is estimated at about 2.5-3 hours; keep the browser tab open, because Colab
 can disconnect long sessions. The notebook runs Q4 in two cells (`--stages a,b,c`, then `--stages d,e`)
 so that an interrupted session can resume from the second cell.
+
+Q5 protocol: `q5_bank.py` freezes the configurations and the selection rule in `results/q5_frozen.json`
+(sealed with a sha256 of its whole content) before the test split is used. `q5_test.py` runs only from a git
+checkout whose freeze file and `src/` are committed and unchanged, and only once (it writes
+`results/q5_test_DONE.json`). For reproduction (e.g. on Colab), use:
+
+```
+python src/q5_bank.py --no-freeze      # recompute a-d; selection written to results/q5_colab_selection.json only
+python src/q5_test.py --dry-run        # check the freeze file and build the frozen pipelines (no data)
+python src/q5_test.py --reproduce      # recompute the frozen test evaluation into results/q5_test_repro/<utc>/
+                                       # and compare with the official q5_test_* tables (no decision is taken)
+```
 
 Tables are written to `results/tables/` and figures to `results/figures/`.
 

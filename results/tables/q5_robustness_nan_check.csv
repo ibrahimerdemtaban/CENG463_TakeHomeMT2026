@@ -1,0 +1,8 @@
+model,preprocessor,model_inputs,nan_after_preprocessing_at_severity_0.5
+LogReg,ColumnTransformer,51,0
+CategoricalNB,NBDiscretizer,15,0
+kNN,ColumnTransformer,51,0
+DecisionTree,ColumnTransformer,51,0
+RandomForest,ColumnTransformer,51,0
+AdaBoost,ColumnTransformer,51,0
+GradBoost,ColumnTransformer,51,0

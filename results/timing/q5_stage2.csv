@@ -1,0 +1,8 @@
+model,in_stage1_set,n_robustness,n_interpretability,n_cost,n_complexity,stage2_score,selected
+GradBoost,True,0.5448,0.0,0.2952,0.0,0.2554,True
+LogReg,False,0.5275,1.0,0.9325,1.0,0.8256,False
+CategoricalNB,False,1.0,0.75,0.8292,0.3333,0.7837,False
+DecisionTree,False,0.0,0.5,0.8692,0.6667,0.4534,False
+kNN,False,0.5855,0.25,0.5378,0.3333,0.4477,False
+RandomForest,False,0.7821,0.0,0.0442,0.3333,0.3273,False
+AdaBoost,False,0.7149,0.25,0.0426,0.0,0.3114,False
