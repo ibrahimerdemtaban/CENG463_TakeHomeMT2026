@@ -1,20 +1,20 @@
-# Yerel, repoya girmeyecek dosyalar
+# Local files that stay out of the repo
 CLAUDE.md
 .claude/
 assignment/
 Q*_PROGRESS.md
 
-# Python sanal ortamı ve cache
+# Python virtual environment and caches
 .venv/
 venv/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
-# Ham veri önbelleği (kod kaynaktan yeniden indirir)
+# Raw data cache (the code downloads it again from the source)
 data/raw/
 
-# Colab'dan indirilen sonuçlar (yerelle karşılaştırma için, repoya girmez)
+# Results downloaded from Colab (only for comparing with the local run)
 colab_results/
 
 # IDE / OS

@@ -9,20 +9,20 @@ results/runtime_q3.json (kept out of results/tables).
 
 Protocol
 - Split: data.split_housing = 70/15/15, stratified on 5 target-quantile bins, SEED=42.
-  The TEST split is never inspected beyond its size (no statistic, no fit, no predict). Descriptive
+  The test split is never inspected beyond its size (no statistic, no fit, no predict). Descriptive
   audit tables use the scopes train / validation / train+val; there is no full-data scope.
 - Every model is a Pipeline (ColumnTransformer + regressor): median imputation, StandardScaler
   (linear models only) and one-hot encoding of ocean_proximity are fitted on the training part of
   each CV fold / on the training split only.
-- Tuning and all curves: KFold(5, shuffle=True, random_state=42) on the TRAINING split; selection
+- Tuning and all curves: KFold(5, shuffle=True, random_state=42) on the training split; selection
   criterion = mean CV RMSE (dollars). Reported fold sd uses ddof=0; the 1-SE rule uses the standard
   error sd(ddof=1)/sqrt(5) of the best configuration.
 - Selected configurations are refitted on the full training split and evaluated once on the
-  VALIDATION split. The finalized candidate is chosen by CV RMSE, not by validation metrics.
+  validation split. The finalized candidate is chosen by CV RMSE, not by validation metrics.
 - Target in raw dollars everywhere (MAE/RMSE in $, coefficients in $ per 1 training-sd of the
   feature). median_house_value is right-censored at 500,001 (values above were capped).
 - Error-analysis cut points (ratio percentiles, income p90, households p5) are computed on the
-  TRAINING split only. The small_block category was added after the validation residuals had been
+  training split only. The small_block category was added after the validation residuals had been
   inspected (flagged in q3_val_residual_categories).
 - LaTeX tables print dollar columns as integers; the CSV files keep 1 decimal. Values >= 1e6
   (degree 3-4 polynomial errors) are rounded to 4 significant digits (platform float noise).

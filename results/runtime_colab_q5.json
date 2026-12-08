@@ -1,0 +1,45 @@
+{
+ "script": "src/q5_bank.py",
+ "run_id": "7fa03a7f32d740c0b663d348751a68c3",
+ "utc": "2026-12-07T18:29:26+00:00",
+ "git_head": "12b7b24f68fcb50ecc8eb8f432243e89ef200dc1",
+ "stages_run_last": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "models": [
+  "LogReg",
+  "CategoricalNB",
+  "kNN",
+  "DecisionTree",
+  "RandomForest",
+  "AdaBoost",
+  "GradBoost"
+ ],
+ "total_last_run": 1098.85,
+ "cpu_count": 2,
+ "timings": [
+  {
+   "section": "Q5a CV comparison",
+   "seconds": 252.06
+  },
+  {
+   "section": "Q5b robustness (missing inputs)",
+   "seconds": 119.12
+  },
+  {
+   "section": "Q5c paired bootstrap",
+   "seconds": 62.12
+  },
+  {
+   "section": "Q5d multi-criteria selection + freeze",
+   "seconds": 665.36
+  },
+  {
+   "section": "total",
+   "seconds": 1098.85
+  }
+ ]
+}

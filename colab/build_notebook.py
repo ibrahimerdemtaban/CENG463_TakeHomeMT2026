@@ -1,10 +1,10 @@
-"""colab/CENG463_colab.ipynb dosyasını üretir ve doğrular.
+"""Generates and checks colab/CENG463_colab.ipynb.
 
-Çalıştırma (proje kökünden):  python colab/build_notebook.py
+Usage (from the project root):  python colab/build_notebook.py
 
-Notebook elle değil bu script'le düzenlenir; değişiklikten sonra script'i tekrar
-çalıştırın. Çıktı nbformat 4.5 JSON'udur; script sonunda `json.load` ile okunup
-yapısı kontrol edilir (nbformat paketi kuruluysa ayrıca şema doğrulaması yapılır).
+The notebook is edited through this script, not by hand; rerun the script after any
+change. The output is nbformat 4.5 JSON. At the end it is read back with `json.load`
+and its structure is checked (plus a schema check if the nbformat package is installed).
 """
 from __future__ import annotations
 
@@ -16,13 +16,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "CENG463_colab.ipynb"
 
-# Public GitHub reposu. Boş bırakılırsa notebook zip yükleme yoluna düşer.
+# Public GitHub repo. If left empty, the notebook falls back to uploading a zip.
 GITHUB_USER = "ibrahimerdemtaban"
 REPO_NAME = "CENG463_TakeHomeMT2026"
 REPO_BRANCH = "main"
 
-# Her soru için çalıştırılacak script'ler (sırayla). Boş liste: src/qN_*.py dosyaları
-# alfabetik sırayla çalışır (_common / _utils ile biten yardımcılar hariç).
+# Scripts to run for each question, in order. With an empty list, src/qN_*.py files
+# run in alphabetical order (helpers ending in _common / _utils are skipped).
 QN_SCRIPTS = {
     "q1": ["src/q1_bank.py"],
     "q2": ["src/q2_bank.py"],
@@ -30,19 +30,20 @@ QN_SCRIPTS = {
     "q4": ["src/q4_bank.py"],
     "q5": ["src/q5_bank.py"],
 }
-ENABLED = {"q1", "q2", "q3", "q4", "q5"}  # notebook'ta yorum satırı OLMADAN çalışacak sorular
-QN_NOTES = {  # soru hücresinin markdown'ına eklenen kısa not
-    "q3": " Not: Q3 Colab'da ~10–15 dk sürebilir (random forest tuning + learning curve; yerelde ~2–3 dk).",
-    "q4": (" Not: Q4 Colab'da uzun sürer, tahminen ~1.5–2 saat (DT ızgarası 288×5 fit, 64 random forest fit'i × 500 "
-           "ağaç, 75 boosting fit'i × 500 estimator, permutation importance; yerelde 12 çekirdekte ~20–23 dk). "
-           "İki hücreye bölündü: önce `--stages a,b,c`, sonra `--stages d,e` (d,e önceki aşamaların tablolarını okur; "
-           "oturum koparsa yalnız kalan hücreyi yeniden çalıştırın). Süre ölçümleri `results/timing/` altına "
-           "yazılır (manifest dışı)."),
-    "q5": (" Not: Colab'da `--no-freeze` ile çalışır: (a)–(d) yeniden hesaplanır, ama seçim yalnız karşılaştırma için "
-           "`results/q5_colab_selection.json`'a yazılır; bağlayıcı dondurma dosyası repodaki `results/q5_frozen.json`'dır "
-           "(üzerine yazılmaz). Süreye bağlı seçim tabloları `results/timing/` altına yazılır (manifest dışı)."),
+ENABLED = {"q1", "q2", "q3", "q4", "q5"}  # questions whose cells run as-is (not commented out)
+QN_NOTES = {  # short note appended to the question's markdown cell
+    "q3": " Note: Q3 can take ~10–15 min on Colab (random forest tuning + learning curve; ~2–3 min locally).",
+    "q4": (" Note: Q4 is slow on Colab, about 70 min in the last full run (DT grid 288×5 fits, 64 random forest fits × 500 "
+           "trees, 75 boosting fits × 500 estimators, permutation importance; ~20–23 min locally on 12 cores). "
+           "It is split into two cells: first `--stages a,b,c`, then `--stages d,e` (d,e read the tables of the "
+           "earlier stages, so if the session drops only the remaining cell has to be rerun). Timings are written "
+           "to `results/timing/` (not part of the manifest)."),
+    "q5": (" Note: on Colab this runs with `--no-freeze`: (a)–(d) are recomputed, but the selection is only written to "
+           "`results/q5_colab_selection.json` for comparison; the binding freeze file is `results/q5_frozen.json` from "
+           "the repo (never overwritten). Timing-dependent selection tables go to `results/timing/` (not part of the "
+           "manifest)."),
 }
-# Bir sorunun script'ini birden fazla hücrede, aşama aşama çalıştırmak için argüman listeleri
+# Argument lists for running one question's script stage by stage over several cells
 QN_STAGE_SPLITS = {
     "q4": [["--stages", "a,b,c"], ["--stages", "d,e"]],
     "q5": [["--no-freeze"]],
@@ -79,48 +80,48 @@ def code(text: str) -> None:
     })
 
 
-# --------------------------------------------------------------------- hücreler
+# --------------------------------------------------------------------- cells
 md("""
     # CENG463 Take-Home Midterm — Colab runner
 
-    Bu notebook projedeki script'leri Google Colab'da çalıştırır ve sonuçları yerel
-    (local) çalıştırmayla karşılaştırmak üzere indirir.
+    This notebook runs the project scripts on Google Colab and downloads the results so they
+    can be compared with a local run.
 
-    **Sıra:** 1 → 2 → 3 → 4 → 5 → (Q1–Q5) → 6. Hücreleri yukarıdan aşağı çalıştırın.
+    **Order:** 1 → 2 → 3 → 4 → 5 → (Q1–Q5) → 6. Run the cells from top to bottom.
 
-    **Süre:** Q1–Q5 tam koşusu Colab'ın 2 çekirdeğinde tahminen **~2.5–3 saat** sürer (en uzunu Q4, ~1.5–2 saat).
-    Tarayıcı sekmesini açık tutun; Colab boşta kalan ya da uzun süren oturumları koparabilir. Oturum koparsa
-    1. hücreyi tekrar çalıştırıp kalan soru hücrelerinden devam edin (3. temizlik hücresini atlayın).
+    **Time:** a full Q1–Q5 run takes **about 2 hours** on Colab's 2 cores (the last full run: ~110 min of script time, Q4 alone ~70 min).
+    Keep the browser tab open; Colab may drop idle or long sessions. If the session drops, rerun
+    cell 1 and continue with the remaining question cells (skip the clean-up cell 3).
 
-    - Tüm script'ler `run_py("src/...py")` ile ayrı süreçte (`python`) çalışır; çıktı hücrede görünür,
-      script hata verirse (exit code != 0) hücre de hata ile durur. Tablolar `results/tables/`,
-      figürler `results/figures/` altına yazılır.
-    - Runtime yeniden başlatılırsa (restart) **önce 1. hücreyi tekrar çalıştırın**: proje
-      diskte durduğu için zip tekrar istenmez, sadece proje klasörüne geri geçilir.
+    - Every script runs in its own process (`python`) through `run_py("src/...py")`; the output shows up in
+      the cell, and if the script fails (exit code != 0) the cell fails too. Tables go to `results/tables/`,
+      figures to `results/figures/`.
+    - After a runtime restart, **rerun cell 1 first**: the project is still on disk, so no zip is
+      asked for again; the cell just changes back into the project folder.
 """)
 
 md("""
-    ## 1. Kurulum: projeyi getir (git clone ya da zip yükleme)
+    ## 1. Setup: get the project (git clone or zip upload)
 
-    - `GITHUB_USER` doluysa public repo `git clone` ile alınır. Klon zaten varsa
-      `git fetch --depth 1 origin <branch>` + `git reset --hard FETCH_HEAD` + `git clean -fd results/`
-      ile repodaki son hale getirilir (Colab kopyasındaki değişiklikler atılır; hücre tekrar
-      çalıştırılabilir).
-    - `GITHUB_USER` boşsa (yedek yol) proje zip'ini yüklemeniz istenir (`files.upload`). Zip'te
-      `.venv/` olmamalı (olsa da açılırken atlanır). Proje kökü (`requirements.txt` + `src/data.py`)
-      zip içinde herhangi bir derinlikte olabilir. Daha önce yüklenmiş zip tekrar sorulmaz;
-      yeniden yüklemek için `FORCE_REUPLOAD = True`.
+    - If `GITHUB_USER` is set, the public repo is fetched with `git clone`. If the clone already exists,
+      it is brought to the latest repo state with `git fetch --depth 1 origin <branch>` +
+      `git reset --hard FETCH_HEAD` + `git clean -fd results/` (local changes in the Colab copy are
+      discarded, so the cell can be rerun safely).
+    - If `GITHUB_USER` is empty (fallback), you are asked to upload the project zip (`files.upload`).
+      The zip should not contain `.venv/` (it is skipped anyway). The project root (`requirements.txt` +
+      `src/data.py`) can sit at any depth inside the zip. A zip that was already uploaded is not asked
+      for again; set `FORCE_REUPLOAD = True` to upload a new one.
 """)
 
 code(r'''
     import io, os, sys, shutil, subprocess, zipfile
     from pathlib import Path
 
-    GITHUB_USER = "__GITHUB_USER__"   # boş "" ise zip yükleme yoluna düşülür
+    GITHUB_USER = "__GITHUB_USER__"   # empty "" -> fall back to zip upload
     REPO_NAME = "__REPO_NAME__"
     REPO_BRANCH = "__REPO_BRANCH__"
     REPO_URL = f"https://github.com/{GITHUB_USER}/{REPO_NAME}.git" if GITHUB_USER else ""
-    FORCE_REUPLOAD = False  # True: önceki zip içeriğini silip yeniden yükle
+    FORCE_REUPLOAD = False  # True: delete the previous zip contents and upload again
 
     IN_COLAB = "google.colab" in sys.modules
     BASE = Path("/content") if IN_COLAB else Path.cwd()
@@ -142,7 +143,7 @@ code(r'''
 
 
     def extract_zip(data, dest):
-        """Zip'i açar; .venv vb. atlanır, Windows'un `\\` ayırıcıları düzeltilir."""
+        """Extract the zip, skipping .venv and similar folders and fixing Windows `\\` separators."""
         n = 0
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
             for info in zf.infolist():
@@ -157,7 +158,7 @@ code(r'''
 
 
     PROJECT_ROOT = None
-    if not IN_COLAB:  # yerel Jupyter'da açıldıysa (notebook colab/ altında): yerel projeyi kullan
+    if not IN_COLAB:  # opened in a local Jupyter (notebook lives in colab/): use the local project
         PROJECT_ROOT = next((p for p in (Path.cwd(), Path.cwd().parent) if is_project_root(p)), None)
 
     if PROJECT_ROOT is None and REPO_URL:
@@ -166,51 +167,51 @@ code(r'''
         def git(*args):
             r = subprocess.run(["git", "-C", str(target), *args], capture_output=True, text=True)
             if r.returncode:
-                raise RuntimeError(f"git {' '.join(args)} başarısız:\n{r.stderr}")
+                raise RuntimeError(f"git {' '.join(args)} failed:\n{r.stderr}")
             return r.stdout.strip()
 
         if (target / ".git").exists():
-            # Colab kopyası atılabilir: her çalıştırmada repodaki son hale getir.
+            # The Colab copy is disposable: reset it to the latest repo state on every run.
             git("fetch", "--depth", "1", "origin", REPO_BRANCH)
             git("reset", "--hard", "FETCH_HEAD")
             git("clean", "-fd", "results/")
         else:
-            shutil.rmtree(target, ignore_errors=True)  # yarım kalmış klon
+            shutil.rmtree(target, ignore_errors=True)  # leftover from an interrupted clone
             PROJECT_PARENT.mkdir(parents=True, exist_ok=True)
             r = subprocess.run(["git", "clone", "--depth", "1", "--branch", REPO_BRANCH,
                                 REPO_URL, str(target)], capture_output=True, text=True)
             if r.returncode:
-                raise RuntimeError(f"git clone başarısız (repo public mi, branch doğru mu?):\n{r.stderr}")
+                raise RuntimeError(f"git clone failed (is the repo public, is the branch right?):\n{r.stderr}")
         print("Repo:", REPO_URL, "|", git("log", "-1", "--format=commit %h  %cd  %s"))
         PROJECT_ROOT = target
 
-    if PROJECT_ROOT is None:  # yedek yol: zip yükleme
+    if PROJECT_ROOT is None:  # fallback: zip upload
         if FORCE_REUPLOAD and PROJECT_PARENT.exists():
             shutil.rmtree(PROJECT_PARENT)
         PROJECT_ROOT = find_project_root(PROJECT_PARENT)
         if PROJECT_ROOT is None:
             if not IN_COLAB:
-                raise RuntimeError("Proje kökü bulunamadı; notebook'u proje içinden açın.")
+                raise RuntimeError("Project root not found; open the notebook from inside the project.")
             from google.colab import files
-            print("Proje zip'ini seçin (ör. CENG463_project.zip) ...")
+            print("Choose the project zip (e.g. CENG463_project.zip) ...")
             uploaded = files.upload()
             PROJECT_PARENT.mkdir(parents=True, exist_ok=True)
             for name, data in uploaded.items():
                 if name.lower().endswith(".zip"):
-                    print(f"{name}: {extract_zip(data, PROJECT_PARENT)} dosya açıldı")
-                Path(name).unlink(missing_ok=True)  # upload'un cwd'ye yazdığı kopya
+                    print(f"{name}: {extract_zip(data, PROJECT_PARENT)} files extracted")
+                Path(name).unlink(missing_ok=True)  # the copy that files.upload leaves in the cwd
             PROJECT_ROOT = find_project_root(PROJECT_PARENT)
         if PROJECT_ROOT is None:
-            raise RuntimeError("Zip içinde requirements.txt + src/data.py bulunamadı.")
+            raise RuntimeError("No requirements.txt + src/data.py found inside the zip.")
 
     os.chdir(PROJECT_ROOT)
 
 
     def run_py(path, *args):
-        """`python <path>` çalıştırır, çıktıyı hücrede gösterir; exit code != 0 ise hata verir."""
+        """Run `python <path>` with the output shown in the cell; raise if the exit code is non-zero."""
         path = Path(path)
         if not path.exists():
-            raise FileNotFoundError(f"script bulunamadı: {path.as_posix()}")
+            raise FileNotFoundError(f"script not found: {path.as_posix()}")
         cmd = " ".join([f'python "{path.as_posix()}"', *(f'"{a}"' for a in args)])
         print(f">>> {cmd}")
         ip = get_ipython()
@@ -218,20 +219,19 @@ code(r'''
         ip.system(cmd)
         rc = ip.user_ns.get("_exit_code", 0)
         if rc:
-            raise RuntimeError(f"{path.as_posix()} hata ile bitti (exit code {rc}).")
+            raise RuntimeError(f"{path.as_posix()} failed (exit code {rc}).")
 
 
-    print("Proje kökü:", Path.cwd())
+    print("Project root:", Path.cwd())
     print("src/:", sorted(p.name for p in Path("src").glob("*.py")))
 ''')
 
 md("""
-    ## 2. Python sürümü ve paketler
+    ## 2. Python version and packages
 
-    `requirements.txt` kurulur. Kurulum Colab'ın hazır numpy/pandas/scipy/scikit-learn
-    sürümlerini değiştirirse aşağıda **uyarı** çıkar: bu durumda *Runtime → Restart session*
-    yapın, sonra **1. hücreyi** tekrar çalıştırın (bu hücreyi tekrar çalıştırmak zararsızdır;
-    sürümler zaten uyuyorsa uyarı çıkmaz).
+    Installs `requirements.txt`. If this changes Colab's preinstalled numpy/pandas/scipy/scikit-learn
+    versions, a **warning** is printed below: then do *Runtime → Restart session* and rerun
+    **cell 1** (rerunning this cell is harmless; if the versions already match, no warning appears).
 """)
 
 code("""
@@ -247,14 +247,14 @@ code(r'''
 
 
     def installed_versions():
-        """`python` komutunun (script'leri çalıştıran yorumlayıcı) gördüğü sürümler."""
+        """Package versions seen by the `python` command (the interpreter that runs the scripts)."""
         code = ("import json, importlib.metadata as m\n"
                 "out = {}\n"
                 f"for p in {CHECK!r}:\n"
                 "    try: out[p] = m.version(p)\n"
                 "    except m.PackageNotFoundError: out[p] = None\n"
                 "print(json.dumps(out))")
-        python = shutil.which("python") or sys.executable  # `!python` ile aynı PATH çözümlemesi
+        python = shutil.which("python") or sys.executable  # same PATH lookup as `!python`
         r = subprocess.run([python, "-c", code], capture_output=True, text=True, check=True)
         return json.loads(r.stdout)
 
@@ -262,51 +262,52 @@ code(r'''
     before = installed_versions()
     !python -m pip install -q -r requirements.txt
     if get_ipython().user_ns.get("_exit_code"):
-        raise RuntimeError("pip install başarısız; yukarıdaki çıktıya bakın.")
+        raise RuntimeError("pip install failed; see the output above.")
     after = installed_versions()
 
-    print(f"{'paket':<14} {'önce':<12} {'sonra':<12}")
+    print(f"{'package':<14} {'before':<12} {'after':<12}")
     for p in CHECK:
-        flag = "  <-- değişti" if before[p] != after[p] else ""
+        flag = "  <-- changed" if before[p] != after[p] else ""
         print(f"{p:<14} {str(before[p]):<12} {str(after[p]):<12}{flag}")
 
     changed = [p for p in CHECK if before[p] != after[p] and before[p] is not None]
-    # Kernel'de zaten import edilmiş (bellekteki) eski sürümler
+    # old versions already imported into the running kernel
     stale = [pkg for mod, pkg in KERNEL_MODULES.items()
              if mod in sys.modules and getattr(sys.modules[mod], "__version__", None) != after[pkg]]
 
     if changed or stale:
         print("\n" + "!" * 72)
-        print("UYARI: Colab'ın hazır paket sürümleri değişti:", ", ".join(sorted(set(changed + stale))))
-        print("Runtime -> Restart session yapın, sonra 1. hücreyi tekrar çalıştırın.")
-        print("(!python ile çalışan script'ler yeni sürümleri zaten kullanır; restart, kernel'de")
-        print(" bellekte kalan eski sürümlerle karışıklığı önlemek içindir.)")
+        print("WARNING: Colab's preinstalled package versions changed:", ", ".join(sorted(set(changed + stale))))
+        print("Do Runtime -> Restart session, then rerun cell 1.")
+        print("(Scripts started with !python already use the new versions; the restart only avoids")
+        print(" mixing them up with old versions still loaded in the kernel.)")
         print("!" * 72)
     else:
-        print("\nPaket sürümleri requirements.txt ile uyumlu; restart gerekmiyor.")
+        print("\nPackage versions match requirements.txt; no restart needed.")
 
     import platform
     if not platform.python_version().startswith("3.13"):
-        print(f"NOT: Colab Python {platform.python_version()}; yerel ortam 3.13.6.")
+        print(f"Note: Colab has Python {platform.python_version()}; the local environment uses 3.13.6.")
 ''')
 
 md("""
-    ## 3. Eski sonuçları temizle (önerilir)
+    ## 3. Clear old results (recommended)
 
-    Repo ya da zip içinden gelen `results/` klasörü **yerelde** üretilmiş tablolar içerebilir.
-    Karşılaştırmanın anlamlı olması için Colab'da her şeyin baştan üretilmesi gerekir; bu hücre
-    `results/tables`, `results/figures`, `results/timing` ve `results/*.json` dosyalarını siler (yalnızca Colab kopyasında;
-    repo akışında 1. hücre her çalıştırmada repodaki hali geri getirir). **Korunanlar** (Q5 dondurma ve tek final test
-    kaydı; silinirse `q5_test.py --reproduce` çalışamaz): `results/q5_frozen.json`, `results/q5_thresholds_exact.json`,
-    `results/q5_test_DONE.json`, `results/runtime_q5_test.json`, `results/tables/q5_test_*`, `results/figures/q5_test_*`.
+    The `results/` folder that comes with the repo or zip may contain tables produced **locally**.
+    For the comparison to mean anything, everything has to be regenerated on Colab, so this cell deletes
+    `results/tables`, `results/figures`, `results/timing` and `results/*.json` (only in the Colab copy; in the
+    repo flow, cell 1 restores the repo state on every run). **Kept** (the Q5 freeze and the record of the
+    single final test; without them `q5_test.py --reproduce` cannot run): `results/q5_frozen.json`,
+    `results/q5_thresholds_exact.json`, `results/q5_test_DONE.json`, `results/runtime_q5_test.json`,
+    `results/tables/q5_test_*`, `results/figures/q5_test_*`.
 
-    Ham veri (`data/raw/`):
-    - **Repo (clone) akışı:** `data/raw/` `.gitignore`'da olduğu için klonda yoktur; script'ler datasetleri
-      kaynaktan (UCI `ucimlrepo`, Géron CSV) yeniden indirir.
-    - **Zip akışı:** zip'e `data/raw/` konduysa o önbellek kullanılır (yerelle birebir aynı veri).
-    - `REFRESH_DATA = True` önbelleği her iki akışta da siler ve yeniden indirmeyi zorlar.
+    Raw data (`data/raw/`):
+    - **Repo (clone) flow:** `data/raw/` is in `.gitignore`, so the clone does not have it; the scripts download
+      the datasets again from the source (UCI `ucimlrepo`, Géron CSV).
+    - **Zip flow:** if the zip contains `data/raw/`, that cache is used (exactly the same data as locally).
+    - `REFRESH_DATA = True` deletes the cache in both flows and forces a fresh download.
 
-    Her iki durumda da ham verinin yerelle aynı olup olmadığı manifest'te (hash) ayrıca kontrol edilir.
+    Either way, the manifest also checks (by hash) whether the raw data matches the local copy.
 """)
 
 code(r'''
@@ -314,7 +315,7 @@ code(r'''
     REFRESH_DATA = False
 
     if not IN_COLAB:
-        print("Colab dışında çalışıyor: yerel results/ ve data/raw korunuyor, temizlik atlandı.")
+        print("Not running on Colab: keeping the local results/ and data/raw, clean-up skipped.")
     else:
         if CLEAN_RESULTS:
             KEEP = ([Path("results") / n for n in ("q5_frozen.json", "q5_thresholds_exact.json",
@@ -326,20 +327,20 @@ code(r'''
                 shutil.rmtree(Path("results") / sub, ignore_errors=True)
             for p in Path("results").glob("*.json"):
                 p.unlink()
-            for p, data in kept.items():  # Q5 dondurma + final test kaydı geri yazılır
+            for p, data in kept.items():  # put the Q5 freeze and final test record back
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_bytes(data)
-            print(f"results/ temizlendi; korunan Q5 dosyaları: {len(kept)}")
+            print(f"results/ cleared; Q5 files kept: {len(kept)}")
         if REFRESH_DATA:
             shutil.rmtree(Path("data") / "raw", ignore_errors=True)
-            print("data/raw silindi; datasetler yeniden indirilecek.")
+            print("data/raw deleted; the datasets will be downloaded again.")
 ''')
 
 md("""
-    ## 4. Ortam raporu (hardware/software environment)
+    ## 4. Environment report (hardware/software)
 
-    Python, OS, CPU, RAM, GPU, paket sürümleri ve BLAS bilgisi `results/env_colab.json` dosyasına yazılır.
-    Bu dosya çalışmanın donanım ve yazılım bilgisini kaydeder.
+    Python, OS, CPU, RAM, GPU, package versions and BLAS details are written to `results/env_colab.json`.
+    It records the hardware and software of this run.
 """)
 
 code("""
@@ -347,10 +348,10 @@ code("""
 """)
 
 md("""
-    ## 5. Faz 1 — Veri hazırlığı ve EDA
+    ## 5. Phase 1 — Data preparation and EDA
 
-    İki dataset (Bank Marketing, California Housing) yüklenir, SEED=42 ile 70/15/15 split yapılır,
-    audit tabloları ve figürler üretilir.
+    Loads both datasets (Bank Marketing, California Housing), makes the 70/15/15 split with SEED=42
+    and produces the audit tables and figures.
 """)
 
 code("""
@@ -358,11 +359,11 @@ code("""
 """)
 
 md("""
-    ## Yardımcı: soru script'lerini çalıştırma
+    ## Helper: running the question scripts
 
-    `run_scripts("q1")` → `QN_SCRIPTS["q1"]` listesindeki script'leri sırayla çalıştırır. Liste boşsa
-    `src/q1_*.py` dosyaları alfabetik sırayla çalışır (`_common` / `_utils` ile biten yardımcı modüller
-    hariç). Çıktı hücrede görünür; script bulunamazsa ya da hata verirse durur.
+    `run_scripts("q1")` runs the scripts listed in `QN_SCRIPTS["q1"]` in order. If the list is empty,
+    the `src/q1_*.py` files run in alphabetical order (helper modules ending in `_common` / `_utils` are
+    skipped). The output shows up in the cell; it stops if a script is missing or fails.
 """)
 
 code(r'''
@@ -371,21 +372,21 @@ code(r'''
 
 
     def run_scripts(prefix, *args):
-        """args (ör. "--stages", "a,b,c") her script'e aynen geçirilir."""
+        """args (e.g. "--stages", "a,b,c") are passed unchanged to every script."""
         listed = QN_SCRIPTS.get(prefix, [])
         if listed:
             scripts = [Path(s) for s in listed]
             missing = [s.as_posix() for s in scripts if not s.exists()]
             if missing:
-                raise FileNotFoundError(f"{prefix}: script bulunamadı: {missing}")
+                raise FileNotFoundError(f"{prefix}: script not found: {missing}")
         else:
             scripts = sorted(s for s in Path("src").glob(f"{prefix}_*.py")
                              if not s.stem.endswith(HELPER_SUFFIXES))
         if not scripts:
-            print(f"{prefix}: çalıştırılacak script yok (src/{prefix}_*.py henüz eklenmemiş).")
+            print(f"{prefix}: nothing to run (no src/{prefix}_*.py yet).")
             return
         for s in scripts:
-            run_py(s, *args)  # 1. hücrede tanımlı; script hata verirse durur
+            run_py(s, *args)  # defined in cell 1; stops if the script fails
 ''')
 
 for prefix, title in QUESTIONS:
@@ -394,14 +395,14 @@ for prefix, title in QUESTIONS:
         md(f"""
             ## {title}
 
-            Çalışan script(ler): {listed}.{QN_NOTES.get(prefix, "")}
+            Script(s): {listed}.{QN_NOTES.get(prefix, "")}
         """)
         splits = QN_STAGE_SPLITS.get(prefix)
         if splits:
             for k, args in enumerate(splits, start=1):
                 arg_str = ", ".join(f'"{a}"' for a in args)
                 code(f"""
-                    # {title}: bölüm {k}/{len(splits)}
+                    # {title}: part {k}/{len(splits)}
                     run_scripts("{prefix}", {arg_str})
                 """)
         else:
@@ -412,23 +413,23 @@ for prefix, title in QUESTIONS:
         md(f"""
             ## {title}
 
-            Script'ler (`src/{prefix}_*.py`) eklendiğinde `QN_SCRIPTS["{prefix}"]` listesini doldurup
-            (ya da boş bırakıp) aşağıdaki satırın yorumunu kaldırın.
+            Once the scripts (`src/{prefix}_*.py`) exist, fill in `QN_SCRIPTS["{prefix}"]` (or leave it
+            empty) and uncomment the line below.
         """)
         code(f"""
-            # run_scripts("{prefix}")            # QN_SCRIPTS["{prefix}"] ya da src/{prefix}_*.py
-            # run_py("src/{prefix}_<script>.py")  # ya da tek bir script
+            # run_scripts("{prefix}")            # QN_SCRIPTS["{prefix}"] or src/{prefix}_*.py
+            # run_py("src/{prefix}_<script>.py")  # or a single script
         """)
 
 md("""
-    ## Q5(e) — dondurulmuş final test değerlendirmesinin yeniden üretimi (en son)
+    ## Q5(e) — reproducing the frozen final test evaluation (run last)
 
-    `src/q5_test.py --reproduce`: aynı dondurulmuş değerlendirmenin hesaplama düzeyinde yeniden üretimi; hiçbir
-    karar alınmaz. Yalnızca resmi test koşusu yerelde yapılıp commit'lendikten sonra çalışır
-    (`results/q5_test_DONE.json` ve `results/runtime_q5_test.json`'daki dondurma sha256'sı repodaki
-    `results/q5_frozen.json` ile aynı olmalı); aksi halde reddeder (test Colab'da ilk kez değerlendirilemez).
-    Çıktılar `results/q5_test_repro/<utc>/` altına yazılır (resmi dosyaların üzerine yazmaz) ve sonunda resmi
-    `q5_test_*` tablolarıyla karşılaştırma özeti basılır.
+    `src/q5_test.py --reproduce` recomputes the same frozen evaluation; no decision is taken here. It only runs
+    after the official test run has been done locally and committed (the freeze sha256 in
+    `results/q5_test_DONE.json` and `results/runtime_q5_test.json` must match `results/q5_frozen.json` in the
+    repo); otherwise it refuses, so the test set can never be evaluated for the first time on Colab.
+    Outputs go to `results/q5_test_repro/<utc>/` (the official files are not overwritten), and at the end a
+    short comparison with the official `q5_test_*` tables is printed.
 """)
 
 code(r'''
@@ -436,13 +437,13 @@ code(r'''
 ''')
 
 md("""
-    ## 6. Manifest üret ve sonuçları indir
+    ## 6. Build the manifest and download the results
 
-    `results/manifest_colab.json`: her tablo için satır/sütun sayısı ve içerik hash'i (sayılar 10 anlamlı
-    basamakla), figürlerin piksel boyutları ve ham verinin hash'i. Ardından `results/` klasörü zip'lenip
-    indirilir. Bu zip'i yerelde proje kökünde `colab_results/` klasörüne açıp karşılaştırma komutunu
-    çalıştırın (bkz. `colab/README.md`). Yerel Jupyter'da çalışırsa zip `colab_results/` altına yazılır
-    ve indirme adımı atlanır.
+    `results/manifest_colab.json` holds, for every table, the row/column counts and a content hash (numbers at
+    10 significant digits), plus the pixel sizes of the figures and the hash of the raw data. The `results/`
+    folder is then zipped and downloaded. Unpack that zip into `colab_results/` in the local project root and
+    run the comparison command (see `colab/README.md`). When run in a local Jupyter, the zip is written to
+    `colab_results/` and the download step is skipped.
 """)
 
 code("""
@@ -454,7 +455,7 @@ code(r'''
 
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M")
     label = "colab" if IN_COLAB else "local"
-    # Colab: /content altına (proje dışı). Yerel: git'e girmeyen colab_results/ altına.
+    # Colab: under /content (outside the project). Locally: under colab_results/, which git ignores.
     zip_dir = BASE if IN_COLAB else Path("colab_results")
     zip_dir.mkdir(parents=True, exist_ok=True)
     zip_path = zip_dir / f"CENG463_results_{label}_{stamp}.zip"
@@ -462,9 +463,9 @@ code(r'''
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for p in sorted(Path("results").rglob("*")):
             if p.is_file():
-                zf.write(p, p.as_posix())  # zip içinde: results/...
+                zf.write(p, p.as_posix())  # stored as results/... inside the zip
                 n += 1
-    print(f"{zip_path} ({n} dosya, {zip_path.stat().st_size / 1024:.1f} KB)")
+    print(f"{zip_path} ({n} files, {zip_path.stat().st_size / 1024:.1f} KB)")
 
     if IN_COLAB:
         from google.colab import files
@@ -472,10 +473,10 @@ code(r'''
 ''')
 
 md("""
-    ## 7. Yerelde karşılaştırma
+    ## 7. Comparing locally
 
-    İndirilen zip'i yerelde proje köküne `colab_results/` klasörü olarak açın
-    (içinde `colab_results/results/...` olacak şekilde), sonra proje kökünden:
+    Unpack the downloaded zip into a `colab_results/` folder in the local project root
+    (so that you get `colab_results/results/...`), then run from the project root:
 
     ```
     python src/env_report.py
@@ -483,13 +484,13 @@ md("""
     python src/results_manifest.py --compare results/manifest_local.json colab_results/results/manifest_colab.json
     ```
 
-    Çıktı: aynı hash'li tablolar, tolerans içinde (`math.isclose`, rel/abs 1e-9) kalanlar, yalnız satır sırası
-    farklı olanlar, gerçekten farklı olanlar (ilk farklı hücrelerle), eksik tablo/figür/ham veri.
-    Çıkış kodu 0 = aynı ya da tolerans içinde, 1 = fark var.
+    Output: tables with the same hash, tables within tolerance (`math.isclose`, rel/abs 1e-9), tables that differ
+    only in row order, tables that really differ (with the first differing cells), and missing tables/figures/raw data.
+    Exit code 0 = identical or within tolerance, 1 = differences found.
 """)
 
 
-# --------------------------------------------------------------------- yaz + doğrula
+# --------------------------------------------------------------------- write + check
 def _fill_placeholders() -> None:
     values = {
         "__GITHUB_USER__": GITHUB_USER,
@@ -538,12 +539,12 @@ def validate(path: Path) -> None:
     try:
         import nbformat
     except ImportError:
-        print("nbformat paketi yok; yapısal kontrol geçti (şema doğrulaması atlandı).")
+        print("nbformat not installed; structural check passed (schema check skipped).")
     else:
         nbformat.validate(nbformat.read(str(path), as_version=4))
-        print("nbformat şema doğrulaması geçti.")
+        print("nbformat schema check passed.")
     n_code = sum(c["cell_type"] == "code" for c in nb["cells"])
-    print(f"OK: {path.name} — {len(nb['cells'])} hücre ({n_code} code)")
+    print(f"OK: {path.name} — {len(nb['cells'])} cells ({n_code} code)")
 
 
 def main() -> int:

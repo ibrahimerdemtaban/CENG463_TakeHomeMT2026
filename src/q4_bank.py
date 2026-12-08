@@ -13,7 +13,7 @@ Protocol (same as Q1/Q2): stratified 70/15/15 split (SEED=42), `duration` droppe
 Every candidate is a Pipeline (preprocessing + classifier); tree models use
 build_bank_preprocessor(scale=False) (pdays sentinel flag + median impute, one-hot categoricals),
 the logistic-regression reference uses the scaled preprocessor of Q2.
-- Tuning: StratifiedKFold(5, shuffle=True, random_state=42) on the TRAINING split; selection by the
+- Tuning: StratifiedKFold(5, shuffle=True, random_state=42) on the training split; selection by the
   mean CV PR-AUC (average precision). Training-fold scores are reported as well (overfitting).
   Fold sd uses ddof=0.
 - n_estimators curves without refitting: a random forest with n trees is the first n trees of the
@@ -21,7 +21,7 @@ the logistic-regression reference uses the scaled preprocessor of Q2.
   staged_predict_proba (stage n = model with n estimators).
 - Decision threshold: F1-max threshold on out-of-fold training predictions (same folds).
 - Selected configurations are refitted on the full training split and evaluated once on the
-  VALIDATION split (metrics, timings, permutation importance). The test split is never used.
+  validation split (metrics, timings, permutation importance). The test split is never used.
 """
 from __future__ import annotations
 

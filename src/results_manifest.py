@@ -1,33 +1,36 @@
-"""Sonuç tablolarının manifest'i ve yerel <-> Colab karşılaştırması.
+"""Manifest of the result tables and a local <-> Colab comparison.
 
-Çalıştırma (proje kökünden):
-    python src/results_manifest.py                  # results/manifest_<local|colab>.json üretir
-    python src/results_manifest.py --label colab    # etiketi elle ver
+Usage (from the project root):
+    python src/results_manifest.py                  # writes results/manifest_<local|colab>.json
+    python src/results_manifest.py --label colab    # or set the label by hand
     python src/results_manifest.py --compare results/manifest_local.json \
-        colab_results/results/manifest_colab.json   # iki manifest'i karşılaştır
+        colab_results/results/manifest_colab.json   # compare two manifests
 
-Manifest içeriği:
-  - results/tables/**/*.csv: satır/sütun sayısı, sütun adları, içerik hash'i, sütun hash'leri
-  - results/tables/**/*.tex: düz metin hash'i (CRLF -> LF, satır sonu boşlukları atılır);
-    CSV'den türetildikleri için ek bilgileri az, ama LaTeX yazıcısındaki farkları yakalar
-  - results/figures/**: dosya boyutu (byte) ve resimler için piksel boyutu (Pillow)
-  - data/raw/*.csv: ham verinin içerik hash'i (ham veri farklıysa sonuçlar da farklı olur)
+What goes into a manifest:
+  - results/tables/**/*.csv: row/column counts, column names, a content hash and per-column hashes
+  - results/tables/**/*.tex: hash of the plain text (CRLF -> LF, trailing spaces dropped);
+    these are generated from the CSVs, so they add little, but they catch changes in the LaTeX writer
+  - results/figures/**: file size in bytes and, for images, the pixel size (Pillow)
+  - data/raw/*.csv: content hash of the raw data (different raw data means different results)
 
-Hash normalizasyonu: sayısal hücreler `sig_digits` (varsayılan 10) GÖRELİ anlamlı basamakla
-yazılır (`format(x, ".10g")`), -0.0 -> 0, NaN/inf açıkça yazılır. 3703 / 3703.0 gibi dtype
-farkları hash'i değiştirmez. Küçük değerler sıfıra yuvarlanmaz (1e-8 ile 2e-8 farklı hash verir).
-Sınır: aynı hash'li iki tabloda ~1e-10 göreli altındaki farklar görünmez; bu, karşılaştırmadaki
-varsayılan tolerans (rel_tol=1e-9) içinde kalır.
+Hash normalisation: numeric cells are written with `sig_digits` (default 10) relative
+significant digits (`format(x, ".10g")`), -0.0 becomes 0 and NaN/inf are written out.
+So dtype differences such as 3703 vs 3703.0 do not change the hash. Small values are not
+rounded to zero (1e-8 and 2e-8 hash differently). The catch: differences below roughly
+1e-10 relative are invisible between two tables with the same hash, which is inside the
+default comparison tolerance (rel_tol=1e-9) anyway.
 
---compare: hash'i farklı tablolar CSV'lerden (varsayılan: <manifest klasörü>/tables) TAM
-değerlerle tekrar okunur; sayısal hücreler math.isclose(rel_tol, abs_tol) ile sınıflandırılır:
-  tolerans içinde  -> fark sayılmaz
-  sıra farklı      -> satırlar sıralanınca aynı (fark sayılmaz; --strict-order ile sayılır)
-  FARKLI           -> gerçek fark; ilk farklı hücreler gösterilir
-Yalnız bir tarafta olan tablo/.tex/figür/ham veri, içeriği farklı .tex (ilk farklı satır
-gösterilir), 0 byte figür ve piksel boyutu farkı da fark sayılır. results/runtime_*.json
-(çalışma süreleri) manifest'e girmez; platformlar arasında doğal olarak farklıdır.
-Çıkış kodu: 0 = aynı (ya da tolerans içinde), 1 = fark var, 2 = hata.
+--compare: tables whose hashes differ are re-read from the CSVs (default:
+<manifest folder>/tables) at full precision and numeric cells are checked with
+math.isclose(rel_tol, abs_tol):
+  within tolerance -> not counted as a difference
+  row order only   -> identical after sorting the rows (not counted unless --strict-order)
+  DIFFERENT        -> a real difference; the first differing cells are shown
+Tables/.tex/figures/raw data present on only one side, .tex files with different content
+(the first differing line is shown), empty figures and different pixel sizes also count as
+differences. results/runtime_*.json (run times) is not part of the manifest, since timings
+naturally differ between machines.
+Exit code: 0 = identical (or within tolerance), 1 = differences found, 2 = error.
 """
 from __future__ import annotations
 
@@ -54,18 +57,18 @@ RAW_DIR = ROOT / "data" / "raw"
 DEFAULT_SIG_DIGITS = 10
 DEFAULT_REL_TOL = 1e-9
 DEFAULT_ABS_TOL = 1e-9
-SEP = "\x1f"  # hash'lenen metinde hücre ayırıcı
+SEP = "\x1f"  # cell separator in the hashed text
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp"}
 
 
-# ------------------------------------------------------------------ normalizasyon
+# ------------------------------------------------------------------ normalisation
 def _to_float(cell) -> float | None:
-    """Hücre sayıya çevrilebiliyorsa float, değilse None (bool sayı sayılmaz)."""
+    """Return the cell as a float if it is numeric, else None (bools are not treated as numbers)."""
     if cell is None or isinstance(cell, bool):
         return None
     if isinstance(cell, (int, float)):
         return float(cell)
-    if hasattr(cell, "dtype") and hasattr(cell, "item"):  # numpy skaler
+    if hasattr(cell, "dtype") and hasattr(cell, "item"):  # numpy scalar
         if cell.dtype.kind == "b":
             return None
         if cell.dtype.kind in "iuf":
@@ -138,7 +141,7 @@ def table_entry(path: Path, sig: int) -> dict:
 
 
 def read_text_normalized(path: Path) -> list[str]:
-    """Düz metin satırları: CRLF/CR -> LF, satır sonu boşlukları ve dosya sonu boş satırlar atılır."""
+    """Plain-text lines with CRLF/CR -> LF, trailing spaces and trailing blank lines removed."""
     text = path.read_bytes().decode("utf-8", errors="replace")
     lines = [ln.rstrip() for ln in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
     while lines and not lines[-1]:
@@ -159,12 +162,12 @@ def figure_entry(path: Path) -> dict:
 
             with Image.open(path) as im:
                 entry["width"], entry["height"] = im.size
-        except Exception as exc:  # bozuk resim de listelenmeli
+        except Exception as exc:  # a broken image should show up in the comparison output too
             entry["error"] = f"{type(exc).__name__}: {exc}"
     return entry
 
 
-# ------------------------------------------------------------------ manifest üret
+# ------------------------------------------------------------------ build manifest
 def build_manifest(label: str, sig: int) -> dict:
     tables = {}
     if TABLES_DIR.exists():
@@ -203,31 +206,31 @@ def write_manifest(label: str, sig: int) -> Path:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out = RESULTS_DIR / f"manifest_{label}.json"
     out.write_text(json.dumps(man, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"=== Manifest: {label} (hash: {sig} anlamlı basamak) ===")
-    print(f"Tablolar : {len(man['tables'])}")
+    print(f"=== Manifest: {label} (hash: {sig} significant digits) ===")
+    print(f"Tables   : {len(man['tables'])}")
     for name, e in man["tables"].items():
         print(f"  {name:<50} {e['n_rows']:>6} x {e['n_cols']:<3} {e['hash'][:12]}")
-    print(f"LaTeX    : {len(man['tex'])} .tex (düz metin hash'i)")
+    print(f"LaTeX    : {len(man['tex'])} .tex (plain-text hash)")
     for name, e in man["tex"].items():
-        print(f"  {name:<50} {e['n_lines']:>6} satır  {e['hash'][:12]}")
-    print(f"Figürler : {len(man['figures'])}")
+        print(f"  {name:<50} {e['n_lines']:>6} lines  {e['hash'][:12]}")
+    print(f"Figures  : {len(man['figures'])}")
     for name, e in man["figures"].items():
         print(f"  {name:<50} {e['width']}x{e['height']} px, {e['bytes']} B")
-    print(f"Ham veri : {', '.join(man['data_files']) or '(data/raw yok)'}")
+    print(f"Raw data : {', '.join(man['data_files']) or '(no data/raw)'}")
     print(f"-> {out.relative_to(ROOT).as_posix()}")
     return out
 
 
-# ------------------------------------------------------------------ hücre karşılaştırma
+# ------------------------------------------------------------------ cell comparison
 def _show(v) -> str:
-    """numpy skalerlerini sade göster (np.float64(1.5) yerine 1.5)."""
+    """Show numpy scalars plainly (1.5 instead of np.float64(1.5))."""
     if hasattr(v, "item"):
         v = v.item()
     return repr(v)
 
 
 def _cell_status(a, b, rel_tol: float, abs_tol: float) -> tuple[str, float | None]:
-    """'equal' | 'close' | 'diff' ve (sayısalsa) |fark|."""
+    """Return 'equal' | 'close' | 'diff' and, for numbers, the absolute difference."""
     ma, mb = _is_missing(a), _is_missing(b)
     if ma or mb:
         return ("equal" if ma and mb else "diff"), None
@@ -243,7 +246,7 @@ def _cell_status(a, b, rel_tol: float, abs_tol: float) -> tuple[str, float | Non
 
 
 def _compare_cells(a: pd.DataFrame, b: pd.DataFrame, rel_tol: float, abs_tol: float):
-    """Aynı şekilli iki tablo -> (n_close, diff listesi [(satır, sütun, a, b, |fark|)], max |fark|)."""
+    """Two tables of the same shape -> (n_close, [(row, column, a, b, |diff|)], max |diff|)."""
     n_close, diffs, max_abs = 0, [], 0.0
     for c in a.columns:
         for i, (va, vb) in enumerate(zip(a[c].tolist(), b[c].tolist())):
@@ -258,50 +261,50 @@ def _compare_cells(a: pd.DataFrame, b: pd.DataFrame, rel_tol: float, abs_tol: fl
 
 
 def _sort_rows(df: pd.DataFrame) -> pd.DataFrame:
-    """Satırları içerikten türetilen bir anahtarla sırala (float gürültüsüne dayanıklı: 6 anlamlı basamak)."""
+    """Sort rows by a key built from their content (6 significant digits, so float noise does not matter)."""
     key = normalize_frame(df, 6).apply(lambda r: SEP.join(r), axis=1)
     return df.iloc[key.argsort(kind="stable").to_numpy()].reset_index(drop=True)
 
 
 def classify_table(pa: Path, pb: Path, rel_tol: float, abs_tol: float, max_diffs: int):
-    """Hash'i farklı tablo için (durum, açıklama satırları). Durum: close | order | diff."""
+    """For a table whose hash differs: (status, explanation lines). Status: close | order | diff."""
     a, b = read_csv(pa), read_csv(pb)
     lines = []
     if list(a.columns) != list(b.columns):
         only_a = [c for c in a.columns if c not in b.columns]
         only_b = [c for c in b.columns if c not in a.columns]
         if only_a or only_b:
-            lines.append(f"    sütunlar farklı: yalnız A={only_a} yalnız B={only_b}")
+            lines.append(f"    columns differ: only in A={only_a} only in B={only_b}")
             return "diff", lines
-        lines.append("    not: sütun sırası farklı; sütunlar ada göre eşlendi")
+        lines.append("    note: column order differs; columns were matched by name")
         b = b[list(a.columns)]
     if a.shape[0] != b.shape[0]:
-        lines.append(f"    satır sayısı farklı: A={a.shape[0]} B={b.shape[0]}")
+        lines.append(f"    row counts differ: A={a.shape[0]} B={b.shape[0]}")
         return "diff", lines
 
     n_close, diffs, max_abs = _compare_cells(a, b, rel_tol, abs_tol)
     if not diffs:
-        lines.append(f"    tolerans içinde: {n_close} hücrede küçük fark, en büyük |fark|={max_abs:.3g}")
+        lines.append(f"    within tolerance: small differences in {n_close} cells, largest |diff|={max_abs:.3g}")
         return "close", lines
 
     n_close_s, diffs_s, max_abs_s = _compare_cells(_sort_rows(a), _sort_rows(b), rel_tol, abs_tol)
     if not diffs_s:
-        extra = f", {n_close_s} hücre tolerans içinde" if n_close_s else ""
-        lines.append(f"    aynı satırlar, sıra farklı{extra}")
+        extra = f", {n_close_s} cells within tolerance" if n_close_s else ""
+        lines.append(f"    same rows, different order{extra}")
         return "order", lines
 
     key_col = a.columns[0]
     for i, c, va, vb, d in diffs[:max_diffs]:
         key = f" ({key_col}={a[key_col].iloc[i]})" if c != key_col else ""
-        delta = f"  |fark|={d:.3g}" if d is not None else ""
-        lines.append(f"    satır {i}{key}, sütun '{c}': A={_show(va)}  B={_show(vb)}{delta}")
-    more = f" (ilk {max_diffs} gösterildi)" if len(diffs) > max_diffs else ""
-    lines.append(f"    tolerans dışı hücre: {len(diffs)}{more}; tolerans içinde: {n_close}; "
-                 f"en büyük sayısal |fark|={max_abs:.3g}")
+        delta = f"  |diff|={d:.3g}" if d is not None else ""
+        lines.append(f"    row {i}{key}, column '{c}': A={_show(va)}  B={_show(vb)}{delta}")
+    more = f" (first {max_diffs} shown)" if len(diffs) > max_diffs else ""
+    lines.append(f"    cells outside tolerance: {len(diffs)}{more}; within tolerance: {n_close}; "
+                 f"largest numeric |diff|={max_abs:.3g}")
     return "diff", lines
 
 
-# ------------------------------------------------------------------ manifest karşılaştırma
+# ------------------------------------------------------------------ manifest comparison
 def _load(path: Path) -> dict:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
@@ -309,7 +312,7 @@ def _load(path: Path) -> dict:
 
 def _figures(man: dict) -> dict:
     figs = man.get("figures", {})
-    if isinstance(figs, list):  # eski format: yalnız dosya adları
+    if isinstance(figs, list):  # old format: file names only
         return {f: {"bytes": None, "width": None, "height": None} for f in figs}
     return figs
 
@@ -323,10 +326,10 @@ def compare(path_a: Path, path_b: Path, tables_a: Path | None, tables_b: Path | 
           f"pandas {mb.get('pandas_version')}, {mb.get('generated_at_utc')}]")
     norm_a, norm_b = ma.get("normalization"), mb.get("normalization")
     if norm_a != norm_b:
-        print(f"UYARI: hash normalizasyonu farklı (A={norm_a}, B={norm_b}); "
-              "tüm ortak tablolar hücre bazında karşılaştırılacak.")
+        print(f"WARNING: hash normalisation differs (A={norm_a}, B={norm_b}); "
+              "all common tables will be compared cell by cell.")
     sig = (norm_a or {}).get("sig_digits", DEFAULT_SIG_DIGITS)
-    print(f"Tolerans: rel_tol={rel_tol:g}, abs_tol={abs_tol:g}")
+    print(f"Tolerance: rel_tol={rel_tol:g}, abs_tol={abs_tol:g}")
 
     tables_a = tables_a or path_a.resolve().parent / "tables"
     tables_b = tables_b or path_b.resolve().parent / "tables"
@@ -346,111 +349,111 @@ def compare(path_a: Path, path_b: Path, tables_a: Path | None, tables_b: Path | 
             status, lines = classify_table(pa, pb, rel_tol, abs_tol, max_diffs)
         else:
             missing = [p.as_posix() for p in (pa, pb) if not p.exists()]
-            status, lines = "diff", [f"    hash farklı ve CSV bulunamadı, doğrulanamadı: {missing}"]
+            status, lines = "diff", [f"    hash differs and the CSV is missing, could not check: {missing}"]
         status_count[status] += 1
-        tag = {"close": "TOLERANS İÇİNDE", "order": "SIRA FARKLI", "diff": "FARKLI"}[status]
+        tag = {"close": "WITHIN TOLERANCE", "order": "ORDER ONLY", "diff": "DIFFERENT"}[status]
         shape = f"A {ea['n_rows']}x{ea['n_cols']}  B {eb['n_rows']}x{eb['n_cols']}"
         detail.append(f"\n  [{tag}] {t}  ({shape})")
         if status == "diff":
             bad_cols = [c for c, h in ea.get("column_hashes", {}).items()
                         if eb.get("column_hashes", {}).get(c) not in (None, h)]
             if bad_cols and norm_a == norm_b:
-                detail.append(f"    hash'i farklı sütunlar: {bad_cols}")
+                detail.append(f"    columns with a different hash: {bad_cols}")
         detail.extend(lines)
 
-    print(f"\nTablolar: ortak={len(common)}  aynı hash={n_same_hash}  "
-          f"tolerans içinde={status_count['close']}  sıra farklı={status_count['order']}  "
-          f"FARKLI={status_count['diff']}  yalnız A={len(only_a)}  yalnız B={len(only_b)}")
+    print(f"\nTables: common={len(common)}  same hash={n_same_hash}  "
+          f"within tolerance={status_count['close']}  order only={status_count['order']}  "
+          f"DIFFERENT={status_count['diff']}  only A={len(only_a)}  only B={len(only_b)}")
     for t in only_a:
-        print(f"  [yalnız A] {t}")
+        print(f"  [only A] {t}")
     for t in only_b:
-        print(f"  [yalnız B] {t}")
+        print(f"  [only B] {t}")
     for line in detail:
         print(line)
 
-    # LaTeX tabloları (düz metin)
+    # LaTeX tables (plain text)
     xa, xb = ma.get("tex", {}), mb.get("tex", {})
     tex_problems = []
     for name in sorted(set(xa) | set(xb)):
         if name not in xb:
-            tex_problems.append(f"  [yalnız A] {name}")
+            tex_problems.append(f"  [only A] {name}")
         elif name not in xa:
-            tex_problems.append(f"  [yalnız B] {name}")
+            tex_problems.append(f"  [only B] {name}")
         elif xa[name]["hash"] != xb[name]["hash"]:
-            tex_problems.append(f"  [FARKLI] {name}  (A {xa[name]['n_lines']} satır, "
-                                f"B {xb[name]['n_lines']} satır)")
+            tex_problems.append(f"  [DIFFERENT] {name}  (A {xa[name]['n_lines']} lines, "
+                                f"B {xb[name]['n_lines']} lines)")
             pa, pb = tables_a / name, tables_b / name
             if pa.exists() and pb.exists():
                 la, lb = read_text_normalized(pa), read_text_normalized(pb)
                 i = next((k for k, (u, v) in enumerate(zip(la, lb)) if u != v), min(len(la), len(lb)))
-                tex_problems.append(f"    ilk farklı satır {i + 1}:")
-                tex_problems.append(f"      A: {la[i] if i < len(la) else '(dosya sonu)'}")
-                tex_problems.append(f"      B: {lb[i] if i < len(lb) else '(dosya sonu)'}")
+                tex_problems.append(f"    first differing line {i + 1}:")
+                tex_problems.append(f"      A: {la[i] if i < len(la) else '(end of file)'}")
+                tex_problems.append(f"      B: {lb[i] if i < len(lb) else '(end of file)'}")
             else:
                 missing = [p.as_posix() for p in (pa, pb) if not p.exists()]
-                tex_problems.append(f"    satır karşılaştırması yapılamadı, dosya yok: {missing}")
+                tex_problems.append(f"    could not compare lines, file missing: {missing}")
     if xa or xb:
         n_bad = sum(line.startswith("  [") for line in tex_problems)
-        print(f"\nLaTeX (.tex): A={len(xa)}  B={len(xb)}  sorunlu={n_bad} "
-              "(düz metin; satır sonları ve satır sonu boşlukları normalize)")
+        print(f"\nLaTeX (.tex): A={len(xa)}  B={len(xb)}  problems={n_bad} "
+              "(plain text; line endings and trailing spaces normalised)")
         for line in tex_problems:
             print(line)
 
-    # Figürler
+    # Figures
     fa, fb = _figures(ma), _figures(mb)
     fig_problems = []
     for name in sorted(set(fa) | set(fb)):
         if name not in fb:
-            fig_problems.append(f"  [yalnız A] {name}")
+            fig_problems.append(f"  [only A] {name}")
             continue
         if name not in fa:
-            fig_problems.append(f"  [yalnız B] {name}")
+            fig_problems.append(f"  [only B] {name}")
             continue
         ea, eb = fa[name], fb[name]
         for side, e in (("A", ea), ("B", eb)):
             if e.get("bytes") == 0:
-                fig_problems.append(f"  [BOŞ] {name}: {side} tarafında 0 byte")
+                fig_problems.append(f"  [EMPTY] {name}: 0 bytes on side {side}")
             if e.get("error"):
-                fig_problems.append(f"  [OKUNAMADI] {name}: {side} tarafında {e['error']}")
+                fig_problems.append(f"  [UNREADABLE] {name}: side {side}: {e['error']}")
         dims_a, dims_b = (ea.get("width"), ea.get("height")), (eb.get("width"), eb.get("height"))
         if None not in dims_a + dims_b and dims_a != dims_b:
-            fig_problems.append(f"  [BOYUT FARKLI] {name}: A {dims_a[0]}x{dims_a[1]} px, "
+            fig_problems.append(f"  [SIZE DIFFERS] {name}: A {dims_a[0]}x{dims_a[1]} px, "
                                 f"B {dims_b[0]}x{dims_b[1]} px")
-    print(f"\nFigürler: A={len(fa)}  B={len(fb)}  sorunlu={len(fig_problems)} "
-          "(dosya varlığı, boyut>0 ve piksel boyutu karşılaştırılır; piksel içeriği karşılaştırılmaz)")
+    print(f"\nFigures: A={len(fa)}  B={len(fb)}  problems={len(fig_problems)} "
+          "(checks presence, size > 0 and pixel size; pixel content is not compared)")
     for line in fig_problems:
         print(line)
 
-    # Ham veri
+    # Raw data
     da, db = ma.get("data_files", {}), mb.get("data_files", {})
     data_diff = False
     if da or db:
-        print("Ham veri (data/raw):")
+        print("Raw data (data/raw):")
         for name in sorted(set(da) | set(db)):
             if name not in da or name not in db:
-                status = "EKSİK: yalnız A" if name in da else "EKSİK: yalnız B"
+                status = "MISSING: only in A" if name in da else "MISSING: only in B"
                 data_diff = True
             elif norm_a == norm_b and da[name]["hash"] == db[name]["hash"]:
-                status = "aynı"
+                status = "same"
             else:
-                status = "FARKLI"
+                status = "DIFFERENT"
                 data_diff = True
             print(f"  {name:<40} {status}")
 
     failing = (status_count["diff"] or only_a or only_b or tex_problems or fig_problems or data_diff
                or (strict_order and status_count["order"]))
     if failing:
-        verdict = "FARK VAR"
+        verdict = "DIFFERENCES FOUND"
     elif status_count["close"] or status_count["order"]:
         notes = []
         if status_count["close"]:
-            notes.append(f"{status_count['close']} tablo tolerans içinde")
+            notes.append(f"{status_count['close']} tables within tolerance")
         if status_count["order"]:
-            notes.append(f"{status_count['order']} tabloda yalnız satır sırası farklı")
-        verdict = f"tolerans içinde aynı ({'; '.join(notes)})"
+            notes.append(f"{status_count['order']} tables differ only in row order")
+        verdict = f"identical within tolerance ({'; '.join(notes)})"
     else:
-        verdict = f"aynı (hash: {sig} anlamlı basamak)"
-    print("\nSONUÇ: " + verdict)
+        verdict = f"identical (hash: {sig} significant digits)"
+    print("\nRESULT: " + verdict)
     return 1 if failing else 0
 
 
@@ -458,28 +461,28 @@ def main(argv: list[str] | None = None) -> int:
     safe_console()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--label", choices=["local", "colab"], default=None,
-                    help="Manifest etiketi; verilmezse otomatik algılanır.")
+                    help="Manifest label; detected automatically if omitted.")
     ap.add_argument("--sig-digits", type=int, default=DEFAULT_SIG_DIGITS,
-                    help="Hash için göreli anlamlı basamak sayısı (varsayılan 10)")
+                    help="Relative significant digits used for hashing (default 10)")
     ap.add_argument("--compare", nargs=2, metavar=("A.json", "B.json"),
-                    help="İki manifest'i karşılaştır.")
+                    help="Compare two manifests.")
     ap.add_argument("--tables-a", type=Path, default=None,
-                    help="A'nın CSV klasörü (varsayılan: <A klasörü>/tables)")
+                    help="CSV folder for A (default: <folder of A>/tables)")
     ap.add_argument("--tables-b", type=Path, default=None,
-                    help="B'nin CSV klasörü (varsayılan: <B klasörü>/tables)")
+                    help="CSV folder for B (default: <folder of B>/tables)")
     ap.add_argument("--rel-tol", type=float, default=DEFAULT_REL_TOL)
     ap.add_argument("--abs-tol", type=float, default=DEFAULT_ABS_TOL)
     ap.add_argument("--strict-order", action="store_true",
-                    help="Yalnız satır sırası farklı olan tabloları da fark say")
+                    help="Also count tables that differ only in row order as differences")
     ap.add_argument("--max-diffs", type=int, default=10,
-                    help="Her tablo için gösterilecek en fazla farklı hücre sayısı")
+                    help="Maximum number of differing cells shown per table")
     args = ap.parse_args(argv)
 
     if args.compare:
         pa, pb = (Path(p) for p in args.compare)
         for p in (pa, pb):
             if not p.exists():
-                print(f"HATA: manifest bulunamadı: {p}", file=sys.stderr)
+                print(f"ERROR: manifest not found: {p}", file=sys.stderr)
                 return 2
         return compare(pa, pb, args.tables_a, args.tables_b, args.rel_tol, args.abs_tol,
                        args.max_diffs, args.strict_order)

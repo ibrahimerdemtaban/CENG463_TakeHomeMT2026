@@ -1,0 +1,38 @@
+{
+ "script": "src/q1_bank.py",
+ "sweep_noise_seeds": 10,
+ "timings": [
+  {
+   "section": "Q1a audit",
+   "seconds": 0.54
+  },
+  {
+   "section": "Q1b partitions",
+   "seconds": 52.7
+  },
+  {
+   "section": "Q1b temporal metric",
+   "seconds": 6.91
+  },
+  {
+   "section": "Q1c pipeline",
+   "seconds": 0.74
+  },
+  {
+   "section": "Q1d leakage demo (real features)",
+   "seconds": 7.61
+  },
+  {
+   "section": "Q1d p/n selection-leakage sweep",
+   "seconds": 33.89
+  },
+  {
+   "section": "Q1e protocol + failure modes",
+   "seconds": 0.26
+  },
+  {
+   "section": "total",
+   "seconds": 103.12
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "script": "src/q2_bank.py",
+ "stages_run_last": [
+  "a",
+  "b",
+  "c",
+  "d",
+  "e"
+ ],
+ "total_last_run": 210.01,
+ "timings": [
+  {
+   "section": "Q2a models + representations",
+   "seconds": 6.44
+  },
+  {
+   "section": "Q2b CV tuning",
+   "seconds": 167.55
+  },
+  {
+   "section": "Q2c validation metrics",
+   "seconds": 20.65
+  },
+  {
+   "section": "Q2d class imbalance",
+   "seconds": 13.78
+  },
+  {
+   "section": "Q2e error analysis",
+   "seconds": 1.41
+  },
+  {
+   "section": "total",
+   "seconds": 210.01
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
   "label": "local",
-  "generated_at_utc": "2026-12-07T16:38:46+00:00",
+  "generated_at_utc": "2026-12-07T19:32:46+00:00",
   "python_version": "3.13.6",
   "pandas_version": "2.2.3",
   "normalization": {
@@ -4221,7 +4221,7 @@
     },
     "q5_bootstrap.tex": {
       "n_lines": 22,
-      "hash": "463f1bede30993b327103695bb0728509bc12e72d435a8d05c787287f74a28d7"
+      "hash": "1e5c766cda4f7cd04ae6f92d5f532cb79e15123832a81421f084c5417b976d82"
     },
     "q5_criteria_static.tex": {
       "n_lines": 21,

@@ -1,0 +1,188 @@
+{
+ "script": "src/report_figures.py",
+ "dpi": 200,
+ "min_font_pt": 8.5,
+ "figures": [
+  {
+   "figure": "q2_tuning_cv",
+   "orig_in": "18.9 x 4.2",
+   "new_in": "6.59 x 2.35",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q2_cv_tuning.csv",
+   "note": ""
+  },
+  {
+   "figure": "q2_val_curves",
+   "orig_in": "nan x nan",
+   "new_in": "6.60 x 2.72",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q2_val_predictions.csv; q2_val_metrics.csv (check)",
+   "note": ""
+  },
+  {
+   "figure": "q2_confusion_matrices",
+   "orig_in": "14.6 x 7.1",
+   "new_in": "6.54 x 3.56",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q2_val_metrics.csv (tn/fp/fn/tp)",
+   "note": ""
+  },
+  {
+   "figure": "q3_complexity_curves",
+   "orig_in": "17.9 x 4.5",
+   "new_in": "6.59 x 2.72",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q3_complexity_poly.csv; q3_complexity_tree.csv; q3_learning_curve.csv; q3_cv_tuning.csv (selected forest)",
+   "note": ""
+  },
+  {
+   "figure": "q3_val_pred_vs_actual",
+   "orig_in": "16.1 x 4.9",
+   "new_in": "6.63 x 2.57",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q3_val_predictions.csv; q3_cv_best.csv",
+   "note": ""
+  },
+  {
+   "figure": "q3_val_residuals",
+   "orig_in": "13.9 x 8.9",
+   "new_in": "6.60 x 4.27",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q3_val_predictions.csv; q3_cv_best.csv; q3_val_large_residuals.csv (top 10 forest residuals)",
+   "note": ""
+  },
+  {
+   "figure": "q3_coef_paths",
+   "orig_in": "14.9 x 4.9",
+   "new_in": "6.60 x 2.97",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q3_coef_paths.csv; q3_alpha_selection.csv",
+   "note": ""
+  },
+  {
+   "figure": "q4_dt_small_tree",
+   "orig_in": "15.7 x 6.6",
+   "new_in": "6.66 x 4.36",
+   "grid": "-",
+   "eff_font_pt_min": 7.9,
+   "sources": "re-fit on the training split (same config/seed as Q4(b)); checked against q4_dt_small_tree_rules.txt and q4_dt_paths.csv",
+   "note": "drawn left-to-right; compact node labels (rule, n, yes share, impurity) from the fitted tree"
+  },
+  {
+   "figure": "q4_boost_curves",
+   "orig_in": "17.9 x 4.7",
+   "new_in": "6.60 x 2.72",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q4_boost_cv.csv; split_sizes.csv (prevalence)",
+   "note": ""
+  },
+  {
+   "figure": "q4_importance",
+   "orig_in": "23.9 x 5.4",
+   "new_in": "6.60 x 3.07",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q4_importance.csv",
+   "note": ""
+  },
+  {
+   "figure": "q4_rf_tuning",
+   "orig_in": "16.9 x 4.5",
+   "new_in": "6.60 x 3.27",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q4_rf_cv.csv",
+   "note": ""
+  },
+  {
+   "figure": "q5_robustness",
+   "orig_in": "nan x nan",
+   "new_in": "6.60 x 2.72",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q5_robustness.csv",
+   "note": ""
+  },
+  {
+   "figure": "q5_cv_folds",
+   "orig_in": "16.9 x 4.5",
+   "new_in": "6.60 x 2.27",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q5_cv_folds.csv",
+   "note": ""
+  },
+  {
+   "figure": "q5_test_curves",
+   "orig_in": "12.9 x 4.9",
+   "new_in": "6.60 x 2.87",
+   "grid": "-",
+   "eff_font_pt_min": 8.0,
+   "sources": "q5_test_predictions.csv; q5_test_metrics.csv (AP / AUC)",
+   "note": ""
+  },
+  {
+   "figure": "q5_test_confusion",
+   "orig_in": "18.0 x 3.1",
+   "new_in": "7.21 x 4.37",
+   "grid": "2x4",
+   "eff_font_pt_min": 7.8,
+   "sources": "q5_test_metrics.csv (tn/fp/fn/tp, threshold at rule oof_f1_max); q5_test_predictions.csv (model list/order)",
+   "note": ""
+  },
+  {
+   "figure": "q5_sensitivity",
+   "orig_in": "17.9 x 4.5",
+   "new_in": "7.43 x 6.72",
+   "grid": "2x2",
+   "eff_font_pt_min": 7.6,
+   "sources": "timing/q5_sensitivity_oat.csv; timing/q5_sensitivity_dirichlet.csv; timing/q5_selection.csv",
+   "note": ""
+  },
+  {
+   "figure": "q4_dt_tuning",
+   "orig_in": "17.9 x 4.5",
+   "new_in": "7.41 x 6.71",
+   "grid": "2x2",
+   "eff_font_pt_min": 7.6,
+   "sources": "q4_dt_cv.csv",
+   "note": "panels 2-3 use the 4-decimal CSV mean instead of the unrounded mean (difference < 5e-5)"
+  },
+  {
+   "figure": "q4_rf_correlation",
+   "orig_in": "16.9 x 4.3",
+   "new_in": "7.41 x 7.09",
+   "grid": "2x2",
+   "eff_font_pt_min": 7.6,
+   "sources": "q4_rf_correlation.csv",
+   "note": "the three identical panel legends shown once, in the empty slot"
+  },
+  {
+   "figure": "q3_target_distribution",
+   "orig_in": "15.9 x 4.2",
+   "new_in": "7.42 x 6.32",
+   "grid": "2x2",
+   "eff_font_pt_min": 7.6,
+   "sources": "raw housing data via q3.load_data(): train target (hist, log hist) + train/val ECDF",
+   "note": ""
+  },
+  {
+   "figure": "q3_audit_outliers_corr",
+   "orig_in": "18.9 x 4.3",
+   "new_in": "7.39 x 8.88",
+   "grid": "mosaic",
+   "eff_font_pt_min": 7.6,
+   "sources": "raw housing data via q3.load_data(): train ratios (q3.ratios) + train Pearson r (checked against q3_corr_pairs_train.csv)",
+   "note": "3 histograms in row 1 (legends below them), correlation heatmap full width in row 2"
+  }
+ ],
+ "skipped": {}
+}

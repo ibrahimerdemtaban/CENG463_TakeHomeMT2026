@@ -1,5 +1,5 @@
-# Python 3.13.6 (Google Colab ile aynı sürüm)
-# Çekirdek paket sürümleri Colab runtime'ındaki `pip freeze` çıktısına eşitlenmiştir.
+# Python 3.13.6 (same version as Google Colab)
+# Core package versions are pinned to the `pip freeze` output of the Colab runtime.
 numpy==2.4.6
 pandas==2.2.3
 scipy==1.16.3
@@ -7,5 +7,5 @@ scikit-learn==1.6.1
 matplotlib==3.10.0
 seaborn==0.13.2
 
-# Dataset yükleme (Bank Marketing, UCI id=222)
+# Dataset download (Bank Marketing, UCI id=222)
 ucimlrepo==0.0.7

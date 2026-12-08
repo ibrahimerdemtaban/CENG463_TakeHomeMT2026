@@ -5,7 +5,7 @@ Run from the project root:  python src/phase1_eda.py
 Rules:
 - Split first (SEED=42, 70/15/15). Decision-making statistics (anything that uses the
   target, plus IQR fences / describe used to choose preprocessing) are computed on the
-  TRAINING split only; descriptive class/cap rates and target-free counts (missing,
+  training split only; descriptive class/cap rates and target-free counts (missing,
   duplicates, dtype, cardinality, min/max) are computed on the full data. Every table
   labels this via a `scope` column.
 - The test split is only counted (size / class proportion); nothing is fitted or

@@ -10,18 +10,18 @@ results/runtime_q2.json and results/q2_thresholds_exact.json (kept out of result
 Protocol (same as Q1): stratified 70/15/15 split (SEED=42), `duration` dropped (target
 leakage). Every candidate is a Pipeline (preprocessing + classifier), so all transforms are
 fitted on the training part of each fold only.
-- Tuning: StratifiedKFold(5, shuffle=True, random_state=42) on the TRAINING split; the
+- Tuning: StratifiedKFold(5, shuffle=True, random_state=42) on the training split; the
   selection criterion is the mean CV PR-AUC (average precision). Reported fold std uses ddof=0.
 - Decision threshold: F1-maximising threshold on the out-of-fold (OOF) training
   predictions (cross_val_predict, same folds). Validation metrics are reported at 0.5 and
   at this OOF-tuned threshold.
 - The selected configurations are refitted on the full training split and evaluated once
-  on the VALIDATION split. The test split is never used (no fit, no predict, no metric);
+  on the validation split. The test split is never used (no fit, no predict, no metric);
   final test evaluation happens in Q5.
 - Resampling (d) is applied to training folds / the training split only, never to the
   held-out fold or to validation.
 - Error-analysis rules (e) (cut points, high-rate months, low-yes-rate traits) are derived
-  from the TRAINING split only; validation is only described with them.
+  from the training split only; validation is only described with them.
 """
 from __future__ import annotations
 
@@ -697,7 +697,7 @@ AGE_CUT = 60  # fixed convention (typical retirement age), not tuned, not derive
 
 
 def train_rules(X_tr: pd.DataFrame, y_tr: pd.Series) -> dict:
-    """All data-driven cut points / groups of the error analysis, computed on the TRAINING split only."""
+    """All data-driven cut points / groups of the error analysis, computed on the training split only."""
     y = y_tr.to_numpy()
     base = float(y.mean())
     month_rate = pd.Series(y, index=X_tr.index).groupby(X_tr["month"]).mean()

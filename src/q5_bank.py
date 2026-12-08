@@ -12,21 +12,21 @@ Outputs (default --out results):
                                                                    depends on them (selection score,
                                                                    weight sensitivity) - not deterministic
   results/q5_thresholds_exact.json, results/runtime_q5.json
-  results/q5_frozen.json                                           FREEZE file read by src/q5_test.py
+  results/q5_frozen.json                                           freeze file read by src/q5_test.py
 
 Protocol: the same stratified 70/15/15 split (SEED=42) as Q1-Q4, `duration` dropped. The test split is
 loaded only to be deleted (never fitted, predicted or scored here). The candidate configurations are
-read from the Q2 / Q4 selection tables and are NOT re-tuned:
+read from the Q2 / Q4 selection tables and are not re-tuned:
   Q2: LogReg, CategoricalNB (Q2 "NaiveBayes", categorical representation), kNN
   Q4: DecisionTree, RandomForest, AdaBoost, GradBoost
 (a) the same StratifiedKFold(5, shuffle=True, random_state=42) folds of the training split as in Q2/Q4;
     the CV PR-AUC of every candidate is asserted to reproduce the value reported in Q2/Q4.
-    Fold sd is the SAMPLE standard deviation (ddof=1) in this script (Q2/Q4 tables used ddof=0; the
+    Fold sd is the sample standard deviation (ddof=1) in this script (Q2/Q4 tables used ddof=0; the
     consistency check uses ddof=0 for that comparison only).
     Decision threshold = F1-max threshold of the positive class on the pooled out-of-fold (OOF)
     training predictions; it is fixed afterwards (b, c, d).
 (b) robustness scenario "missing features at inference time" (MCAR): every input cell of the
-    VALIDATION split (6 numeric + 9 categorical input columns) is set to NaN with probability
+    validation split (6 numeric + 9 categorical input columns) is set to NaN with probability
     severity in {0, 0.1, 0.2, 0.3, 0.5}; 5 fixed mask seeds; masks are nested across severities
     (cell masked if U < severity for one uniform draw U per cell and seed) and identical for all
     models. Models are fitted on the clean training split (frozen configs); the NaN are handled by
@@ -35,7 +35,7 @@ read from the Q2 / Q4 selection tables and are NOT re-tuned:
     B=2000, seed 42, the same resampled indices for both models) and, as a secondary analysis, on
     the training OOF predictions.
 (d) multi-criteria selection table, weight sensitivity, and the freeze file results/q5_frozen.json.
-    Selection rule (two stages): (1) performance filter = paired bootstrap on the VALIDATION predictions
+    Selection rule (two stages): (1) performance filter = paired bootstrap on the validation predictions
     (B=2000, seed 42, unit = validation row, percentile 95% CI of PR-AUC(best-CV model) - PR-AUC(candidate));
     candidates whose CI contains 0 stay in the set; (2) tie-break inside the set with the robustness /
     interpretability / cost / complexity weights renormalised to sum 1 (min-max over all candidates).
@@ -618,7 +618,7 @@ def macro_f1_fast(y: np.ndarray, yhat: np.ndarray) -> float:
 
 
 def _boot_task(y, pa, pb, ta, tb, B, seed):
-    """Paired bootstrap: the SAME resampled row indices for both models in every replicate."""
+    """Paired bootstrap: the same resampled row indices for both models in every replicate."""
     y = np.asarray(y).astype(bool)
     ha, hb = pa >= ta, pb >= tb
     rng = np.random.default_rng(seed)
@@ -686,7 +686,7 @@ def stage_c(cands) -> dict:
     tex_resized(out[["comparison", "source", "model_a", "model_b", "metric", "a_point", "b_point", "delta_point",
                      "ci95_low", "ci95_high", "p_delta_gt_0"]], "q5_bootstrap",
                 f"Q5(c) paired bootstrap of the difference A - B (B = {B_BOOT} resamples of rows with replacement, "
-                f"seed {BOOT_SEED}, the same indices for both models; percentile 95\\% CI; P(delta>0) = share of "
+                f"seed {BOOT_SEED}, the same indices for both models; percentile 95% CI; P(delta>0) = share of "
                 "resamples with A better). Macro-F1 at the fixed OOF thresholds. OOF rows are not fully "
                 "independent (fold structure), so the OOF interval is secondary.",
                 "tab:q5_bootstrap",
@@ -965,7 +965,7 @@ S1_METRICS = {"pr_auc": 0, "macro_f1": 1}
 
 
 def stage1_filter(summ: pd.DataFrame, models: list[str]):
-    """Stage 1 of the selection rule on VALIDATION predictions (models fitted on train, frozen configs);
+    """Stage 1 of the selection rule on validation predictions (models fitted on train, frozen configs);
     the train-OOF source and the Macro-F1 metric are computed for the sensitivity analysis only."""
     ref = str(summ.cv_pr_auc_mean.astype(float).idxmax())
     assert summ.loc[ref, "rank_cv_pr_auc"] == 1

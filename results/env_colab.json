@@ -1,6 +1,6 @@
 {
   "label": "colab",
-  "generated_at_utc": "2026-12-07T08:49:13+00:00",
+  "generated_at_utc": "2026-12-07T16:40:28+00:00",
   "python": {
     "version": "3.13.16",
     "implementation": "CPython",
@@ -38,6 +38,14 @@
   },
   "blas_openmp": [
     {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "version": "0.3.31.188.0",
+      "num_threads": 2,
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
       "user_api": "openmp",
       "internal_api": "openmp",
       "version": null,
@@ -47,14 +55,6 @@
       "user_api": "blas",
       "internal_api": "openblas",
       "version": "0.3.29.dev",
-      "num_threads": 2,
-      "threading_layer": "pthreads",
-      "architecture": "SkylakeX"
-    },
-    {
-      "user_api": "blas",
-      "internal_api": "openblas",
-      "version": "0.3.31.188.0",
       "num_threads": 2,
       "threading_layer": "pthreads",
       "architecture": "SkylakeX"

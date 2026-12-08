@@ -1,18 +1,18 @@
-"""Q5 (e) - the ONE final evaluation on the untouched test splits.
+"""Q5 (e) - the single final evaluation on the untouched test splits.
 
-Run from the project root, once, after src/q5_bank.py has written AND the freeze file and the Q5 code have
+Run from the project root, once, after src/q5_bank.py has written the freeze file and both the freeze file and the Q5 code have
 been committed:
     python src/q5_test.py              official final evaluation (refuses to run a second time; no override)
     python src/q5_test.py --dry-run    reads the freeze file and builds every frozen pipeline; loads no
                                        data, fits nothing, touches no test split
     python src/q5_test.py --dry-run --frozen <path>   same, with a freeze file elsewhere (smoke tests)
-    python src/q5_test.py --reproduce  (Colab) computational re-run of the SAME frozen evaluation; allowed only
+    python src/q5_test.py --reproduce  (Colab) computational re-run of the same frozen evaluation; allowed only
                                        after the official run (results/q5_test_DONE.json) and only if the
                                        freeze file is the one recorded in results/runtime_q5_test.json; writes
                                        to results/q5_test_repro/<utc>/ (never overwrites) and compares with the
                                        official q5_test_* tables. No decision is taken.
 
-Rules (all fixed in results/q5_frozen.json BEFORE this script runs):
+Rules (all fixed in results/q5_frozen.json before this script runs):
 - every frozen bank candidate is refitted on train + validation (same pipeline, same hyperparameters);
 - decision threshold = F1-max threshold on pooled out-of-fold predictions on train + validation
   (StratifiedKFold(5, shuffle=True, random_state=42)); the 0.5 threshold is reported as a secondary row;
